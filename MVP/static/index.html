@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bared · tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&amp;family=Readex+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="pattern" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand"><span class="ar" lang="ar" dir="rtl">بارد</span><span class="lat">BARED</span></div>
+  <span class="pill dark">Coopérative du Tadla · démo MVP</span>
+  <span class="spacer"></span>
+  <span id="clock" class="clock">—</span>
+  <span id="conn" class="pill">connexion…</span>
+</header>
+
+<main class="grid">
+  <!-- colonne gauche -->
+  <section class="col">
+    <div class="card">
+      <div class="card-h"><h2>Mosaïque des centres</h2><span class="muted">1 étoile = 1 tank</span></div>
+      <div id="mosaic" class="mosaic"></div>
+      <div class="legend">
+        <span><i class="d frais"></i>Frais</span>
+        <span><i class="d surveiller"></i>À surveiller</span>
+        <span><i class="d agir"></i>Agir (fissurée)</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true">
+        <g class="ring"><rect x="6" y="6" width="88" height="88"/><rect x="6" y="6" width="88" height="88" transform="rotate(45 50 50)"/></g>
+        <g id="hero-fill" class="fill"><rect x="17" y="17" width="66" height="66"/><rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)"/></g>
+      </svg>
+      <div class="hero-txt">
+        <span id="hero-site" class="hero-site">—</span>
+        <span id="hero-temp" class="hero-temp">—</span>
+        <span id="hero-sub" class="hero-sub">en attente de relevés</span>
+      </div>
+    </div>
+    <p id="hero-ar" class="hero-ar"></p>
+  </section>
+
+  <!-- colonne centrale -->
+  <section class="col wide">
+    <div class="card">
+      <div class="card-h"><h2 id="chart-title">Température du tank</h2>
+        <span class="keys"><span><i class="k1"></i>sonde A</span><span><i class="k2"></i>sonde B</span><span><i class="kc"></i>coupure</span></span></div>
+      <svg id="chart" class="chart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="Courbe de température"></svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="lbl">Temps avant refus</span><b id="m-remaining">—</b><span id="m-remaining-sub" class="sub">modèle de croissance</span></div>
+      <div class="stat"><span class="lbl">Croissance du lot</span><b id="m-growth">—</b><span class="sub">du budget toléré</span></div>
+      <div class="stat"><span class="lbl">Compresseur</span><b id="m-comp">—</b><span id="m-comp-sub" class="sub">—</span></div>
+      <div class="stat"><span class="lbl">Batterie · secteur</span><b id="m-batt">—</b><span id="m-mains" class="sub">—</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Alertes</h2><span class="muted">escalade : gérant → 10 min → gardien → frigoriste</span></div>
+      <ul id="alerts" class="alerts"></ul>
+    </div>
+  </section>
+
+  <!-- colonne droite -->
+  <section class="col">
+    <div class="phone">
+      <div class="phone-h"><span class="star-s"></span><div><b>Bared</b><small id="phone-to">messages envoyés</small></div></div>
+      <div id="outbox" class="outbox"></div>
+    </div>
+
+    <div class="card dark">
+      <div class="card-h"><h2>Preuve</h2><span id="proof-count" class="muted">—</span></div>
+      <p class="proof-txt">Chaque relevé est signé par la puce du boîtier et chaîné au précédent : toute modification se voit.</p>
+      <div class="btns">
+        <button id="btn-verify" type="button">Vérifier la chaîne</button>
+        <a id="btn-export" class="btn ghost" href="#">Exporter le journal</a>
+      </div>
+      <p id="proof-res" class="proof-res"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Relevés refusés</h2><span class="muted">sécurité</span></div>
+      <ul id="rejects" class="rejects"></ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bared – Fiche d'appels terrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&amp;family=Readex+Pro:wght@400;500;600&amp;display=block" rel="stylesheet">
+<style>
+  :root{ --head:'Reem Kufi',Bahnschrift,sans-serif; --body:'Readex Pro','Segoe UI',sans-serif; --sand:#F6F1E7; --paper:#FFFDF8; --safran:#E5A823; --terra:#B9461F; --pat:#D9CCB2;  --night:#1C1A3A; --ice:#F6F1E7; --teal:#3532C4; --alert:#B9461F; --line:#DDD2BD; --muted:#5E5A72; --ink:#1C1A3A; }
+  @page{ size:A4; margin:14mm 14mm; }
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{ margin:0; font-family:var(--body); font-size:9.8pt; line-height:1.4; color:var(--ink); background:#fff; }
+  h1,h2,h3{ font-family:var(--head)"Segoe UI", Arial, sans-serif; color:var(--night); margin:0; font-weight:600; }
+  h1{ font-size:20pt; margin-bottom:1mm; }
+  h2{ font-size:12.5pt; color:var(--teal); margin:5mm 0 2mm; }
+  p{ margin:0 0 2mm; }
+  .sub{ color:var(--muted); margin-bottom:4mm; }
+  .box{ background:var(--ice); border-radius:6px; padding:3mm 4mm; margin:2mm 0 3mm; }
+  .box.alert{ background:#F7E4D9; }
+  ol{ margin:0; padding-left:5mm; } li{ margin-bottom:1.5mm; }
+  table{ width:100%; border-collapse:collapse; font-size:9pt; margin:1.5mm 0 3mm; }
+  th{ background:var(--night); color:#fff; text-align:left; padding:1.5mm 2mm; font-weight:600; }
+  td{ border:1px solid var(--line); padding:1.5mm 2mm; vertical-align:top; }
+  td.k{ font-weight:600; color:var(--night); width:24%; background:#FBF7EF; }
+  .write td{ height:15mm; }
+  .card{ break-inside:avoid; break-before:page; }
+  .tick{ display:inline-block; width:3.2mm; height:3.2mm; border:1px solid var(--night); margin-right:1.5mm; vertical-align:-0.5mm; }
+
+  /* ===== Thème A1 · zellige / Majorelle ===== */
+  html,body{ font-family:var(--body); }
+  h1,h2,h3,h4{ font-family:var(--head); }
+  .star{ clip-path:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%); }
+  li::marker{ color:var(--teal); }
+  .logo{ font-family:var(--head); letter-spacing:.04em; }
+  .logo .ar{ color:var(--teal); font-weight:700; margin-right:.25em; letter-spacing:0; }
+
+  h1{ color:var(--ink); }
+  h2{ color:var(--teal); }
+  th{ background:var(--ink); font-weight:500; }
+  .box{ border-radius:3.5mm; }
+  td{ border-color:#DDD2BD; }
+  h1,h2,h3,h4,.big,.logo,.stat b,.cover .brand{ word-spacing:.16em; }
+  /* A1 sizing */ body{ font-size:9pt; line-height:1.34; letter-spacing:-.006em; } table{ font-size:8.4pt; }
+</style>
+</head>
+<body>
+
+<h1>Fiche d'appels terrain · <span class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>Bared</span></h1>
+<div class="sub">3 à 5 appels avant le dépôt du 13 décembre · 10 minutes par appel · un fondateur appelle, un autre note</div>
+
+<div class="box alert"><b>La règle d'or (Mom Test) :</b> on ne présente pas Bared. On demande des <b>faits passés</b> (« la dernière fois que… »), pas des avis (« est-ce que vous utiliseriez… »). Un compliment ne vaut rien. Un chiffre, une date, une facture ou un nom de contact valent beaucoup.</div>
+
+<h2>Qui appeler</h2>
+<table>
+  <tr><th style="width:24%">Profil</th><th>Ce qu'on cherche à savoir</th><th style="width:24%">Hypothèses testées</th></tr>
+  <tr><td class="k">Gérant de coopérative ou de centre de collecte</td><td>Pertes réelles, à quel moment, qui peut agir la nuit, à qui appartient le tank, qui paierait</td><td>H1, H2, H4, H7, H8</td></tr>
+  <tr><td class="k">Laiterie (qualité ou achats)</td><td>Combien de lots refusés, comment c'est payé, intérêt pour surveiller tout le réseau</td><td>H3, H5, H7</td></tr>
+  <tr><td class="k">Frigoriste</td><td>Signes avant une panne, interventions de nuit, envie d'être partenaire</td><td>H6, H8</td></tr>
+  <tr><td class="k">Pharmacien (segment 2)</td><td>Produits perdus au froid, contrôles, ce qu'il utilise aujourd'hui</td><td>Segment de secours</td></tr>
+</table>
+
+<h2>Les 3 questions, pour tout le monde</h2>
+<ol>
+  <li><b>« Racontez-moi la dernière fois que du lait (ou des produits) a été perdu ou refusé à cause du froid. Quand ? Combien de litres ou de dirhams ? »</b></li>
+  <li><b>« Comment l'avez-vous su, à quelle heure, et qu'avez-vous pu faire ? »</b> (Qui était sur place ? Y a-t-il un groupe électrogène, un autre tank, un frigoriste joignable ?)</li>
+  <li><b>« Qui a payé la perte ? Avez-vous déjà payé pour l'éviter : alarme, maintenance, assurance ? Combien ? »</b></li>
+</ol>
+<p style="margin-top:2mm;"><b>Pour finir, toujours :</b> « Qui d'autre devrais-je appeler ? » et, seulement à la fin, « Si un service vous prévenait à temps et appelait le frigoriste, qui chez vous déciderait de le payer ? »</p>
+
+<h2>Questions en plus selon le profil</h2>
+<table>
+  <tr><td class="k">Gérant</td><td>« Le tank vous appartient, ou à la laiterie ? » · « Le lait du soir arrive à quelle température, et il met combien de temps à refroidir ? » · « Combien de coupures de courant le mois dernier ? »</td></tr>
+  <tr><td class="k">Laiterie</td><td>« Combien de lots refusés ou déclassés le mois dernier, sur combien de centres ? » · « Comment le paiement dépend-il de la qualité ? » · « Avez-vous eu un litige sur qui était responsable ? »</td></tr>
+  <tr><td class="k">Frigoriste</td><td>« Avant qu'un compresseur lâche, qu'est-ce que vous remarquez ? » · « Combien d'appels de nuit par mois ? » · « En combien de temps pouvez-vous arriver ? »</td></tr>
+  <tr><td class="k">Pharmacien</td><td>« Avez-vous déjà perdu de l'insuline ou des vaccins à cause du réfrigérateur ? » · « Que vous demande-t-on lors des inspections ? »</td></tr>
+</table>
+
+<h2>Les signaux qui comptent</h2>
+<p><span class="tick"></span><b>Fort :</b> accepte un pilote, même payant à 50 DH · donne le contact de sa laiterie ou d'un autre gérant</p>
+<p><span class="tick"></span><b>Moyen :</b> cite une perte précise avec date et montant · montre une facture de réparation</p>
+<p><span class="tick"></span><b>Faible :</b> « Bonne idée, revenez quand ce sera prêt » (ne compte pas)</p>
+
+<div class="card">
+  <h1 style="font-size:16pt;">Notes d'appel</h1>
+  <div class="sub">Une ligne par appel. Recopiez ensuite les réponses dans le dossier, telles quelles, sans les arranger.</div>
+  <table class="write">
+    <tr><th style="width:4%">#</th><th style="width:18%">Profil, lieu (sans nom si refus)</th><th>Dernière perte : date, quantité, coût</th><th style="width:18%">Comment su, quelle action</th><th style="width:16%">Qui paie, combien déjà dépensé</th><th style="width:14%">Signal (fort, moyen, faible)</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Une citation à mettre sur la diapo 3</h2>
+  <table class="write"><tr><td style="height:22mm;"></td></tr></table>
+
+  <h2>Bilan</h2>
+  <table>
+    <tr><td class="k">Personnes qui citent une perte récente et chiffrée</td><td>…… sur ……</td></tr>
+    <tr><td class="k">Qui peut agir la nuit (H8)</td><td></td></tr>
+    <tr><td class="k">À qui appartiennent les tanks</td><td></td></tr>
+    <tr><td class="k">Payeur le plus probable (H7)</td><td><span class="tick"></span>Coopérative &nbsp; <span class="tick"></span>Laiterie &nbsp; <span class="tick"></span>Assureur</td></tr>
+    <tr><td class="k">Surprise principale</td><td style="height:14mm;"></td></tr>
+  </table>
+  <div class="box">Si ces appels sont faits avant le dépôt, remplacez dans le dossier la mention « hypothèses non encore validées » par « hypothèses partiellement validées (N appels) », et ajoutez les réponses. Si une réponse contredit nos hypothèses, gardez-la : un jury apprécie une équipe qui apprend.</div>
+</div>
+
+</body>
+</html>

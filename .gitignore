@@ -1,0 +1,16 @@
+# Secrets et données de démo du MVP (clés privées des boîtiers, base SQLite)
+MVP/data/
+*.pem
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+
+# Configuration locale de l'outil
+.claude/
+
+# Document du cours (propriété de l'enseignant, non publié)
+Atelier_Imaginez_votre_startup.pdf

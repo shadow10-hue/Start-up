@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bared – Présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&amp;family=Readex+Pro:wght@400;500;600&amp;display=block" rel="stylesheet">
+<style>
+  :root{ --head:'Reem Kufi',Bahnschrift,sans-serif; --body:'Readex Pro','Segoe UI',sans-serif; --sand:#F6F1E7; --paper:#FFFDF8; --safran:#E5A823; --terra:#B9461F; --pat:#D9CCB2;  --night:#1C1A3A; --night2:#2B2862; --teal:#3532C4; --ice:#FFFDF8; --ice2:#E9DFC9;
+    --alert:#B9461F; --alertbg:#F7E4D9; --ink:#1C1A3A; --muted:#5E5A72; --line:#DDD2BD; --ok:#3532C4; --sky:#CFCBE6; }
+  @page{ size:1280px 720px; margin:0; }
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ margin:0; padding:0; background:#fff; font-family:var(--body); color:var(--ink); }
+  .slide{ width:1280px; height:720px; position:relative; overflow:hidden; break-after:page; background:#fff; padding:52px 64px 70px; }
+  .slide.dark{ background:var(--night); color:#fff; }
+  h1,h2,h3{ font-family:var(--head)"Segoe UI", Arial, sans-serif; margin:0; font-weight:600; }
+  h2.t{ font-size:38px; line-height:1.15; color:var(--night); margin-bottom:28px; max-width:1150px; }
+  .dark h2.t{ color:#fff; }
+  .kick{ font-family:var(--head); font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .dark .kick{ color:var(--sky); }
+  .foot{ position:absolute; left:64px; right:64px; bottom:24px; display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .dark .foot{ color:#9E99C4; }
+  .foot b{ font-family:var(--head); letter-spacing:.05em; }
+  .src{ position:absolute; left:64px; right:64px; bottom:48px; font-size:12px; color:var(--muted); }
+  .card{ background:var(--ice); border-radius:14px; padding:20px 22px; }
+  .dark .card{ background:var(--night2); }
+  .row{ display:flex; gap:24px; }
+  .col{ flex:1; }
+  p{ margin:0 0 10px; font-size:18px; line-height:1.45; }
+  ul{ margin:0; padding-left:22px; } li{ font-size:18px; line-height:1.4; margin-bottom:8px; }
+  .big{ font-family:var(--head); font-weight:700; color:var(--night); line-height:1; white-space:nowrap; }
+  .dark .big{ color:#fff; }
+  .lbl{ font-size:16px; color:var(--muted); line-height:1.35; margin-top:8px; }
+  .dark .lbl{ color:#CFCBE6; }
+  .pill{ display:inline-block; white-space:nowrap; font-size:14px; font-weight:600; padding:4px 12px; border-radius:20px; background:var(--ice2); color:var(--night); }
+  .pill.alert{ background:var(--alertbg); color:var(--alert); }
+  .pill.ok{ background:#E4E3F8; color:var(--ok); }
+  .ico{ width:46px; height:46px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--head); font-weight:700; font-size:20px; flex:none; }
+  .ico.alert{ background:var(--alert); }
+  table{ border-collapse:collapse; width:100%; }
+  th{ font-family:var(--head); font-weight:600; font-size:15px; text-align:center; padding:10px 8px; color:var(--night); border-bottom:2px solid var(--night); }
+  th:first-child{ text-align:left; }
+  td{ font-size:16px; padding:10px 8px; border-bottom:1px solid var(--line); text-align:center; }
+  td:first-child{ text-align:left; font-weight:600; }
+  tr.us td{ background:var(--ice); color:var(--night); }
+  .y{ color:var(--ok); font-weight:700; font-size:19px; } .n{ color:#C9C1AE; font-size:19px; } .m{ color:#A97A10; font-weight:700; font-size:15px; }
+  .tl{ display:flex; gap:18px; margin-bottom:16px; align-items:flex-start; }
+  .tl b{ font-family:var(--head); font-size:22px; width:84px; flex:none; }
+  .tl .dot{ position:absolute; left:2px; width:22px; height:22px; border-radius:50%; }
+  .tl p{ margin:0; }
+
+  /* ===== Thème A1 · zellige / Majorelle ===== */
+  html,body{ font-family:var(--body); }
+  h1,h2,h3,h4{ font-family:var(--head); }
+  .star{ clip-path:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%); }
+  li::marker{ color:var(--teal); }
+  .logo{ font-family:var(--head); letter-spacing:.04em; }
+  .logo .ar{ color:var(--teal); font-weight:700; margin-right:.25em; letter-spacing:0; }
+
+  .slide{ background:var(--sand); isolation:isolate; }
+  .slide::before{ content:""; position:absolute; top:0; right:0; width:620px; height:250px; z-index:-1;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g fill='none' stroke='%23D9CCB2' stroke-width='1.2'><rect x='10' y='10' width='28' height='28'/><rect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/></g></svg>"); opacity:.6;
+    -webkit-mask-image:radial-gradient(ellipse at top right,#000 25%,transparent 72%); }
+  .slide.dark{ background:var(--night); }
+  .slide.dark::before{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g fill='none' stroke='%233A3780' stroke-width='1.2'><rect x='10' y='10' width='28' height='28'/><rect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/></g></svg>"); opacity:.9; }
+  h2.t{ color:var(--ink); font-weight:600; letter-spacing:-.005em; }
+  .kick{ font-family:var(--body); color:var(--teal); font-weight:600; display:flex; align-items:center; gap:10px; }
+  .kick::before{ content:""; width:14px; height:14px; background:currentColor; clip-path:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%); flex:none; }
+  .dark .kick{ color:var(--safran); }
+  .card{ background:var(--paper); border-radius:20px; box-shadow:0 12px 30px -18px rgba(28,26,58,.35); }
+  .dark .card{ background:var(--night2); box-shadow:none; }
+  .big{ font-family:var(--head); }
+  .ico{ border-radius:0; width:52px; height:52px; clip-path:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%); font-family:var(--head); font-size:18px; }
+  .pill{ border-radius:999px; background:#E9DFC9; color:var(--ink); }
+  .pill.ok{ background:#E4E3F8; color:var(--teal); }
+  .pill.alert{ background:#F7E4D9; color:var(--alert); }
+  th{ font-family:var(--head); color:var(--ink); border-bottom:2px solid var(--ink); }
+  td{ border-bottom:1px solid #DDD2BD; }
+  tr.us td{ background:#E4E3F8; color:var(--teal); }
+  .tl .dot{ border-radius:0; width:18px; height:18px; left:4px; transform:rotate(45deg); }
+  .tl b{ font-family:var(--head); }
+  .foot{ align-items:baseline; }
+  .foot .logo{ font-size:15px; color:var(--ink); }
+  .dark .foot .logo{ color:#F6F1E7; }
+  .dark .foot .logo .ar{ color:var(--safran); }
+  .foot .logo .ar{ font-size:19px; }
+  h1,h2,h3,h4,.big,.logo,.stat b,.cover .brand{ word-spacing:.16em; }
+</style>
+</head>
+<body>
+
+<!-- 1 TITRE -->
+<section class="slide dark" style="padding:0;">
+  <div style="position:absolute; left:80px; top:150px; width:640px;">
+    <div class="kick">Atelier « Imaginez votre startup »</div>
+    <div style="display:flex; align-items:baseline; gap:26px;"><span lang="ar" dir="rtl" style="font-family:var(--head); font-weight:700; font-size:96px; line-height:1; color:var(--safran);">بارد</span><h1 style="font-size:112px; line-height:1; letter-spacing:.03em;">Bared</h1></div>
+    <div style="font-family:var(--head); font-size:28px; color:var(--sky); margin-top:10px; letter-spacing:.06em; text-transform:uppercase;">Le gardien du froid</div>
+    <p style="font-size:25px; margin-top:36px; color:#F6F1E7; line-height:1.45;">Objectif <span style="color:#E5A823">zéro perte au froid</span> : on surveille, on prédit, on agit, et on le prouve.</p><p style="font-size:19px; color:#CFCBE6; margin-top:6px;">Lancement : les centres de collecte de lait du Tadla.</p>
+  </div>
+  <div style="position:absolute; right:80px; top:110px; width:440px; height:440px;">
+    <svg aria-hidden="true" width="440" height="440" viewBox="0 0 100 100" style="position:absolute; inset:0;">
+      <g fill="none" stroke="#3532C4" stroke-width=".5" stroke-dasharray="2 1.4" transform="rotate(10 50 50)"><rect x="6" y="6" width="88" height="88"/><rect x="6" y="6" width="88" height="88" transform="rotate(45 50 50)"/></g>
+      <g fill="#3532C4"><rect x="17" y="17" width="66" height="66"/><rect x="17" y="17" width="66" height="66" transform="rotate(45 50 50)"/></g>
+      <g fill="#F6F1E7"><rect x="29" y="29" width="42" height="42" opacity=".1"/></g>
+    </svg>
+    <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#F6F1E7;">
+      <div style="font-size:14px; letter-spacing:.12em; text-transform:uppercase; opacity:.85;">Tank n° 2 · 2 000 L</div>
+      <div style="font-family:var(--head); font-size:92px; font-weight:700; line-height:1.05;">4,1<span style="font-size:40px;"> °C</span></div>
+      <div style="font-size:16px;">refroidissement terminé</div>
+      <div style="margin-top:12px; font-size:13px; font-weight:600; background:#E5A823; color:#1C1A3A; padding:5px 14px; border-radius:999px;">✓ sonde dans le lait · relevés signés</div>
+    </div>
+  </div>
+  <div class="foot" style="bottom:30px;"><span>Ing. IA &amp; Cybersécurité, 5<sup>e</sup> année · Pr. A. ABOUHILAL · 14 décembre 2026</span><span>Youssef AIT KARROUM · CEO</span><b>1 / 12</b></div>
+</section>
+
+<!-- 2 PROBLÈME -->
+<section class="slide">
+  <div class="kick">Problème</div>
+  <h2 class="t">Au Maroc, une grande partie de la nourriture se perd avant d'arriver à table</h2>
+  <div class="row" style="gap:20px;">
+    <div class="card col"><div class="big" style="font-size:54px;">4,2 Mt</div><div class="lbl">de nourriture gaspillée en 2022</div></div>
+    <div class="card col"><div class="big" style="font-size:54px;">113 kg</div><div class="lbl">par habitant et par an, contre 91 kg en 2021</div></div>
+    <div class="card col"><div class="big" style="font-size:54px;">20–40 %</div><div class="lbl">de pertes sur fruits, légumes et céréales entre récolte et vente</div></div>
+    <div class="card col" style="background:var(--alertbg);"><div class="big" style="font-size:54px; color:var(--alert);">1,6 Md m³</div><div class="lbl">d'eau utilisée pour des aliments jamais mangés</div></div>
+  </div>
+  <div class="row" style="margin-top:34px; align-items:center;">
+    <div class="ico alert">!</div>
+    <p style="font-size:22px; margin:0;">Le maillon faible n'est pas chez les grands distributeurs. Il est chez les <b>petits acteurs du froid</b> : centres de collecte de lait, pharmacies, chambres froides des souks. Chez eux, une panne ou une coupure de courant passe inaperçue jusqu'au matin.</p>
+  </div>
+  <div class="src">Sources : Le360 (indice du gaspillage alimentaire du PNUE), Le Matin, Hespress (jusqu'à 30 % des fraises perdues), Le Desk</div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Saad eddine El JARIDA · CMO</span><b>2 / 12</b></div>
+</section>
+
+<!-- 3 CAS AHMED -->
+<section class="slide">
+  <div class="kick">Qui souffre, et combien</div>
+  <h2 class="t">Le soir, le lait chaud doit refroidir : si le froid lâche, la nuit coûte 10&nbsp;000&nbsp;DH</h2>
+  <div class="row" style="gap:36px;">
+    <div style="flex:1.45;">
+      <div style="font-size:16px; color:var(--muted); margin-bottom:14px;">Scénario illustratif : Ahmed, gérant d'un centre de collecte près de Béni Mellal</div>
+      <div style="position:relative; padding-left:34px;">
+        <div style="position:absolute; left:11px; top:8px; bottom:8px; width:3px; background:var(--ice2);"></div>
+        <div class="tl"><div class="dot" style="background:var(--teal);"></div><b style="color:var(--teal);">19 h</b><p>Le lait du soir arrive des fermes à près de 28 °C. Le tank doit descendre 2 000 L sous 4 °C.</p></div>
+        <div class="tl"><div class="dot" style="background:var(--alert);"></div><b style="color:var(--alert);">21 h</b><p>Coupure de courant. Le compresseur s'arrête. Personne n'est prévenu.</p></div>
+        <div class="tl"><div class="dot" style="background:#E5A823;"></div><b style="color:var(--alert);">21–7 h</b><p>Le lait reste entre 15 et 20 °C : les bactéries se multiplient.</p></div>
+        <div class="tl" style="margin-bottom:0;"><div class="dot" style="background:var(--night);"></div><b style="color:var(--night);">7 h</b><p>Le test de la laiterie déclasse le lot. Et Ahmed ne peut pas prouver qu'il est parti froid.</p></div>
+      </div>
+      <div class="card" style="background:var(--alertbg); margin-top:22px; display:flex; align-items:center; gap:22px;">
+        <div class="big" style="font-size:46px; color:var(--alert);">≈ 10 000 DH</div>
+        <div class="lbl" style="margin:0; color:var(--ink);">perdus en une nuit<br>(2 000 L × environ 5 DH/L, à confirmer en entretien)</div>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="card" style="height:100%;">
+        <div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:14px;">Pourquoi le lait du Tadla en premier</div>
+        <div style="margin-bottom:14px;"><div class="big" style="font-size:38px;">47 %</div><div class="lbl" style="margin-top:4px;">du lait national vient de 3 régions, dont Béni Mellal-Khénifra (HCP)</div></div>
+        <div style="margin-bottom:14px;"><div class="big" style="font-size:38px;">2 800</div><div class="lbl" style="margin-top:4px;">centres de collecte au Maroc (2017)</div></div>
+        <div style="font-size:16px; line-height:1.4; border-top:1px solid var(--ice2); padding-top:12px;"><b>Les laiteries perdent autant que les gérants.</b> Elles possèdent souvent une partie du matériel : elles peuvent payer pour tout leur réseau.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Saad eddine El JARIDA · CMO</span><b>3 / 12</b></div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="slide dark">
+  <div class="kick">Solution</div>
+  <h2 class="t">Un service complet : on surveille, on prédit, on agit, et on le prouve</h2>
+  <div class="row" style="gap:14px; align-items:stretch;">
+    <div class="card col"><div class="ico" style="margin-bottom:12px;">1</div><div style="font-family:var(--head); font-size:24px; margin-bottom:8px;">Surveiller</div><p style="font-size:16px; color:#E4E1F3;">Boîtier modulaire à environ 480 DH : deux sondes scellées, courant du compresseur. <b style="color:#fff">Batterie 24 h</b>, GSM et SMS de secours, stockage local.</p></div>
+    <div class="card col"><div class="ico" style="margin-bottom:12px;">2</div><div style="font-family:var(--head); font-size:24px; margin-bottom:8px;">Prédire</div><p style="font-size:16px; color:#E4E1F3;"><b style="color:#fff">Temps avant refus</b> du lait. Compresseur qui consomme anormalement. Puis prédiction des pannes, avec les données des pilotes.</p></div>
+    <div class="card col"><div class="ico alert" style="margin-bottom:12px;">3</div><div style="font-family:var(--head); font-size:24px; margin-bottom:8px;">Agir</div><p style="font-size:16px; color:#E4E1F3;">Vocal <b style="color:#fff">en darija</b> avec l'action à faire, escalade vers le gardien, <b style="color:#fff">appel automatique au frigoriste</b> partenaire.</p></div>
+    <div class="card col"><div class="ico" style="margin-bottom:12px; background:#3532C4;">4</div><div style="font-family:var(--head); font-size:24px; margin-bottom:8px;">Prouver</div><p style="font-size:16px; color:#E4E1F3;">Relevés <b style="color:#fff">signés et chaînés</b> : toute modification se voit. Rapport pour la laiterie, l'assureur ou l'ONSSA.</p></div>
+  </div>
+  <div class="row" style="margin-top:24px; gap:24px; align-items:center;">
+    <div style="font-size:20px; color:#F6F1E7; flex:1.3;">On ne vend pas un détecteur de fumée, mais <span style="color:#E5A823">le détecteur, les pompiers et l'attestation pour l'assurance</span>.</div>
+    <div style="flex:1; font-size:15px; color:#CFCBE6; border-left:2px solid var(--teal); padding-left:16px;">Un capteur grand public à 100 DH alerte en Wi-Fi, sur secteur : il s'éteint pendant la coupure, au pire moment.</div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Zine-Elabidine CHOUALI · CTO</span><b>4 / 12</b></div>
+</section>
+
+<!-- 5 MVP RÉALISÉ -->
+<section class="slide">
+  <div class="kick">MVP réalisé · démo en direct</div>
+  <h2 class="t">Le MVP tourne : temps restant, action à faire, preuve</h2>
+  <div class="row" style="gap:26px; align-items:flex-start;">
+    <img src="img/mvp_cf2.png" alt="Tableau de bord Bared pendant la coupure" style="width:790px; flex:none; border-radius:18px; box-shadow:0 16px 36px -20px rgba(28,26,58,.55);">
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="padding:14px 16px; background:var(--alertbg);"><div class="big" style="font-size:38px; color:var(--alert);">2,8 h</div><div class="lbl" style="margin-top:4px; font-size:14.5px; color:var(--ink);">avant refus, affiché à 21 h 25 pendant la coupure</div></div>
+      <div class="card" style="padding:14px 16px;"><div class="big" style="font-size:30px;">20 min</div><div class="lbl" style="margin-top:4px; font-size:14.5px;">gérant, puis gardien, puis frigoriste si personne ne répond</div></div>
+      <div class="card" style="padding:14px 16px; background:var(--night); color:#fff;"><div class="big" style="font-size:30px; color:#fff;">8 / 8</div><div style="margin-top:4px; font-size:14.5px; color:#CFCBE6;">attaques bloquées · 18 tests automatiques</div></div>
+      <div style="font-size:13px; color:var(--muted); line-height:1.4;">Boîtier simulé, même format de relevé que le futur ESP32. Paramètres du modèle à calibrer avec une laiterie.</div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Zine-Elabidine CHOUALI · CTO</span><b>5 / 12</b></div>
+</section>
+
+<!-- 6 INNOVATION / TRL / GRILLE -->
+<section class="slide">
+  <div class="kick">Positionner</div>
+  <h2 class="t">Une IA honnête : des règles d'abord, la prédiction quand les données sont là</h2>
+  <div class="row" style="gap:30px;">
+    <div style="flex:1;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:14px;">Type d'innovation</div>
+      <div class="card" style="padding:14px 18px; margin-bottom:10px;"><b style="font-size:18px;">Frugale</b><div class="lbl" style="margin-top:4px;">Sans Wi-Fi, sans courant, en darija</div></div>
+      <div class="card" style="padding:14px 18px; margin-bottom:10px;"><b style="font-size:18px;">De service et de procédé</b><div class="lbl" style="margin-top:4px;">Un service complet, pas un simple capteur</div></div>
+      <div class="card" style="padding:14px 18px;"><b style="font-size:18px;">Architecturale</b><div class="lbl" style="margin-top:4px;">IoT + IA + cryptographie, assemblés autrement</div></div>
+    </div>
+    <div style="flex:1.05;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:14px;">Trajectoire TRL</div>
+      <div style="display:flex; flex-direction:column-reverse; gap:5px;">
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:var(--ice2); color:var(--night); display:flex; align-items:center; justify-content:center; font-weight:700;">2</div><span style="font-size:16px;">Concept et analyse · fait</span></div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:var(--night); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">3</div><span style="font-size:16px;"><b>Aujourd'hui</b> · MVP logiciel ; mois 1 : vrai capteur</span></div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">4</div><span style="font-size:16px;">Mois 3 · prototype, <b>IA 1 : règles</b></span></div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:var(--alert); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">5</div><span style="font-size:16px;"><b>Mois 6</b> · 5 sites, <b>IA 2 : anomalies</b></span></div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:var(--ice2); color:var(--night); display:flex; align-items:center; justify-content:center; font-weight:700;">6</div><span style="font-size:16px;">Mois 12 · 60 sites, frigoristes</span></div>
+        <div style="display:flex; align-items:center; gap:10px;"><div style="width:44px; height:34px; border-radius:6px; background:#EFE8DA; color:var(--night); display:flex; align-items:center; justify-content:center; font-weight:700;">7</div><span style="font-size:16px;">Mois 18 · <b>IA 3 : prédiction</b></span></div>
+      </div>
+    </div>
+    <div style="flex:1.25;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:14px;">Grille des 4 critères</div>
+      <table>
+        <tr><td style="font-size:16px;">Désirable</td><td style="text-align:left; font-weight:400; font-size:15px;">Perte visible dès la 1<sup>re</sup> nuit ; l'alerte dit quoi faire</td><td><span class="pill ok">Oui</span></td></tr>
+        <tr><td style="font-size:16px;">Faisable</td><td style="text-align:left; font-weight:400; font-size:15px;">Boîtier à 480 DH, IA en 3 étapes</td><td><span class="pill ok">Oui</span></td></tr>
+        <tr><td style="font-size:16px;">Viable</td><td style="text-align:left; font-weight:400; font-size:15px;">Qui paie : coopérative, laiterie ou assureur ?</td><td><span class="pill alert">À valider</span></td></tr>
+        <tr><td style="font-size:16px;">Responsable</td><td style="text-align:left; font-weight:400; font-size:15px;">Moins de lait et d'eau perdus, loi 09-08 respectée</td><td><span class="pill ok">Oui</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Youssef AIT KARROUM · CEO</span><b>6 / 12</b></div>
+</section>
+
+<!-- 7 MVP -->
+<section class="slide">
+  <div class="kick">Construire · Lean Startup</div>
+  <h2 class="t">Cinq vrais témoignages valent mieux que cinquante chiffres inventés</h2>
+  <div class="card" style="background:var(--alertbg); padding:12px 20px; margin-bottom:18px; font-size:16px;"><b style="color:var(--alert);">Statut :</b> MVP logiciel <b>réalisé et testé</b> (boîtier simulé). Hypothèses terrain non encore validées : pilote prévu, avec des seuils pour continuer ou changer de segment.</div>
+  <div class="row" style="gap:16px;">
+    <div class="card col" style="padding:16px 18px;"><div class="pill" style="margin-bottom:8px;">Tout de suite</div><div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:6px;">3 à 5 appels</div><p style="font-size:15px; margin:0;">Coopérative, laiterie, pharmacie, frigoriste. Trois questions sur des faits passés.</p></div>
+    <div class="card col" style="padding:16px 18px;"><div class="pill" style="margin-bottom:8px;">Semaine 1–2</div><div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:6px;">10 entretiens + faux MVP</div><p style="font-size:15px; margin:0;">L'équipe envoie <b>à la main</b> l'alerte vocale dans 3 centres. Quelqu'un agit-il ? Qui paierait ?</p></div>
+    <div class="card col" style="padding:16px 18px; background:var(--night); color:#fff;"><div class="pill" style="margin-bottom:8px;">8 semaines</div><div style="font-family:var(--head); font-size:20px; margin-bottom:6px;">MVP sur 5 sites</div><p style="font-size:15px; color:#E4E1F3; margin:0;">Boîtier sur batterie, règles, escalade, frigoriste partenaire, journal signé.</p></div>
+  </div>
+  <div class="row" style="gap:30px; margin-top:18px;">
+    <div style="flex:1;">
+      <div style="font-family:var(--head); font-size:19px; color:var(--night); margin-bottom:8px;">Hypothèses qui peuvent tuer le projet</div>
+      <ul style="padding-left:20px;">
+        <li style="font-size:15.5px; margin-bottom:5px;"><b>H1–H2</b> Des pertes réelles, le soir et lors des coupures</li>
+        <li style="font-size:15.5px; margin-bottom:5px;"><b>H7</b> Qui paie : coopérative, laiterie ou assureur ?</li>
+        <li style="font-size:15.5px; margin-bottom:5px;"><b>H8</b> Quelqu'un peut agir la nuit</li>
+        <li style="font-size:15.5px; margin-bottom:5px;"><b>H6</b> Des frigoristes prêts à être partenaires</li>
+      </ul>
+    </div>
+    <div style="flex:1.2;">
+      <div style="font-family:var(--head); font-size:19px; color:var(--night); margin-bottom:8px;">Indicateurs et seuils</div>
+      <table>
+        <tr><td style="font-size:14.5px; padding:5px 8px;">Délai d'alerte</td><td style="font-size:14.5px; padding:5px 8px;">&lt; 5 min</td><td style="font-size:14.5px; padding:5px 8px; font-weight:600;">Relevés perdus</td><td style="font-size:14.5px; padding:5px 8px;">0</td></tr>
+        <tr><td style="font-size:14.5px; padding:5px 8px;">Alertes suivies d'action</td><td style="font-size:14.5px; padding:5px 8px;">≥ 60 %</td><td style="font-size:14.5px; padding:5px 8px; font-weight:600;">Intervention</td><td style="font-size:14.5px; padding:5px 8px;">cible 4 h</td></tr>
+        <tr><td style="font-size:14.5px; padding:5px 8px;">Payeurs prêts à signer</td><td style="font-size:14.5px; padding:5px 8px;">≥ 1 sur 3</td><td style="font-size:14.5px; padding:5px 8px; font-weight:600;">Litres sauvés</td><td style="font-size:14.5px; padding:5px 8px;">&gt; 0</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Saad eddine El JARIDA · CMO</span><b>7 / 12</b></div>
+</section>
+
+<!-- 8 MARCHÉ ET CONCURRENCE -->
+<section class="slide">
+  <div class="kick">Marché</div>
+  <h2 class="t">Concevoir pour tous, lancer sur un seul segment</h2>
+  <div class="row" style="gap:28px;">
+    <div style="width:420px; flex:none;">
+      <div style="font-family:var(--head); font-size:19px; color:var(--night); margin-bottom:10px;">Un boîtier, des modules, quatre phases</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="card" style="padding:10px 16px; background:var(--night); color:#fff;"><b>1 · Lait du Tadla</b> <span style="color:#CFCBE6; font-size:14px;">· 2 sondes, courant · année 1</span></div>
+        <div class="card" style="padding:10px 16px;"><b>2 · Pharmacies, vaccins</b> <span style="color:var(--muted); font-size:14px;">· 2–8 °C, porte · année 2</span></div>
+        <div class="card" style="padding:10px 16px;"><b>3 · Export de fruits</b> <span style="color:var(--muted); font-size:14px;">· humidité, éthylène · année 3</span></div>
+        <div class="card" style="padding:10px 16px;"><b>4 · Camions, restauration</b> <span style="color:var(--muted); font-size:14px;">· GPS, porte · ensuite</span></div>
+      </div>
+      <div class="row" style="gap:8px; margin-top:12px;">
+        <div class="card col" style="padding:10px 12px; text-align:center;"><div class="lbl" style="margin:0; font-size:13px;">TAM</div><div class="big" style="font-size:24px;">&gt; 30 M</div></div>
+        <div class="card col" style="padding:10px 12px; text-align:center;"><div class="lbl" style="margin:0; font-size:13px;">SAM (lait)</div><div class="big" style="font-size:24px;">5 M</div></div>
+        <div class="card col" style="padding:10px 12px; text-align:center; background:var(--ice2);"><div class="lbl" style="margin:0; font-size:13px;">SOM 3 ans</div><div class="big" style="font-size:24px;">2,7 M</div></div>
+      </div>
+      <div style="font-size:13px; color:var(--muted); margin-top:4px;">En DH de revenu annuel, estimations.</div>
+    </div>
+    <div style="flex:1;">
+      <table>
+        <tr><th>Acteur</th><th>Prix bas</th><th>Sans courant</th><th>Prédit</th><th>Agit (darija)</th><th>Prouve</th></tr>
+        <tr class="us"><td style="padding:8px;">Bared</td><td class="y" style="padding:8px;">✓</td><td class="y" style="padding:8px;">✓</td><td class="y" style="padding:8px;">✓</td><td class="y" style="padding:8px;">✓</td><td class="y" style="padding:8px;">✓</td></tr>
+        <tr><td style="padding:8px;">Capteurs grand public (~100 DH)</td><td class="y" style="padding:8px;">✓</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td></tr>
+        <tr><td style="padding:8px;">Alarmes GSM (SMS sur seuil)</td><td class="y" style="padding:8px;">✓</td><td class="m" style="padding:8px;">en partie</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td></tr>
+        <tr><td style="padding:8px;">Contrôleurs de tanks</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td></tr>
+        <tr><td style="padding:8px;">ABA Capital (Maroc)</td><td class="m" style="padding:8px;">?</td><td class="m" style="padding:8px;">?</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td><td class="m" style="padding:8px;">en partie</td></tr>
+        <tr><td style="padding:8px;">Zest Labs, DeltaTrak</td><td class="n" style="padding:8px;">✗</td><td class="m" style="padding:8px;">?</td><td class="y" style="padding:8px;">✓</td><td class="n" style="padding:8px;">✗</td><td class="m" style="padding:8px;">en partie</td></tr>
+        <tr><td style="padding:8px;">Controlant, Tive</td><td class="n" style="padding:8px;">✗</td><td class="y" style="padding:8px;">✓</td><td class="m" style="padding:8px;">en partie</td><td class="n" style="padding:8px;">✗</td><td class="y" style="padding:8px;">✓</td></tr>
+        <tr><td style="padding:8px;">SpoilSafe (Imagine Cup)</td><td class="n" style="padding:8px;">✗</td><td class="m" style="padding:8px;">?</td><td class="y" style="padding:8px;">✓</td><td class="n" style="padding:8px;">✗</td><td class="n" style="padding:8px;">✗</td></tr>
+      </table>
+      <div style="font-size:13.5px; color:var(--muted); margin-top:6px;">Selon notre analyse des offres publiques, à compléter par un relevé de prix.</div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Saad eddine El JARIDA · CMO</span><b>8 / 12</b></div>
+</section>
+
+<!-- 9 MODÈLE ÉCONOMIQUE -->
+<section class="slide">
+  <div class="kick">Modèle</div>
+  <h2 class="t">Matériel loué, trois offres, trois payeurs à tester</h2>
+  <div class="row" style="gap:30px;">
+    <div style="flex:1.15;">
+      <div class="row" style="gap:12px;">
+        <div class="card col" style="padding:16px;"><div class="lbl" style="margin:0;">Alerte</div><div class="big" style="font-size:34px; margin-top:6px;">99 DH</div><div class="lbl" style="font-size:13.5px;">par mois, boîtier inclus</div></div>
+        <div class="card col" style="padding:16px; background:var(--night); color:#fff;"><div style="font-size:16px; color:#CFCBE6;">Prédiction</div><div class="big" style="font-size:34px; margin-top:6px; color:#fff;">149 DH</div><div style="font-size:13.5px; color:#CFCBE6; margin-top:8px;">+ compresseur, frigoriste appelé</div></div>
+        <div class="card col" style="padding:16px;"><div class="lbl" style="margin:0;">Preuve certifiée</div><div class="big" style="font-size:34px; margin-top:6px;">199 DH</div><div class="lbl" style="font-size:13.5px;">+ étalonnage, rapports</div></div>
+      </div>
+      <div class="row" style="gap:12px; margin-top:14px;">
+        <div class="card col" style="padding:14px 18px;">
+          <div style="font-family:var(--head); font-size:18px; color:var(--night); margin-bottom:6px;">Qui paie ? Trois pistes</div>
+          <div style="font-size:15px; line-height:1.5;"><b>Coopérative</b> · l'offre Alerte<br><b>Laiterie</b> · un meilleur lait collecté<br><b>Assureur</b> · moins de sinistres</div>
+        </div>
+        <div class="card col" style="padding:14px 18px; background:var(--alertbg);">
+          <div class="big" style="font-size:34px; color:var(--alert);">10&nbsp;000&nbsp;DH</div>
+          <div class="lbl" style="margin-top:6px; font-size:15px; color:var(--ink);">une nuit ratée = plus de 8 ans d'offre Alerte</div>
+        </div>
+      </div>
+      <div style="font-size:14.5px; margin-top:12px; color:var(--muted);">Prix = hypothèses à confirmer en entretien. Revenus en plus : commission sur les interventions des frigoristes, rapports de conformité.</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-family:var(--head); font-size:19px; color:var(--night); margin-bottom:6px;">Chiffre d'affaires prévu (hypothèses)</div>
+      <div style="display:flex; align-items:flex-end; gap:34px; height:240px; padding:0 20px; border-bottom:2px solid var(--line);">
+        <div style="flex:1; text-align:center;"><div style="font-family:var(--head); font-weight:700; font-size:20px; color:var(--night);">43 k</div><div style="height:8px; background:var(--ice2); border-radius:6px 6px 0 0; margin-top:6px;"></div></div>
+        <div style="flex:1; text-align:center;"><div style="font-family:var(--head); font-weight:700; font-size:20px; color:var(--night);">386 k</div><div style="height:45px; background:var(--teal); border-radius:6px 6px 0 0; margin-top:6px;"></div></div>
+        <div style="flex:1; text-align:center;"><div style="font-family:var(--head); font-weight:700; font-size:20px; color:var(--night);">1,7 M</div><div style="height:195px; background:var(--night); border-radius:6px 6px 0 0; margin-top:6px;"></div></div>
+      </div>
+      <div style="display:flex; gap:34px; padding:8px 20px 0;"><div style="flex:1; text-align:center; font-size:15px;">Année 1<br><span style="color:var(--muted);">60 sites</span></div><div style="flex:1; text-align:center; font-size:15px;">Année 2<br><span style="color:var(--muted);">400 sites</span></div><div style="flex:1; text-align:center; font-size:15px;">Année 3<br><span style="color:var(--muted);">1 500 sites</span></div></div>
+      <div style="font-size:14.5px; margin-top:12px;">Marge brute de 49 à 67 %. Seuil de rentabilité vers <b>550 sites</b>, franchi en année 3. Le parc loué se finance par levée, crédit-bail ou laiterie.</div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Ali AMAGOUN · CFO</span><b>9 / 12</b></div>
+</section>
+
+<!-- 10 SÉCURITÉ -->
+<section class="slide dark">
+  <div class="kick">Protection · sécurité, conformité, risques</div>
+  <h2 class="t">Toute modification d'un relevé se voit, et une sonde déplacée aussi</h2>
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+    <div class="card" style="flex:1; padding:12px 16px;"><div style="font-size:13px; color:var(--sky);">Relevé n° 1041 · 21:00</div><div style="font-family:var(--head); font-size:24px;">9,8 °C · 9,7 °C</div><div style="font-size:13px; color:#CFCBE6;">deux sondes d'accord · signature ✓</div></div>
+    <div style="color:var(--sky); font-size:24px;">→</div>
+    <div class="card" style="flex:1; padding:12px 16px;"><div style="font-size:13px; color:var(--sky);">Relevé n° 1042 · 21:05</div><div style="font-family:var(--head); font-size:24px;">10,1 °C · 10,0 °C</div><div style="font-size:13px; color:#CFCBE6;">haché du n° 1041 · signature ✓</div></div>
+    <div style="color:var(--sky); font-size:24px;">→</div>
+    <div class="card" style="flex:1; padding:12px 16px; background:#4A2318; border:2px solid var(--alert);"><div style="font-size:13px; color:#E5A823;">Relevé n° 1043 · sonde A dans la glace</div><div style="font-family:var(--head); font-size:24px;">0,4 °C · 12,4 °C</div><div style="font-size:13px; color:#E5A823;">sondes en désaccord · alerte fraude</div></div>
+  </div>
+  <div style="font-size:15.5px; color:#CFCBE6; margin-bottom:16px;">Analyse des menaces STRIDE : la signature prouve que la donnée vient du boîtier ; les deux sondes, le scellé et l'IA prouvent qu'elle vient du lait.</div>
+  <div class="row" style="gap:16px;">
+    <div class="card col" style="padding:14px 18px;">
+      <div style="font-family:var(--head); font-size:18px; margin-bottom:8px; color:var(--sky);">Sécurité</div>
+      <ul style="padding-left:18px;">
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Clé dans une puce sécurisée</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Relevés signés et chaînés</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Boîtier scellé, ouverture détectée</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Mises à jour signées</li>
+      </ul>
+    </div>
+    <div class="card col" style="padding:14px 18px;">
+      <div style="font-family:var(--head); font-size:18px; margin-bottom:8px; color:var(--sky);">Conformité (à vérifier)</div>
+      <ul style="padding-left:18px;">
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Loi 09-08 : déclaration CNDP</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Homologation ANRT (radio)</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Étalonnage en laboratoire accrédité</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Complète l'enregistreur certifié</li>
+      </ul>
+    </div>
+    <div class="card col" style="padding:14px 18px; border:2px solid var(--teal);">
+      <div style="font-family:var(--head); font-size:18px; margin-bottom:8px; color:var(--sky);">Risques</div>
+      <ul style="padding-left:18px;">
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Boîtier muet = alerte</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Perte malgré tout : contrat plafonné + RC pro</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">Zone rurale : frigoristes locaux</li>
+        <li style="font-size:14.5px; color:#F6F1E7; margin-bottom:4px;">WhatsApp en panne : SMS et appel</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Chafiq BOOULGHALLAT · RSSI</span><b>10 / 12</b></div>
+</section>
+
+<!-- 11 PI -->
+<section class="slide">
+  <div class="kick">Protection · propriété intellectuelle</div>
+  <h2 class="t">Garder les données secrètes, déposer la marque, ouvrir le vérificateur</h2>
+  <div class="row" style="gap:32px;">
+    <div style="flex:1.45;">
+      <table>
+        <tr><th>Actif</th><th style="text-align:left;">Protection</th><th style="text-align:left;">Quand</th></tr>
+        <tr><td style="padding:9px 8px;">Modèles, données de pannes</td><td style="text-align:left; padding:9px 8px;"><span class="pill">Secret des affaires</span></td><td style="text-align:left; padding:9px 8px;">Dès maintenant</td></tr>
+        <tr><td style="padding:9px 8px;">Nom « Bared » et logo</td><td style="text-align:left; padding:9px 8px;"><span class="pill">Marque OMPIC</span></td><td style="text-align:left; padding:9px 8px;">Mois 3 (classes 9 et 42)</td></tr>
+        <tr><td style="padding:9px 8px;">Code du firmware et de la plateforme</td><td style="text-align:left; padding:9px 8px;"><span class="pill">Droit d'auteur</span></td><td style="text-align:left; padding:9px 8px;">Automatique</td></tr>
+        <tr><td style="padding:9px 8px;">Deux sondes + contrôle « liquide » + journal signé</td><td style="text-align:left; padding:9px 8px;"><span class="pill alert">Brevet à évaluer</span></td><td style="text-align:left; padding:9px 8px;">Antériorité au mois 6</td></tr>
+        <tr><td style="padding:9px 8px;">Réseau de frigoristes, contrats laiteries</td><td style="text-align:left; padding:9px 8px;"><span class="pill">Avance terrain</span></td><td style="text-align:left; padding:9px 8px;">Exclusivités régionales</td></tr>
+        <tr><td style="padding:9px 8px;">Données des clients</td><td style="text-align:left; padding:9px 8px;"><span class="pill">Contrat</span></td><td style="text-align:left; padding:9px 8px;">Le client reste propriétaire</td></tr>
+      </table>
+      <div style="font-size:15px; color:var(--muted); margin-top:10px;">Aucun code publié avant la décision sur le brevet. Le brevet est une option, pas une promesse.</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:14px;">Choix des licences</div>
+      <div class="card" style="padding:14px 18px; margin-bottom:10px;"><b style="font-size:17px;">Briques tierces : Apache 2.0, MIT, BSD</b><div class="lbl" style="font-size:15px; margin-top:4px;">ESP-IDF, FreeRTOS, mbedTLS, FastAPI. Pas de GPL dans le firmware.</div></div>
+      <div class="card" style="padding:14px 18px; margin-bottom:10px; background:var(--night); color:#fff;"><b style="font-size:17px;">Notre cœur : propriétaire</b><div style="font-size:15px; margin-top:4px; color:#CFCBE6;">Firmware, modèles et plateforme, vendus en abonnement.</div></div>
+      <div class="card" style="padding:14px 18px; background:#E4E3F8;"><b style="font-size:17px;">Vérificateur : open source, plus tard</b><div class="lbl" style="font-size:15px; margin-top:4px; color:var(--ink);">Publié après la décision sur le brevet. La laiterie ou l'assureur vérifient une preuve sans nous faire confiance.</div></div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED</b><span>Ali AMAGOUN · CFO</span><b>11 / 12</b></div>
+</section>
+
+<!-- 12 ÉQUIPE ET DEMANDE -->
+<section class="slide dark">
+  <div class="kick">Demande</div>
+  <h2 class="t">600&nbsp;000&nbsp;DH pour 60 sites, un réseau de frigoristes et un premier payeur</h2>
+  <div class="row" style="gap:36px;">
+    <div style="flex:1;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--sky); margin-bottom:12px;">L'équipe fondatrice</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:14px;"><div class="ico">YA</div><div><b style="font-size:17px;">Youssef AIT KARROUM</b><div style="font-size:14px; color:#CFCBE6;">CEO · vision, coordination, pitch</div></div></div>
+        <div style="display:flex; align-items:center; gap:14px;"><div class="ico">ZC</div><div><b style="font-size:17px;">Zine-Elabidine CHOUALI</b><div style="font-size:14px; color:#CFCBE6;">CTO · capteur, IA, MVP</div></div></div>
+        <div style="display:flex; align-items:center; gap:14px;"><div class="ico">CB</div><div><b style="font-size:17px;">Chafiq BOOULGHALLAT</b><div style="font-size:14px; color:#CFCBE6;">RSSI · sécurité, loi 09-08</div></div></div>
+        <div style="display:flex; align-items:center; gap:14px;"><div class="ico">SJ</div><div><b style="font-size:17px;">Saad eddine El JARIDA</b><div style="font-size:14px; color:#CFCBE6;">CMO · terrain, clients, canaux</div></div></div>
+        <div style="display:flex; align-items:center; gap:14px;"><div class="ico">AA</div><div><b style="font-size:17px;">Ali AMAGOUN</b><div style="font-size:14px; color:#CFCBE6;">CFO · finance, PI</div></div></div>
+      </div>
+    </div>
+    <div style="flex:1.05;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--sky); margin-bottom:12px;">Usage des fonds (DH)</div>
+      <div style="display:flex; flex-direction:column; gap:9px; font-size:15px;">
+<div><div style="display:flex; justify-content:space-between;"><span>Équipe (5 × 5 000 DH, 12 mois)</span><b>300 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:100%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+<div><div style="display:flex; justify-content:space-between;"><span>Réserve</span><b>86 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:29%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+<div><div style="display:flex; justify-content:space-between;"><span>Prototypes, étalonnage, 60 boîtiers</span><b>79 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:26%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+<div><div style="display:flex; justify-content:space-between;"><span>Terrain, frigoristes partenaires</span><b>60 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:20%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+<div><div style="display:flex; justify-content:space-between;"><span>CNDP, ANRT, marque, assurance</span><b>45 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:15%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+<div><div style="display:flex; justify-content:space-between;"><span>Hébergement, SIM, messagerie</span><b>30 k</b></div><div style="height:9px; background:var(--night2); border-radius:5px;"><div style="width:10%; height:100%; background:var(--sky); border-radius:5px;"></div></div></div>
+      </div>
+      <div style="font-size:14px; color:#CFCBE6; margin-top:12px;">Sources visées : subvention et prêt d'honneur (types Innov Idea et Innov Start), fondateurs, pilote payé par une laiterie ou un assureur, concours.</div>
+    </div>
+    <div style="width:250px; flex:none;">
+      <div style="font-family:var(--head); font-size:20px; color:var(--sky); margin-bottom:12px;">Jalons</div>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:15px;">
+        <div class="card" style="padding:9px 14px;"><b style="color:var(--sky);">M1</b> · entretiens et faux MVP</div>
+        <div class="card" style="padding:9px 14px;"><b style="color:var(--sky);">M3</b> · prototype, IA 1, TRL 4</div>
+        <div class="card" style="padding:9px 14px;"><b style="color:var(--sky);">M6</b> · 5 sites, IA 2, TRL 5</div>
+        <div class="card" style="padding:9px 14px;"><b style="color:var(--sky);">M9</b> · 30 sites, homologation</div>
+        <div class="card" style="padding:9px 14px; background:var(--alert);"><b>M12</b> · 60 sites, payeur signé</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED · le gardien du froid</b><span>Youssef AIT KARROUM · CEO</span><b>12 / 12</b></div>
+</section>
+
+</body>
+</html>
