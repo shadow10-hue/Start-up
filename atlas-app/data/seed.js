@@ -132,15 +132,36 @@ export const CLIENTS_DEMO = Object.freeze([
 /**
  * Cohortes d'équipements semblables. L'excès d'énergie se mesure par rapport
  * à la médiane d'une cohorte, pas à un chiffre inventé.
+ *
+ * Le TYPE seul ne suffit pas à rendre deux équipements comparables : une
+ * chambre froide de restaurant (6 000 L, 750 W) et une chambre d'entrepôt
+ * (24 000 L, 2 200 W) sont toutes deux des « chambres », mais les mettre dans
+ * la même cohorte donnait un excès de +178 % à l'entrepôt, qui ne consomme
+ * pourtant rien d'anormal. La cohorte porte donc aussi une tranche de
+ * capacité.
  */
-export const COHORTES = Object.freeze({
-  tank: 'tanks-2000L',
-  chambre: 'chambres-froides',
-  frigo: 'frigos-medicaments',
-  congelateur: 'congelateurs',
-  vitrine: 'vitrines-refrigerees',
+const TRANCHES = Object.freeze([
+  { max: 1000, nom: 'petit' },
+  { max: 10000, nom: 'moyen' },
+  { max: Infinity, nom: 'grand' }
+]);
+
+const LIBELLE_TYPE = Object.freeze({
+  tank: 'tanks', chambre: 'chambres-froides', frigo: 'frigos-medicaments',
+  congelateur: 'congelateurs', vitrine: 'vitrines-refrigerees',
   caisse: 'caisses-frigorifiques'
 });
+
+/**
+ * Nom de la cohorte d'un équipement : son type et sa tranche de capacité.
+ * @param {string} type
+ * @param {number} volumeL
+ * @returns {string}
+ */
+export const cohorteDe = (type, volumeL) => {
+  const tranche = TRANCHES.find((t) => (volumeL ?? 0) <= t.max).nom;
+  return `${LIBELLE_TYPE[type] ?? type}-${tranche}`;
+};
 
 /**
  * Taille des cohortes de comparaison. Ce sont des équipements simulés du même

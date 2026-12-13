@@ -155,7 +155,7 @@ describe('MockAdapter · lecture des fixtures', () => {
   });
 
   test('rend la cohorte de comparaison', async () => {
-    const c = await DS.cohorte('tanks-2000L');
+    const c = await DS.cohorte('tanks-moyen');
     assert.equal(c.length, 12);
   });
 

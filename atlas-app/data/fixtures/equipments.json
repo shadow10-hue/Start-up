@@ -11,7 +11,7 @@
     },
     "puissanceW": 1100,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "tanks-2000L"
+    "cohorte": "tanks-moyen"
   },
   {
     "id": "eqp-resto-1",
@@ -25,7 +25,7 @@
     },
     "puissanceW": 750,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "chambres-froides"
+    "cohorte": "chambres-froides-moyen"
   },
   {
     "id": "eqp-pharma-1",
@@ -39,7 +39,7 @@
     },
     "puissanceW": 180,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "frigos-medicaments"
+    "cohorte": "frigos-medicaments-petit"
   },
   {
     "id": "eqp-commerce-1",
@@ -53,7 +53,7 @@
     },
     "puissanceW": 620,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "vitrines-refrigerees"
+    "cohorte": "vitrines-refrigerees-petit"
   },
   {
     "id": "eqp-commerce-2",
@@ -67,7 +67,7 @@
     },
     "puissanceW": 620,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "vitrines-refrigerees"
+    "cohorte": "vitrines-refrigerees-petit"
   },
   {
     "id": "eqp-entrepot-1",
@@ -81,7 +81,7 @@
     },
     "puissanceW": 2200,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "chambres-froides"
+    "cohorte": "chambres-froides-grand"
   },
   {
     "id": "eqp-camion-1",
@@ -95,6 +95,6 @@
     },
     "puissanceW": 900,
     "installeLe": "2026-11-13T00:00:00.000Z",
-    "cohorte": "caisses-frigorifiques"
+    "cohorte": "caisses-frigorifiques-grand"
   }
 ]

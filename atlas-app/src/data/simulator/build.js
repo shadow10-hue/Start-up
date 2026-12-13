@@ -9,7 +9,7 @@ import { PROFILS } from './profiles.js';
 import { genereReleves } from './generate.js';
 import { construitIncidents, conformite, reactionMediane } from './incidents.js';
 import { kwh } from './fridge.js';
-import { CLIENTS_DEMO, COHORTES, TAILLE_COHORTE, PREMIER_BOITIER } from '../../../data/seed.js';
+import { CLIENTS_DEMO, cohorteDe, TAILLE_COHORTE, PREMIER_BOITIER } from '../../../data/seed.js';
 
 /** Capteurs supplémentaires selon le métier. */
 const capteursExtra = (metier) => {
@@ -93,7 +93,7 @@ export const construitJeu = (o = {}) => {
       plage: Object.freeze({ ...profil.plage }),
       puissanceW: profil.equipement.puissanceW,
       installeLe: debut.toISOString(),
-      cohorte: COHORTES[profil.equipement.type]
+      cohorte: cohorteDe(profil.equipement.type, profil.equipement.volumeL)
     }));
 
     // Relevés : 30 jours au pas demandé.
@@ -265,7 +265,7 @@ const ajouteVitrineTemoin = (out, d, siteId, profil, debut, nbJours, pasMin, rc,
     volumeL: profil.equipement.volumeL,
     plage: Object.freeze({ ...profil.plage }),
     puissanceW: profil.equipement.puissanceW,
-    installeLe: debut.toISOString(), cohorte: COHORTES.vitrine
+    installeLe: debut.toISOString(), cohorte: cohorteDe('vitrine', profil.equipement.volumeL)
   }));
 
   // Rideau baissé la nuit : moins d'apport, donc moins de marche.
