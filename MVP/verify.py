@@ -1,11 +1,11 @@
-"""Vérificateur indépendant d'un journal Bared (le futur outil open source).
+"""Vérificateur indépendant d'un journal Raqibe (le futur outil open source).
 
-Une laiterie, un assureur ou l'ONSSA peut vérifier un journal exporté SANS faire confiance à Bared :
+Une laiterie, un assureur ou l'ONSSA peut vérifier un journal exporté SANS faire confiance à Raqibe :
 il suffit de ce fichier, de la bibliothèque « cryptography » et de la clé publique du boîtier
 (gravée dans la puce, et remise au client à l'installation).
 
 Le journal contient aussi les CHANGEMENTS DE RÉGLAGE (seuils, profil, pose) : ils sont signés par
-la clé du serveur Bared, chaînés entre eux et ancrés sur le relevé qui les précède. On voit donc
+la clé du serveur Raqibe, chaînés entre eux et ancrés sur le relevé qui les précède. On voit donc
 qui a changé quoi, et quand, et un réglage effacé ou modifié après coup se voit.
 
     python verify.py journal_CF-2.json
@@ -55,10 +55,10 @@ def check_sig(pub, sig, data):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Vérifie un journal Bared exporté")
+    ap = argparse.ArgumentParser(description="Vérifie un journal Raqibe exporté")
     ap.add_argument("journal")
     ap.add_argument("--pubkey", help="clé publique PEM du boîtier (sinon celle du fichier)")
-    ap.add_argument("--server-pubkey", help="clé publique PEM du serveur Bared (sinon celle du fichier)")
+    ap.add_argument("--server-pubkey", help="clé publique PEM du serveur Raqibe (sinon celle du fichier)")
     a = ap.parse_args()
 
     with open(a.journal, encoding="utf-8") as f:

@@ -1,4 +1,4 @@
-// Bared · application. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs / value.
+// Raqibe · application. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs / value.
 "use strict";
 
 const $ = (id) => document.getElementById(id);

@@ -1,4 +1,4 @@
-// Bared · rapport mensuel imprimable. Données insérées avec textContent uniquement.
+// Raqibe · rapport mensuel imprimable. Données insérées avec textContent uniquement.
 "use strict";
 const $ = (id) => document.getElementById(id);
 function row(tb, a, b) { const tr = document.createElement("tr"); for (const v of [a, b]) { const td = document.createElement("td"); td.textContent = String(v); tr.append(td); } tb.append(tr); }
@@ -13,7 +13,7 @@ async function main() {
   if (!r.ok) { $("r-err").textContent = `Rapport indisponible : ${d.error || r.status}`; return; }
   const [y, m] = d.mois.split("-");
   const mois = new Date(Number(y), Number(m) - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-  document.title = `Bared · rapport ${d.device} · ${mois}`;
+  document.title = `Raqibe · rapport ${d.device} · ${mois}`;
   $("r-title").textContent = `Rapport de ${mois}`;
   $("r-sub").textContent = `${d.site} · ${d.lieu} · ${d.organisation} · profil ${d.profil} · ${d.releves} relevés signés`;
   $("k-alertes").textContent = d.alertes;

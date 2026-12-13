@@ -1,4 +1,4 @@
-"""Tests du MVP Bared :  python -m unittest discover -s tests -v"""
+"""Tests du MVP Raqibe :  python -m unittest discover -s tests -v"""
 import http.client
 import json
 import subprocess

@@ -1,4 +1,4 @@
-"""Protocole Bared v1/v2 : format d'un relevé, validation stricte, signature ECDSA P-256, chaînage SHA-256.
+"""Protocole Raqibe v1/v2 : format d'un relevé, validation stricte, signature ECDSA P-256, chaînage SHA-256.
 
 Un relevé (tous les champs sont des entiers ou booléens, pour une forme canonique identique
 sur l'ESP32 et sur le serveur) :

@@ -1,4 +1,4 @@
-"""Serveur de démonstration Bared (bibliothèque standard + cryptography).
+"""Serveur de démonstration Raqibe (bibliothèque standard + cryptography).
 
     python server.py                 # http://127.0.0.1:8765
     python server.py --demo          # affiche les comptes de démo et le code à l'écran de connexion
@@ -92,13 +92,13 @@ DEMO_ACCOUNTS = [  # numéros fictifs créés par « python simulator.py enroll 
     {"phone": "+212600000014", "nom": "Dr Salma", "role": "pharmacienne, PH-1"},
     {"phone": "+212600000002", "nom": "Laiterie du Tadla", "role": "laiterie (CF-1, CF-2, CF-3)"},
     {"phone": "+212600000021", "nom": "Karim", "role": "installateur"},
-    {"phone": "+212600000001", "nom": "Admin Bared", "role": "admin"},
+    {"phone": "+212600000001", "nom": "Admin Raqibe", "role": "admin"},
 ]
 
 
 def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = False):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "Bared-MVP"
+        server_version = "Raqibe-MVP"
         sys_version = ""
 
         # ---------- utilitaires ----------
@@ -278,11 +278,11 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
                 if path == "/api/login/start":
                     res = app.login_start(data.get("phone"))
                     if res["code"]:
-                        print(f"[SMS simulé] code Bared pour {res['phone']} : {res['code']} (valable 5 min)",
+                        print(f"[SMS simulé] code Raqibe pour {res['phone']} : {res['code']} (valable 5 min)",
                               flush=True)
                     out = {"ok": True, "message": "Si ce numéro a un compte, un code à 6 chiffres vient d'être envoyé."}
                     if demo and res["code"]:
-                        out["demo_sms"] = f"Bared : votre code est {res['code']}. Il expire dans 5 minutes."
+                        out["demo_sms"] = f"Raqibe : votre code est {res['code']}. Il expire dans 5 minutes."
                     return self._json(200, out)
                 if path == "/api/login/verify":
                     tok, csrf, user = app.login_verify(data.get("phone"), data.get("code"))
@@ -340,7 +340,7 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Serveur de démonstration Bared")
+    ap = argparse.ArgumentParser(description="Serveur de démonstration Raqibe")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--data", default=str(ROOT / "data"))
@@ -357,7 +357,7 @@ def main():
         print("ATTENTION : serveur exposé sur le réseau local, sans TLS (démo uniquement).")
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(app, token, hosts, args.demo))
     srv.daemon_threads = True
-    print(f"Bared MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))"
+    print(f"Raqibe MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))"
           + ("  · mode démo" if args.demo else ""))
     if args.demo:
         for a in DEMO_ACCOUNTS:

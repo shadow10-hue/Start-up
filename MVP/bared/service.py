@@ -1,4 +1,4 @@
-"""Cœur du serveur Bared, sans HTTP (testable) : ingestion des relevés, journal, alertes, escalade,
+"""Cœur du serveur Raqibe, sans HTTP (testable) : ingestion des relevés, journal, alertes, escalade,
 comptes et droits, connexion par code, assistant de pose, réglages, rapports.
 
 Les méthodes « internes » (readings, journal, verify, state(None)…) font confiance à l'appelant ;
@@ -105,7 +105,7 @@ SESSION_TTL_S = 12 * 3600
 INSTALL_TEST_S = 120     # l'alerte de test doit arriver en moins de 2 minutes
 PHOTO_MAX = 2 * 1024 * 1024
 SILENT_S = 1800          # boîtier muet après 30 min sans relevé (heure réelle de réception)
-CONSENT_TEXT = ("J'accepte que Bared enregistre les températures et les événements de ce site pour m'alerter "
+CONSENT_TEXT = ("J'accepte que Raqibe enregistre les températures et les événements de ce site pour m'alerter "
                 "et produire des preuves. Les données restent au Maroc et ne sont transmises qu'aux destinataires "
                 "que je désigne (loi 09-08).")
 
@@ -969,7 +969,7 @@ class Bared:
                  "mains": bool(r["mains"]), "lid": bool(r["lid"]), "door": bool(r["door"])} for r in reversed(rows)]
 
     def journal(self, dev: str) -> dict:
-        """Journal complet exportable, vérifiable sans faire confiance à Bared (verify.py)."""
+        """Journal complet exportable, vérifiable sans faire confiance à Raqibe (verify.py)."""
         if dev not in self.devices:
             raise KeyError(dev)
         with self.lock:

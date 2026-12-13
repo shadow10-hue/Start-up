@@ -1,7 +1,7 @@
 {
-  "name": "Atlas · surveillance de la chaîne du froid",
-  "short_name": "Atlas",
-  "description": "Atlas surveille vos tanks, frigos et chambres froides, et prévient la bonne personne dans sa langue avant que la marchandise soit perdue.",
+  "name": "Raqibe · surveillance de la chaîne du froid",
+  "short_name": "Raqibe",
+  "description": "Raqibe surveille vos tanks, frigos et chambres froides, et prévient la bonne personne dans sa langue avant que la marchandise soit perdue.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

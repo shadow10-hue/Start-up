@@ -1,5 +1,5 @@
 /**
- * Atlas · mode connecte au serveur Bared (MVP/server.py).
+ * Raqibe · mode connecte au serveur Raqibe (MVP/server.py).
  *
  * Fonctions pures : elles traduisent la reponse de /api/state en ce que
  * l'application affiche. Aucun appel reseau ici (voir index.html), donc

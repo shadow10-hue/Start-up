@@ -1,4 +1,4 @@
-"""Simulateur de boîtier Bared : physique simple du tank + signature des relevés.
+"""Simulateur de boîtier Raqibe : physique simple du tank + signature des relevés.
 
 La clé privée de chaque boîtier (data/keys/<id>.pem) joue le rôle de la puce sécurisée ATECC608
 du vrai boîtier : le serveur ne la connaît pas, il n'a que la clé publique (data/devices.json).
@@ -43,7 +43,7 @@ ORGS = [
      "payeur": "la laiterie"},
     {"id": "pharmacie-amal", "nom": "Pharmacie Al Amal (démo)", "type": "pharmacie", "offre": "preuve",
      "payeur": "la pharmacie"},
-    {"id": "bared", "nom": "Bared", "type": "cooperative", "offre": "alerte", "payeur": "—"},
+    {"id": "bared", "nom": "Raqibe", "type": "cooperative", "offre": "alerte", "payeur": "—"},
 ]
 
 
@@ -63,14 +63,14 @@ DEMO_SITES = [
     {"device": "CF-3", "org": "laiterie-tadla", "nom": "Centre de collecte n° 3", "lieu": "Kasba Tadla",
      "profile": "lait", "volume_l": 3000, "installer": INSTALLER,
      "contacts": [_c("gerant", "Fatima", "+212600000013", "darija"), _c("gardien", "Mustapha", "+212600000033", "darija"),
-                  _c("frigoriste", "Atlas Froid", "+212600000042", "fr")]},
+                  _c("frigoriste", "Raqibe Froid", "+212600000042", "fr")]},
     {"device": "PH-1", "org": "pharmacie-amal", "nom": "Pharmacie Al Amal", "lieu": "Fquih Ben Salah",
      "profile": "pharmacie", "volume_l": 150, "installer": INSTALLER,
      "contacts": [_c("pharmacien", "Dr Salma", "+212600000014", "fr"), _c("adjoint", "Youssra", "+212600000034", "fr"),
                   _c("frigoriste", "Froid Tadla", "+212600000041", "fr")]},
 ]
 DEMO_USERS = [
-    {"phone": "+212600000001", "nom": "Admin Bared", "role": "admin", "org": "bared", "langue": "fr"},
+    {"phone": "+212600000001", "nom": "Admin Raqibe", "role": "admin", "org": "bared", "langue": "fr"},
     {"phone": "+212600000002", "nom": "Laiterie du Tadla", "role": "laiterie", "org": "laiterie-tadla", "langue": "fr"},
     {"phone": "+212600000011", "nom": "Hassan", "role": "gerant", "org": "laiterie-tadla", "sites": ["CF-1"],
      "langue": "fr"},
@@ -346,7 +346,7 @@ def reset():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Simulateur de boîtiers Bared")
+    ap = argparse.ArgumentParser(description="Simulateur de boîtiers Raqibe")
     ap.add_argument("cmd", choices=["enroll", "reset", "soir", "fraude", "compresseur", "pharmacie", "demo", "test"])
     ap.add_argument("device", nargs="?", help="test : boîtier à tester (ex. NEW-1)")
     ap.add_argument("--url", default="http://127.0.0.1:8765")
