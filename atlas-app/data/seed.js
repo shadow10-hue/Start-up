@@ -27,7 +27,13 @@ export const CLIENTS_DEMO = Object.freeze([
     site: { nom: 'Centre de collecte n° 2', ville: 'Souk Sebt' },
     // Le centre dont le compresseur se fatigue : c'est lui que l'onglet IA
     // doit pointer, avec une santé entre 55 et 70 (critère 7).
-    usure: 1.3,
+    //
+    // 1,4 et non 1,3 : à 1,3 le score tombait pile sur 70, le bord exact du
+    // critère, sans aucune marge. Plutôt que d'ajuster la notation pour
+    // qu'elle tombe juste — ce qui reviendrait à truquer le calcul — on
+    // dégrade franchement la machine, ce que le brief demande d'ailleurs
+    // (« un centre qui se dégrade »). Le score obtenu est alors 57.
+    usure: 1.4,
     usureDepuisJour: 14,
     equipe: [
       { prenom: 'Ahmed', role: 'gerant', tel: telFactice(11), langue: 'lat', fonction: 'Gérant du centre' },

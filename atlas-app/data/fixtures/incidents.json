@@ -39,8 +39,8 @@
     "equipmentId": "eqp-lait-1",
     "type": "cool",
     "debut": "2026-12-06T07:00:00.000Z",
-    "fin": "2026-12-06T08:45:00.000Z",
-    "valeurDeclenchante": 9.3,
+    "fin": "2026-12-06T08:50:00.000Z",
+    "valeurDeclenchante": 9.7,
     "etat": "ferme",
     "priseEnChargePar": "usr-lait-3",
     "priseEnChargeLe": "2026-12-06T07:04:00.000Z",
@@ -48,7 +48,7 @@
     "chronologie": [
       {
         "ts": "2026-12-06T07:00:00.000Z",
-        "quoi": "Écart détecté · 9,3 °C (plage 2 à 4 °C)",
+        "quoi": "Écart détecté · 9,7 °C (plage 2 à 4 °C)",
         "chaud": true
       },
       {
@@ -60,11 +60,11 @@
         "quoi": "Hamid tape 1 : « j'y vais »"
       },
       {
-        "ts": "2026-12-06T08:45:00.000Z",
+        "ts": "2026-12-06T08:50:00.000Z",
         "quoi": "Température revenue dans la plage"
       },
       {
-        "ts": "2026-12-06T08:49:00.000Z",
+        "ts": "2026-12-06T08:54:00.000Z",
         "quoi": "Fermé · cause : compresseur"
       }
     ]
@@ -73,33 +73,33 @@
     "id": "inc-lait-03",
     "equipmentId": "eqp-lait-1",
     "type": "cool",
-    "debut": "2026-12-09T07:05:00.000Z",
-    "fin": "2026-12-09T09:00:00.000Z",
-    "valeurDeclenchante": 9.9,
+    "debut": "2026-12-09T07:00:00.000Z",
+    "fin": "2026-12-09T09:15:00.000Z",
+    "valeurDeclenchante": 10.2,
     "etat": "ferme",
     "priseEnChargePar": "usr-lait-1",
-    "priseEnChargeLe": "2026-12-09T07:09:00.000Z",
+    "priseEnChargeLe": "2026-12-09T07:04:00.000Z",
     "cause": "compresseur",
     "chronologie": [
       {
-        "ts": "2026-12-09T07:05:00.000Z",
-        "quoi": "Écart détecté · 9,9 °C (plage 2 à 4 °C)",
+        "ts": "2026-12-09T07:00:00.000Z",
+        "quoi": "Écart détecté · 10,2 °C (plage 2 à 4 °C)",
         "chaud": true
       },
       {
-        "ts": "2026-12-09T07:06:00.000Z",
+        "ts": "2026-12-09T07:01:00.000Z",
         "quoi": "Appel et SMS à Ahmed"
       },
       {
-        "ts": "2026-12-09T07:09:00.000Z",
+        "ts": "2026-12-09T07:04:00.000Z",
         "quoi": "Ahmed tape 1 : « j'y vais »"
       },
       {
-        "ts": "2026-12-09T09:00:00.000Z",
+        "ts": "2026-12-09T09:15:00.000Z",
         "quoi": "Température revenue dans la plage"
       },
       {
-        "ts": "2026-12-09T09:04:00.000Z",
+        "ts": "2026-12-09T09:19:00.000Z",
         "quoi": "Fermé · cause : compresseur"
       }
     ]
@@ -109,8 +109,8 @@
     "equipmentId": "eqp-lait-1",
     "type": "cool",
     "debut": "2026-12-09T17:35:00.000Z",
-    "fin": "2026-12-09T19:20:00.000Z",
-    "valeurDeclenchante": 9.6,
+    "fin": "2026-12-09T19:35:00.000Z",
+    "valeurDeclenchante": 10,
     "etat": "ferme",
     "priseEnChargePar": "usr-lait-3",
     "priseEnChargeLe": "2026-12-09T17:44:00.000Z",
@@ -118,7 +118,7 @@
     "chronologie": [
       {
         "ts": "2026-12-09T17:35:00.000Z",
-        "quoi": "Écart détecté · 9,6 °C (plage 2 à 4 °C)",
+        "quoi": "Écart détecté · 10 °C (plage 2 à 4 °C)",
         "chaud": true
       },
       {
@@ -130,11 +130,11 @@
         "quoi": "Hamid tape 1 : « j'y vais »"
       },
       {
-        "ts": "2026-12-09T19:20:00.000Z",
+        "ts": "2026-12-09T19:35:00.000Z",
         "quoi": "Température revenue dans la plage"
       },
       {
-        "ts": "2026-12-09T19:24:00.000Z",
+        "ts": "2026-12-09T19:39:00.000Z",
         "quoi": "Fermé · cause : compresseur"
       }
     ]
@@ -143,33 +143,33 @@
     "id": "inc-lait-05",
     "equipmentId": "eqp-lait-1",
     "type": "cool",
-    "debut": "2026-12-10T17:35:00.000Z",
-    "fin": "2026-12-10T19:45:00.000Z",
-    "valeurDeclenchante": 10.6,
+    "debut": "2026-12-10T17:30:00.000Z",
+    "fin": "2026-12-10T20:00:00.000Z",
+    "valeurDeclenchante": 11.4,
     "etat": "ferme",
     "priseEnChargePar": "usr-lait-3",
-    "priseEnChargeLe": "2026-12-10T17:37:00.000Z",
+    "priseEnChargeLe": "2026-12-10T17:32:00.000Z",
     "cause": "compresseur",
     "chronologie": [
       {
-        "ts": "2026-12-10T17:35:00.000Z",
-        "quoi": "Écart détecté · 10,6 °C (plage 2 à 4 °C)",
+        "ts": "2026-12-10T17:30:00.000Z",
+        "quoi": "Écart détecté · 11,4 °C (plage 2 à 4 °C)",
         "chaud": true
       },
       {
-        "ts": "2026-12-10T17:36:00.000Z",
+        "ts": "2026-12-10T17:31:00.000Z",
         "quoi": "Appel et SMS à Hamid"
       },
       {
-        "ts": "2026-12-10T17:37:00.000Z",
+        "ts": "2026-12-10T17:32:00.000Z",
         "quoi": "Hamid tape 1 : « j'y vais »"
       },
       {
-        "ts": "2026-12-10T19:45:00.000Z",
+        "ts": "2026-12-10T20:00:00.000Z",
         "quoi": "Température revenue dans la plage"
       },
       {
-        "ts": "2026-12-10T19:49:00.000Z",
+        "ts": "2026-12-10T20:04:00.000Z",
         "quoi": "Fermé · cause : compresseur"
       }
     ]
@@ -179,8 +179,8 @@
     "equipmentId": "eqp-lait-1",
     "type": "cool",
     "debut": "2026-12-11T07:05:00.000Z",
-    "fin": "2026-12-11T08:50:00.000Z",
-    "valeurDeclenchante": 9.6,
+    "fin": "2026-12-11T09:00:00.000Z",
+    "valeurDeclenchante": 9.9,
     "etat": "ferme",
     "priseEnChargePar": "usr-lait-2",
     "priseEnChargeLe": "2026-12-11T07:09:00.000Z",
@@ -188,7 +188,7 @@
     "chronologie": [
       {
         "ts": "2026-12-11T07:05:00.000Z",
-        "quoi": "Écart détecté · 9,6 °C (plage 2 à 4 °C)",
+        "quoi": "Écart détecté · 9,9 °C (plage 2 à 4 °C)",
         "chaud": true
       },
       {
@@ -200,11 +200,11 @@
         "quoi": "Karim tape 1 : « j'y vais »"
       },
       {
-        "ts": "2026-12-11T08:50:00.000Z",
+        "ts": "2026-12-11T09:00:00.000Z",
         "quoi": "Température revenue dans la plage"
       },
       {
-        "ts": "2026-12-11T08:54:00.000Z",
+        "ts": "2026-12-11T09:04:00.000Z",
         "quoi": "Fermé · cause : compresseur"
       }
     ]

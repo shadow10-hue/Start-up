@@ -137,17 +137,17 @@
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-11-28",
-    "kwh": 11.28,
-    "minutesMarche": 615,
+    "kwh": 11.39,
+    "minutesMarche": 621,
     "ouvertures": 2,
-    "demarrages": 35,
+    "demarrages": 34,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-11-29",
-    "kwh": 11.22,
-    "minutesMarche": 612,
+    "kwh": 11.4,
+    "minutesMarche": 622,
     "ouvertures": 2,
     "demarrages": 37,
     "minutesPorteOuverte": 16
@@ -155,8 +155,8 @@
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-11-30",
-    "kwh": 12.01,
-    "minutesMarche": 655,
+    "kwh": 12.12,
+    "minutesMarche": 661,
     "ouvertures": 2,
     "demarrages": 34,
     "minutesPorteOuverte": 16
@@ -164,8 +164,8 @@
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-01",
-    "kwh": 13.44,
-    "minutesMarche": 733,
+    "kwh": 13.73,
+    "minutesMarche": 749,
     "ouvertures": 2,
     "demarrages": 32,
     "minutesPorteOuverte": 16
@@ -173,71 +173,71 @@
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-02",
-    "kwh": 12.94,
-    "minutesMarche": 706,
-    "ouvertures": 2,
-    "demarrages": 35,
-    "minutesPorteOuverte": 16
-  },
-  {
-    "equipmentId": "eqp-lait-1",
-    "jour": "2026-12-03",
     "kwh": 13.31,
     "minutesMarche": 726,
-    "ouvertures": 2,
-    "demarrages": 38,
-    "minutesPorteOuverte": 16
-  },
-  {
-    "equipmentId": "eqp-lait-1",
-    "jour": "2026-12-04",
-    "kwh": 12.47,
-    "minutesMarche": 680,
-    "ouvertures": 2,
-    "demarrages": 33,
-    "minutesPorteOuverte": 16
-  },
-  {
-    "equipmentId": "eqp-lait-1",
-    "jour": "2026-12-05",
-    "kwh": 13.16,
-    "minutesMarche": 718,
-    "ouvertures": 2,
-    "demarrages": 38,
-    "minutesPorteOuverte": 16
-  },
-  {
-    "equipmentId": "eqp-lait-1",
-    "jour": "2026-12-06",
-    "kwh": 13.51,
-    "minutesMarche": 737,
     "ouvertures": 2,
     "demarrages": 34,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
-    "jour": "2026-12-07",
-    "kwh": 13.81,
-    "minutesMarche": 753,
+    "jour": "2026-12-03",
+    "kwh": 13.77,
+    "minutesMarche": 751,
     "ouvertures": 2,
-    "demarrages": 33,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-04",
+    "kwh": 12.94,
+    "minutesMarche": 706,
+    "ouvertures": 2,
+    "demarrages": 31,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-05",
+    "kwh": 13.73,
+    "minutesMarche": 749,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-06",
+    "kwh": 14.19,
+    "minutesMarche": 774,
+    "ouvertures": 2,
+    "demarrages": 29,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-07",
+    "kwh": 14.5,
+    "minutesMarche": 791,
+    "ouvertures": 2,
+    "demarrages": 31,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-08",
-    "kwh": 13.71,
-    "minutesMarche": 748,
+    "kwh": 14.28,
+    "minutesMarche": 779,
     "ouvertures": 2,
-    "demarrages": 35,
+    "demarrages": 31,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-09",
-    "kwh": 14.01,
-    "minutesMarche": 764,
+    "kwh": 14.96,
+    "minutesMarche": 816,
     "ouvertures": 2,
     "demarrages": 31,
     "minutesPorteOuverte": 16
@@ -245,26 +245,26 @@
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-10",
-    "kwh": 14.47,
-    "minutesMarche": 789,
+    "kwh": 15.24,
+    "minutesMarche": 831,
     "ouvertures": 2,
-    "demarrages": 34,
+    "demarrages": 30,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-11",
-    "kwh": 14.23,
-    "minutesMarche": 776,
+    "kwh": 15.13,
+    "minutesMarche": 825,
     "ouvertures": 2,
-    "demarrages": 32,
+    "demarrages": 29,
     "minutesPorteOuverte": 16
   },
   {
     "equipmentId": "eqp-lait-1",
     "jour": "2026-12-12",
-    "kwh": 14.37,
-    "minutesMarche": 784,
+    "kwh": 15.29,
+    "minutesMarche": 834,
     "ouvertures": 2,
     "demarrages": 28,
     "minutesPorteOuverte": 16

@@ -4,11 +4,11 @@
     "siteId": "sit-lait-1",
     "du": "2026-11-13T00:00:00.000Z",
     "au": "2026-12-13T00:00:00.000Z",
-    "conformitePct": 85,
-    "conformiteHorsEvenementsPct": 95.5,
+    "conformitePct": 84.4,
+    "conformiteHorsEvenementsPct": 94.2,
     "incidents": 6,
     "reactionMedianeMin": 4,
-    "empreinte": "86f21d3a901e7e3cebc5c88fa227453dccb0c47e2e006264a69fc9d351fcb92d",
+    "empreinte": "2c9c093eeb57a9dcbf28fdafd9b3884d0b6298f287407f2c2794897b36f301e5",
     "document": "Rapport laiterie / ONSSA"
   },
   {
