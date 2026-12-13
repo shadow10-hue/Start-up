@@ -86,6 +86,28 @@ python -m unittest discover -s tests -v
 ```
 Lance les 18 tests automatiques.
 
+## Console d'administration (équipe Raqibe)
+
+`http://127.0.0.1:8765/admin/`, réservée aux **membres de la start-up** : seul un compte de l'organisation
+interne de l'équipe peut avoir le rôle admin (compte démo : +212600000001). Le serveur refuse de donner ce
+rôle à un client (laiterie, pharmacie…) et retire tout droit à un admin qui serait hors de l'équipe. Les
+clients et les installateurs utilisent l'application, pas la console.
+
+| Section | Ce qu'on peut faire |
+|---|---|
+| Vue d'ensemble | comptes, sessions, sites, boîtiers muets, alertes en cours, relevés refusés, messages |
+| Utilisateurs | créer, modifier (nom, rôle, organisation, sites, langue), suspendre ou réactiver, fermer les sessions, débloquer après 5 codes faux, supprimer |
+| Organisations | créer, modifier (nom, type, offre, payeur) |
+| Sites | changer le profil métier, régler les seuils, voir les contacts, vérifier la chaîne, exporter le journal, rapport du mois |
+| Alertes | prendre en charge, clôturer avec une cause |
+| Boîtiers, messages | parc, SMS simulés, relevés refusés |
+| Journal d'audit | chaque action admin, avec l'avant et l'après |
+
+Garde-fous : contrôle du rôle côté serveur pour chaque route, jeton anti-CSRF, aucun HTML inséré
+(`textContent`), aucune action possible sur son propre compte, au moins un admin actif. Un compte
+suspendu perd ses sessions tout de suite et ne reçoit plus de code. Deuxième facteur pour les admins :
+**à implémenter** (FIDO2 ou TOTP).
+
 ## Déroulé conseillé devant le jury (2 minutes)
 
 1. **CTO** : lancer `python simulator.py demo` et montrer CF-2.

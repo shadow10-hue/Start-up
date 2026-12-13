@@ -757,7 +757,7 @@ let tt; const toast = (m) => { S.toast = m; render(); clearTimeout(tt); tt = set
 const V = {};
 const langGrid = () => '<div class="grid-2">' + Object.keys(LANGS).map((l) => '<button class="seg' + (S.lang === l ? ' on' : '') + '" data-a="lang:' + l + '">' + LANGS[l] + '</button>').join('') + '</div>';
 const statusCls = () => isOpen() && !S.fixed ? 'st-alert' : isOpen() ? 'st-warn' : 'st-ok';
-const pf = () => S.profile || { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+const pf = () => S.profile || { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '0 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
 const dir = () => S.lang === 'ar' ? 'rtl' : 'ltr';
 V.alert = () => {
   const t = T[S.lang], inc = cur();
@@ -844,7 +844,7 @@ const demoStatus = () => {
 };
 /* ---------- inscription du client ---------- */
 const CAT = {
-  lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '2 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
+  lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '0 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
   resto: { label: 'Restaurant ou traiteur', eq: ['Chambre froide', 'Réfrigérateur', 'Congélateur'], th: '0 à 4 °C · congélateur −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '11:00–23:00', c2: 'Chef ou employé de nuit', icon: 'home' },
   pharma: { label: 'Pharmacie', eq: ['Réfrigérateur à médicaments'], th: '2 à 8 °C', hl: 'Heures d\'ouverture', hp: '09:00–20:00, garde le vendredi', c2: 'Pharmacien adjoint', icon: 'thermo' },
   entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: '0 à 4 °C (selon les produits)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
@@ -1021,7 +1021,7 @@ V.welcome = () => '<section class="welcome">' + emblem(true) + wordmark() + '<di
   + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">' + (SRV.ok ? 'Démo sur ce téléphone, ou vos sites réels via le serveur.' : 'Prototype · les données restent sur ce téléphone.') + '</p></div></section>';
 
 /* ===== mode connecté au serveur Raqibe (même origine : cookie HttpOnly + jeton anti-CSRF) =====
-   Actif seulement quand Atlas est servi par MVP/server.py (adresse /atlas/).
+   Actif seulement quand Atlas est servi par MVP/server.py (adresse /raqibe/).
    Servi seul, Atlas reste en démo. Le jeton reste en mémoire, jamais dans localStorage. */
 const SRV = { ok: false, demo: false, token: '', user: null, sites: [], accounts: [], phone: '', step: 'phone', sms: '', err: '', busy: false, at: '' };
 const api = async (method, path, body) => {

@@ -1,5 +1,5 @@
 /**
- * Atlas · regles de detection par metier.
+ * Raqibe · regles de detection par metier.
  *
  * Fonctions pures, sans DOM : elles lisent une suite de releves et disent
  * quelle alerte se declenche. Les seuils reprennent ceux des profils metier
@@ -13,7 +13,7 @@
 
 /** Seuils par categorie de l'application (cle CAT de index.html). */
 export const SEUILS = {
-  lait:     { lo: 2, hi: 4, horsPlageMax: 30, porteMax: 2,  regles: ['temp', 'cool', 'power', 'mute', 'probe'] },
+  lait:     { lo: 0, hi: 4, horsPlageMax: 30, porteMax: 2,  regles: ['temp', 'cool', 'power', 'mute', 'probe'] },
   pharma:   { lo: 2, hi: 8, horsPlageMax: 30, porteMax: 2,  regles: ['temp', 'oor', 'door', 'power', 'mute', 'probe'] },
   resto:    { lo: 0, hi: 4, horsPlageMax: 30, porteMax: 5,  regles: ['temp', 'oor', 'door', 'power', 'mute', 'probe'] },
   commerce: { lo: 0, hi: 4, horsPlageMax: 30, porteMax: 5,  regles: ['temp', 'oor', 'door', 'power', 'mute', 'probe'] },

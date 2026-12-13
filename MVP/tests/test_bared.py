@@ -250,6 +250,8 @@ def make_world(tmp: Path):
 AHMED, HASSAN, LAITERIE, KARIM, ADMIN, SALMA = ("+212600000012", "+212600000011", "+212600000002",
                                                "+212600000021", "+212600000001", "+212600000014")
 BRAHIM = "+212600000032"
+FATIMA = "+212600000013"
+TEAM = ["+212600000061", "+212600000062", "+212600000063", "+212600000064", "+212600000065"]
 
 
 def user(app, phone):
@@ -675,6 +677,164 @@ class ReportTests(WorldCase):
 
 
 # ------------------------------------------------------------------ HTTP
+class AdminTests(WorldCase):
+    """Console d'administration de l'équipe : réservée au rôle admin, tracée, sans auto-blocage."""
+
+    def admin(self):
+        return user(self.app, ADMIN)
+
+    def test_admin_functions_refused_to_other_roles(self):
+        for who in (AHMED, LAITERIE, KARIM):
+            u = user(self.app, who)
+            for call in (lambda: self.app.admin_overview(u), lambda: self.app.admin_users(u),
+                         lambda: self.app.admin_sites(u), lambda: self.app.audit_log(u),
+                         lambda: self.app.set_user_active(u, HASSAN, False),
+                         lambda: self.app.update_user(u, HASSAN, {"role": "admin"}),
+                         lambda: self.app.delete_user(u, HASSAN), lambda: self.app.revoke_sessions(u, HASSAN),
+                         lambda: self.app.unlock_otp(u, HASSAN),
+                         lambda: self.app.update_org(u, "laiterie-tadla", {"offre": "preuve"})):
+                with self.assertRaises(ApiError) as e:
+                    call()
+                self.assertEqual(e.exception.status, 403)
+
+    def test_suspended_account_loses_sessions_and_cannot_log_in(self):
+        tok, _, _ = self.app.login_verify(AHMED, self.app.login_start(AHMED)["code"])
+        self.assertIsNotNone(self.app.session(tok))
+        out = self.app.set_user_active(self.admin(), AHMED, False)
+        self.assertFalse(out["actif"])
+        self.assertIsNone(self.app.session(tok))                         # effet immédiat
+        self.clock.t += 31
+        self.assertIsNone(self.app.login_start(AHMED)["code"])           # même réponse qu'un numéro inconnu
+        self.app.set_user_active(self.admin(), AHMED, True)
+        self.clock.t += 31
+        self.assertIsNotNone(self.app.login_start(AHMED)["code"])
+
+    def test_admin_cannot_act_on_own_account(self):
+        a = self.admin()
+        for call in (lambda: self.app.set_user_active(a, ADMIN, False), lambda: self.app.delete_user(a, ADMIN),
+                     lambda: self.app.update_user(a, ADMIN, {"role": "gerant"})):
+            with self.assertRaises(ApiError) as e:
+                call()
+            self.assertEqual(e.exception.status, 409)
+        self.assertEqual(self.app._active_admins(), 1 + len(TEAM))
+
+    def test_team_members_are_admins(self):
+        for p in TEAM:
+            u = self.app.get_user(p)
+            self.assertEqual((u["role"], u["org"]), ("admin", "bared"))
+        self.assertEqual(len(self.app.admin_users(user(self.app, TEAM[0]))), len(self.app.users()))
+
+    def test_last_active_admin_is_protected(self):
+        a = self.admin()
+        others = [u["phone"] for u in self.app.users() if u["role"] == "admin" and u["phone"] != ADMIN]
+        self.assertTrue(others)
+        for p in others:                                                 # tant qu'il en reste un autre : autorisé
+            self.app.set_user_active(a, p, False)
+        self.assertEqual(self.app._active_admins(), 1)
+        other = user(self.app, others[0]) | {"actif": 1}
+        with self.assertRaises(ApiError) as e:                           # garde défensive
+            self.app._guard_admin(other, a, losing_admin=True)
+        self.assertEqual(e.exception.status, 409)
+
+    def test_update_user_validates_and_role_change_closes_sessions(self):
+        tok, _, _ = self.app.login_verify(HASSAN, self.app.login_start(HASSAN)["code"])
+        a = self.admin()
+        for bad in ({"role": "root"}, {"org": "inconnue"}, {"sites": ["XX-9"]}, {"langue": "de"},
+                    {"nom": "<script>"}, {"role": "gerant", "org": None}):
+            with self.assertRaises(ApiError, msg=bad):
+                self.app.update_user(a, HASSAN, bad)
+        out = self.app.update_user(a, HASSAN, {"role": "installateur", "nom": "Hassan B."})
+        self.assertEqual((out["role"], out["nom"]), ("installateur", "Hassan B."))
+        self.assertIsNone(self.app.session(tok))
+        last = self.app.audit_log(a, 1)[0]
+        self.assertIn(HASSAN, last["action"])
+        self.assertIn("gerant", last["avant"])
+
+    def test_delete_user_keeps_audit(self):
+        a = self.admin()
+        self.app.delete_user(a, AHMED)
+        self.assertIsNone(self.app.get_user(AHMED))
+        self.assertTrue(any("compte supprimé" in x["action"] for x in self.app.audit_log(a)))
+        with self.assertRaises(ApiError) as e:
+            self.app.delete_user(a, AHMED)
+        self.assertEqual(e.exception.status, 404)
+
+    def test_unlock_after_five_wrong_codes(self):
+        code = self.app.login_start(AHMED)["code"]
+        wrong = f"{(int(code) + 1) % 10 ** 6:06d}"
+        for _ in range(5):
+            with self.assertRaises(ApiError):
+                self.app.login_verify(AHMED, wrong)
+        a = self.admin()
+        self.assertIsNotNone([u for u in self.app.admin_users(a) if u["phone"] == AHMED][0]["bloque_jusqua"])
+        self.app.unlock_otp(a, AHMED)
+        self.assertIsNotNone(self.app.login_start(AHMED)["code"])
+
+    def test_revoke_sessions(self):
+        tok, _, _ = self.app.login_verify(AHMED, self.app.login_start(AHMED)["code"])
+        self.assertEqual(self.app.revoke_sessions(self.admin(), AHMED)["sessions_fermees"], 1)
+        self.assertIsNone(self.app.session(tok))
+
+    def test_concurrent_admin_reads_do_not_collide(self):
+        """La console charge plusieurs listes en parallèle sur la même connexion SQLite."""
+        a, errs = self.admin(), []
+
+        def run(f):
+            for _ in range(60):
+                try:
+                    f()
+                except Exception as e:  # noqa: BLE001 - on compte toute collision
+                    errs.append(repr(e))
+        calls = (lambda: self.app.admin_sites(a), lambda: (self.app.orgs(), self.app.users()),
+                 lambda: self.app.admin_users(a), lambda: self.app.verify("CF-1"))
+        ts = [threading.Thread(target=run, args=(f,)) for f in calls]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(errs, [])
+
+    def test_admin_role_reserved_to_team(self):
+        a = self.admin()
+        for data in ({"phone": "+212600000098", "nom": "X", "role": "admin"},
+                     {"phone": "+212600000098", "nom": "X", "role": "admin", "org": "laiterie-tadla"}):
+            with self.assertRaises(ApiError) as e:
+                self.app.create_user(a, data)
+            self.assertEqual(e.exception.status, 400)
+        with self.assertRaises(ApiError):                                # un client ne devient pas admin
+            self.app.update_user(a, LAITERIE, {"role": "admin"})
+        self.assertEqual(self.app.get_user(LAITERIE)["role"], "laiterie")
+        self.app.create_user(a, {"phone": "+212600000097", "nom": "Membre", "role": "admin", "org": "bared"})
+        with self.assertRaises(ApiError):                                # un admin ne quitte pas l'équipe
+            self.app.update_user(a, "+212600000097", {"org": "laiterie-tadla"})
+        self.app.update_user(a, KARIM, {"role": "admin"})               # membre de l'équipe : autorisé
+        self.assertEqual(self.app.get_user(KARIM)["role"], "admin")
+
+    def test_admin_outside_team_has_no_rights(self):
+        self.app.db.execute("INSERT INTO users(phone, nom, role, org, sites, langue) VALUES(?,?,?,?,?,?)",
+                            ("+212600000096", "Intrus", "admin", "laiterie-tadla", "[]", "fr"))
+        intrus = user(self.app, "+212600000096")
+        for call in (lambda: self.app.admin_overview(intrus), lambda: self.app.admin_users(intrus),
+                     lambda: self.app.set_user_active(intrus, HASSAN, False)):
+            with self.assertRaises(ApiError) as e:
+                call()
+            self.assertEqual(e.exception.status, 403)
+        self.assertEqual(self.app.visible(intrus), [])
+
+    def test_update_org_and_overview(self):
+        a = self.admin()
+        with self.assertRaises(ApiError):
+            self.app.update_org(a, "laiterie-tadla", {"offre": "gratuit"})
+        with self.assertRaises(ApiError) as e:
+            self.app.update_org(a, "inexistante", {})
+        self.assertEqual(e.exception.status, 404)
+        self.assertEqual(self.app.update_org(a, "laiterie-tadla", {"offre": "preuve"})["offre"], "preuve")
+        o = self.app.admin_overview(a)
+        self.assertEqual(o["utilisateurs"], len(self.app.users()))
+        self.assertEqual(o["par_role"]["admin"], 1 + len(TEAM))
+        self.assertEqual(o["sites"], len(self.app.admin_sites(a)))
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -733,7 +893,7 @@ class HttpTests(unittest.TestCase):
         import server
         if not (server.ATLAS / "index.html").is_file():
             self.skipTest("dossier atlas-app absent")
-        s, h, body = self.req("GET", "/atlas/")
+        s, h, body = self.req("GET", "/raqibe/")
         self.assertEqual(s, 200)
         csp = h["Content-Security-Policy"]
         script = body.decode("utf-8").replace("\r\n", "\n").split('<script type="module">')[1].split("</script>")[0]
@@ -746,11 +906,11 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(h["X-Frame-Options"], "DENY")
         # la CSP des pages Bared n'est pas touchée
         self.assertNotIn("style-src-attr", self.req("GET", "/")[1]["Content-Security-Policy"])
-        for p in ("/atlas/src/escalade.js", "/atlas/src/regles.js", "/atlas/src/serveur.js", "/atlas/sw.js", "/atlas/icons/icon-192.png"):
+        for p in ("/raqibe/src/escalade.js", "/raqibe/src/regles.js", "/raqibe/src/serveur.js", "/raqibe/sw.js", "/raqibe/icons/icon-192.png"):
             self.assertEqual(self.req("GET", p)[0], 200, p)
-        self.assertEqual(self.req("GET", "/atlas")[1].get("Location"), "/atlas/")
-        for p in ("/atlas/../server.py", "/atlas/src/../../MVP/server.py", "/atlas/package.json",
-                  "/atlas/tests/regles.test.js", "/atlas/%2e%2e/MVP/server.py", "/atlas/src/"):
+        self.assertEqual(self.req("GET", "/raqibe")[1].get("Location"), "/raqibe/")
+        for p in ("/raqibe/../server.py", "/raqibe/src/../../MVP/server.py", "/raqibe/package.json",
+                  "/raqibe/tests/regles.test.js", "/raqibe/%2e%2e/MVP/server.py", "/raqibe/src/"):
             self.assertIn(self.req("GET", p)[0], (401, 404), p)
 
     def test_host_header_rebinding(self):
@@ -802,6 +962,61 @@ class HttpTests(unittest.TestCase):
         s, hh, _ = self.req("POST", "/api/logout", "{}", h)
         self.assertIn("Max-Age=0", hh["Set-Cookie"])
         self.assertEqual(self.req("GET", "/api/network", headers=h)[0], 401)
+
+
+class AdminHttpTests(unittest.TestCase):
+    """Console /admin/ et routes /api/admin/* par HTTP (serveur à part : on y suspend des comptes)."""
+    setUpClass = classmethod(HttpTests.setUpClass.__func__)
+    tearDownClass = classmethod(HttpTests.tearDownClass.__func__)
+    req = HttpTests.req
+    login = HttpTests.login
+
+    def test_console_served_with_strict_csp(self):
+        s, h, body = self.req("GET", "/admin/")
+        self.assertEqual(s, 200)
+        csp = h["Content-Security-Policy"]
+        self.assertIn("script-src 'self'", csp)
+        self.assertNotIn("unsafe-inline", csp)
+        self.assertIn(b'src="/admin/admin.js"', body)
+        self.assertNotIn(b"<script>", body)                               # aucun script en ligne
+        self.assertNotIn(b"style=", body)                                 # aucun style en ligne
+        for p in ("/admin/admin.js", "/admin/admin.css"):
+            self.assertEqual(self.req("GET", p)[0], 200, p)
+        self.assertEqual(self.req("GET", "/admin")[1].get("Location"), "/admin/")
+        self.assertIn(self.req("GET", "/admin/../server.py")[0], (401, 404))
+        js = self.req("GET", "/admin/admin.js")[2]
+        self.assertNotIn(b"innerHTML", js)                                # données insérées en texte seulement
+
+    def test_admin_api_requires_admin(self):
+        for p in ("/api/admin/overview", "/api/admin/users", "/api/admin/sites", "/api/admin/audit"):
+            self.assertEqual(self.req("GET", p)[0], 401, p)
+        h = self.login(AHMED)
+        for p in ("/api/admin/overview", "/api/admin/users", "/api/admin/sites", "/api/admin/audit"):
+            self.assertEqual(self.req("GET", p, headers=h)[0], 403, p)
+        s, _, _ = self.req("POST", "/api/admin/users/212600000011/suspendre", "{}", h)
+        self.assertEqual(s, 403)
+        self.assertTrue(self.app.get_user(HASSAN)["actif"])
+
+    def test_admin_suspends_and_csrf_is_required(self):
+        h = self.login(ADMIN)
+        s, _, b = self.req("GET", "/api/admin/overview", headers=h)
+        self.assertEqual(s, 200, b)
+        self.assertIn("alertes_ouvertes", json.loads(b))
+        victim = self.login(FATIMA)
+        self.assertEqual(self.req("GET", "/api/state", headers=victim)[0], 200)
+        no_csrf = {k: v for k, v in h.items() if k != "X-Bared-Token"}
+        s, _, _ = self.req("POST", "/api/admin/users/212600000013/suspendre", "{}", no_csrf)
+        self.assertEqual(s, 403)
+        s, _, b = self.req("POST", "/api/admin/users/212600000013/suspendre", "{}", h)
+        self.assertEqual(s, 200, b)
+        self.assertFalse(json.loads(b)["actif"])
+        self.assertEqual(self.req("GET", "/api/state", headers=victim)[0], 401)   # session fermée
+        s, _, b = self.req("POST", "/api/admin/users/212600000013/reactiver", "{}", h)
+        self.assertTrue(json.loads(b)["actif"])
+        self.assertEqual(self.req("POST", "/api/admin/users/2126000000/suspendre", "{}", h)[0], 404)
+        self.assertEqual(self.req("POST", "/api/admin/users/212600000001/supprimer", "{}", h)[0], 409)
+        s, _, b = self.req("GET", "/api/admin/audit?limit=5", headers=h)
+        self.assertTrue(any("212600000013" in a["action"] for a in json.loads(b)))
 
 
 if __name__ == "__main__":

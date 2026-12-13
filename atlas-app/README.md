@@ -14,18 +14,40 @@ python -m http.server 8000
 ```
 
 Ou la publier sur GitHub Pages.
+
+**Mode connecté.** Le serveur Raqibe (`../MVP`) sert aussi Raqibe, sur la même
+origine que son API :
+
+```bash
+cd ../MVP
+python simulator.py enroll
+python server.py --demo        # puis http://127.0.0.1:8765/raqibe/
+python simulator.py soir --centre CF-1 --jusqua 21:25 --sans-reaction
+```
+
+Raqibe détecte la session au démarrage (`/api/session`). Écran « Se connecter
+au serveur Raqibe » : code SMS (affiché en mode `--demo`), état réel des
+sites, alertes et messages réellement émis, bouton « 1 · J'y vais »
+(gérant et admin seulement). Rafraîchi toutes les 5 s.
+
 Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil ».
 
 ## Tester
 
 ```bash
-npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
+npm test     # node --test, 40 tests, aucune dépendance (Node 18+)
 ```
 
 - `tests/escalade.test.js` : ordre des appels, absence de réponse,
   relances, prise en charge, fermeture signée, non-mutation de l'état.
+- `tests/regles.test.js` : porte ouverte, temps hors plage cumulé sur
+  24 h, seuils et règles par métier.
+- `tests/serveur.test.js` : lecture de `/api/state`, droits
+  d'acquittement, heure du Maroc, format du code.
 - `tests/echappement.test.js` : une charge utile HTML injectée dans
-  l'interface doit ressortir inerte.
+  l'interface (saisie ou réponse du serveur) doit ressortir inerte ; la
+  laiterie ne voit pas le bouton d'acquittement ; chaque écran simulé
+  porte le bandeau « Valeurs simulées ».
 
 ## Structure
 
@@ -33,8 +55,9 @@ npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 |---|---|
 | `index.html` | Interface complète (HTML, CSS, vues) |
 | `src/escalade.js` | Machine d'escalade : fonctions pures, testables |
-| `tests/escalade.test.js` | Tests de la machine d'escalade |
-| `tests/echappement.test.js` | Tests d'échappement HTML (anti-XSS) |
+| `src/regles.js` | Seuils et règles par métier (porte, hors plage) |
+| `src/serveur.js` | Lecture de l'état du serveur Raqibe (mode connecté) |
+| `tests/*.test.js` | Tests (escalade, règles, serveur, échappement) |
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
 | `icons/` | Icônes générées depuis l'emblème vectoriel (indigo et vermillon) |
@@ -52,8 +75,12 @@ Cinq onglets : **Accueil, Alertes, IA, Assistant, Rapport**.
 - **Assistant** : répond avec les données du client. Sur claude.ai, les
   réponses sont générées par Claude ; ouvert en local, ce sont des
   réponses de démonstration (badge « démo »).
-- Alertes et plages propres à chaque métier, règle « porte ouverte
-  plus de 5 min ».
+- Alertes, messages et plages propres à chaque métier (`src/regles.js`) :
+  porte ouverte au-delà de 2 min (lait, pharmacie), 5 min (restaurant,
+  commerce, camion) ou 10 min (entrepôt) ; temps hors plage cumulé sur
+  24 h. Seuils à confirmer avec chaque client.
+- Écrans IA, Solutions, assistant, laiterie, installateur et parc : valeurs
+  simulées, signalées par un bandeau.
 - Métiers : collecte de lait, restaurant, pharmacie, entrepôt, transport
   frigorifique, supermarché / boucherie / poissonnerie.
 - Escalade : gérant → gardien → frigoriste → laiterie.
@@ -63,7 +90,7 @@ Cinq onglets : **Accueil, Alertes, IA, Assistant, Rapport**.
 
 ## Couleurs
 
-Deep Indigo `#142950` · Stone Grey `#B9BEC8` · Vermilion `#E63C0D`
+Deep Indigo `#142950` · Cyan glacier `#A5F2F3` · Stone Grey `#B9BEC8` · Vermilion `#E63C0D` (alertes)
 
 ## Sécurité
 
@@ -72,14 +99,22 @@ Toute valeur venant de l'extérieur (saisie du client, réponse de
 l'assistant, demain réponse du serveur) **doit** passer par `esc()` avant
 d'être insérée. C'est vérifié par `tests/echappement.test.js`.
 
+En mode connecté : servie par le serveur avec une CSP stricte (le script inline
+n'est autorisé que par son empreinte SHA-256), cookie de session HttpOnly,
+jeton anti-CSRF gardé en mémoire seulement, et le service worker ne met
+jamais en cache les réponses de `/api/`. Le serveur recalcule l'empreinte du
+script et du style inline d'`index.html` à chaque envoi de la page : ne pas
+ajouter de gestionnaire `onclick=` ni de second `<script>` inline.
+
 L'assistant n'embarque **aucune clé d'API** : il détecte `window.claude`,
 disponible seulement sur claude.ai, et retombe sinon sur des réponses de
 démonstration locales. Aucun appel réseau sortant.
 
 ## Limites
 
-Prototype : pas de serveur, pas de vrais appels ni SMS. Les données restent
-sur le téléphone. Prix en hypothèse. La darija est à faire relire.
+Prototype : boîtier simulé, pas de vrais appels ni SMS (les messages sont
+rédigés et journalisés par le serveur, pas envoyés). En mode démo, les données
+restent sur le téléphone. Rapport signé en PDF : prévu. Prix en hypothèse. La darija est à faire relire.
 
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.

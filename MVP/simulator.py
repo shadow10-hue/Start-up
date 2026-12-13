@@ -81,6 +81,13 @@ DEMO_USERS = [
     {"phone": "+212600000014", "nom": "Dr Salma", "role": "gerant", "org": "pharmacie-amal", "sites": ["PH-1"],
      "langue": "fr"},
     {"phone": INSTALLER, "nom": "Karim", "role": "installateur", "org": "bared", "langue": "fr"},
+    # Comptes admin des 5 membres de l'équipe. Numéros FICTIFS de démonstration (+2126000000xx) :
+    # à remplacer par les vrais numéros, depuis la console, avant tout usage hors démo.
+    {"phone": "+212600000061", "nom": "Youssef AIT KARROUM", "role": "admin", "org": "bared", "langue": "fr"},  # CEO
+    {"phone": "+212600000062", "nom": "Zine-Elabidine CHOUALI", "role": "admin", "org": "bared", "langue": "fr"},  # CTO
+    {"phone": "+212600000063", "nom": "Chafiq BOOULGHALLAT", "role": "admin", "org": "bared", "langue": "fr"},  # RSSI
+    {"phone": "+212600000064", "nom": "Saad eddine El JARIDA", "role": "admin", "org": "bared", "langue": "fr"},  # CMO
+    {"phone": "+212600000065", "nom": "Ali AMAGOUN", "role": "admin", "org": "bared", "langue": "fr"},  # CFO
 ]
 print_lock = threading.Lock()
 

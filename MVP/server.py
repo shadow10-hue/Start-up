@@ -37,26 +37,29 @@ STATIC = {  # liste blanche : aucun accès libre au disque
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/rapport.html": ("rapport.html", "text/html; charset=utf-8"),
     "/rapport.js": ("rapport.js", "text/javascript; charset=utf-8"),
+    "/admin/": ("admin.html", "text/html; charset=utf-8"),            # console de l'équipe Raqibe
+    "/admin/admin.js": ("admin.js", "text/javascript; charset=utf-8"),
+    "/admin/admin.css": ("admin.css", "text/css; charset=utf-8"),
 }
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'")
-# Application mobile Atlas (../atlas-app), servie sur la même origine que l'API :
+# Application mobile Raqibe (../atlas-app), servie sur la même origine que l'API :
 # le cookie SameSite=Strict et le jeton anti-CSRF fonctionnent sans CORS.
 ATLAS = ROOT.parent / "atlas-app"
 _PNG = "image/png"
 ATLAS_STATIC = {  # liste blanche exacte, comme STATIC
-    "/atlas/": ("index.html", "text/html; charset=utf-8"),
-    "/atlas/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/atlas/src/escalade.js": ("src/escalade.js", "text/javascript; charset=utf-8"),
-    "/atlas/src/regles.js": ("src/regles.js", "text/javascript; charset=utf-8"),
-    "/atlas/src/serveur.js": ("src/serveur.js", "text/javascript; charset=utf-8"),
-    "/atlas/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
-    "/atlas/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
-    "/atlas/icons/icon-192.png": ("icons/icon-192.png", _PNG),
-    "/atlas/icons/icon-512.png": ("icons/icon-512.png", _PNG),
-    "/atlas/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", _PNG),
-    "/atlas/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", _PNG),
+    "/raqibe/": ("index.html", "text/html; charset=utf-8"),
+    "/raqibe/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/raqibe/src/escalade.js": ("src/escalade.js", "text/javascript; charset=utf-8"),
+    "/raqibe/src/regles.js": ("src/regles.js", "text/javascript; charset=utf-8"),
+    "/raqibe/src/serveur.js": ("src/serveur.js", "text/javascript; charset=utf-8"),
+    "/raqibe/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/raqibe/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/raqibe/icons/icon-192.png": ("icons/icon-192.png", _PNG),
+    "/raqibe/icons/icon-512.png": ("icons/icon-512.png", _PNG),
+    "/raqibe/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", _PNG),
+    "/raqibe/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", _PNG),
 }
 _INLINE = {tag: re.compile(rf"<{tag}(?![^>]*\bsrc=)[^>]*>(.*?)</{tag}>", re.S) for tag in ("script", "style")}
 
@@ -83,6 +86,8 @@ COOKIE = "bared_session"
 JSON_MAX = 16 * 1024
 ALERT_RE = re.compile(r"^/api/alerts/(\d{1,9})/(ack|close)$")
 SITE_RE = re.compile(r"^/api/sites/([A-Za-z0-9_-]{1,32})/(contacts|lang|seuils|profile)$")
+ADMIN_USER_RE = re.compile(r"^/api/admin/users/(212[5-7]\d{8})/(modifier|suspendre|reactiver|deconnecter|debloquer|supprimer)$")
+ADMIN_ORG_RE = re.compile(r"^/api/admin/orgs/([a-z0-9-]{2,32})/modifier$")
 INSTALL_RE = re.compile(r"^/api/install/([A-Za-z0-9_-]{1,32})/(test|photo|validate)$")
 
 DEMO_ACCOUNTS = [  # numéros fictifs créés par « python simulator.py enroll »
@@ -93,6 +98,11 @@ DEMO_ACCOUNTS = [  # numéros fictifs créés par « python simulator.py enroll 
     {"phone": "+212600000002", "nom": "Laiterie du Tadla", "role": "laiterie (CF-1, CF-2, CF-3)"},
     {"phone": "+212600000021", "nom": "Karim", "role": "installateur"},
     {"phone": "+212600000001", "nom": "Admin Raqibe", "role": "admin"},
+    {"phone": "+212600000061", "nom": "Youssef AIT KARROUM", "role": "admin, CEO"},
+    {"phone": "+212600000062", "nom": "Zine-Elabidine CHOUALI", "role": "admin, CTO"},
+    {"phone": "+212600000063", "nom": "Chafiq BOOULGHALLAT", "role": "admin, RSSI"},
+    {"phone": "+212600000064", "nom": "Saad eddine El JARIDA", "role": "admin, CMO"},
+    {"phone": "+212600000065", "nom": "Ali AMAGOUN", "role": "admin, CFO"},
 ]
 
 
@@ -172,8 +182,11 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
                 data = (ROOT / "static" / name).read_bytes()
                 self._headers(200, ctype, len(data))
                 return self.wfile.write(data)
-            if url.path == "/atlas":
-                self._headers(308, "text/plain; charset=utf-8", 0, {"Location": "/atlas/"})
+            if url.path == "/admin":
+                self._headers(308, "text/plain; charset=utf-8", 0, {"Location": "/admin/"})
+                return None
+            if url.path == "/raqibe":
+                self._headers(308, "text/plain; charset=utf-8", 0, {"Location": "/raqibe/"})
                 return None
             if url.path in ATLAS_STATIC:
                 name, ctype = ATLAS_STATIC[url.path]
@@ -206,6 +219,14 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
                 if url.path == "/api/admin":
                     app.allow(user, "admin")
                     return self._json(200, {"organisations": app.orgs(), "utilisateurs": app.users()})
+                if url.path == "/api/admin/overview":
+                    return self._json(200, app.admin_overview(user))
+                if url.path == "/api/admin/users":
+                    return self._json(200, app.admin_users(user))
+                if url.path == "/api/admin/sites":
+                    return self._json(200, app.admin_sites(user))
+                if url.path == "/api/admin/audit":
+                    return self._json(200, app.audit_log(user, int(q.get("limit", ["200"])[0])))
                 if url.path == "/api/install/status":
                     app.allow(user, "install")
                     if dev not in app.install_list(user)["en_attente"]:
@@ -324,6 +345,21 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
                     return self._json(201, app.create_org(user, data))
                 if path == "/api/admin/users":
                     return self._json(201, app.create_user(user, data))
+                m = ADMIN_USER_RE.match(path)
+                if m:
+                    phone, what = "+" + m.group(1), m.group(2)
+                    if what == "modifier":
+                        return self._json(200, app.update_user(user, phone, data))
+                    if what in ("suspendre", "reactiver"):
+                        return self._json(200, app.set_user_active(user, phone, what == "reactiver"))
+                    if what == "deconnecter":
+                        return self._json(200, app.revoke_sessions(user, phone))
+                    if what == "debloquer":
+                        return self._json(200, app.unlock_otp(user, phone))
+                    return self._json(200, app.delete_user(user, phone))
+                m = ADMIN_ORG_RE.match(path)
+                if m:
+                    return self._json(200, app.update_org(user, m.group(1), data))
             except ApiError as e:
                 return self._json(e.status, {"error": e.reason})
             except Exception:

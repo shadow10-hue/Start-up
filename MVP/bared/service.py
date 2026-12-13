@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS inbox(
 MIGRATIONS = {
     "readings": [("v", "INTEGER NOT NULL DEFAULT 1"), ("door", "INTEGER NOT NULL DEFAULT 0")],
     "alerts": [("ack_by", "TEXT"), ("cause", "TEXT"), ("closed_by", "TEXT")],
+    "users": [("actif", "INTEGER NOT NULL DEFAULT 1")],
     "outbox": [("phone", "TEXT NOT NULL DEFAULT ''"), ("lang", "TEXT NOT NULL DEFAULT 'darija'"),
                ("text", "TEXT NOT NULL DEFAULT ''"), ("sent_at", "REAL NOT NULL DEFAULT 0"),
                ("reply_ts", "INTEGER"), ("replied", "INTEGER NOT NULL DEFAULT 0")],
@@ -91,6 +92,10 @@ CAN = {  # qui peut faire quoi (le droit de VOIR le site est vérifié à part :
     "fleet": {"admin"},
     "admin": {"admin"},
 }
+
+# Organisation interne de l'équipe Raqibe (identifiant historique « bared », gardé pour la compatibilité).
+# Le rôle admin, donc la console d'administration, est réservé à ses membres.
+TEAM_ORG = "bared"
 
 PHONE_RE = re.compile(r"^\+212[5-7]\d{8}$")
 TEXT_RE = re.compile(r"^[^\x00-\x1f\x7f<>]+$")
@@ -243,7 +248,8 @@ class Bared:
 
     # ---------------- sites ----------------
     def _site(self, dev: str) -> dict | None:
-        r = self.db.execute("SELECT * FROM sites WHERE device=?", (dev,)).fetchone()
+        with self.lock:   # connexion SQLite partagée entre fils : toute lecture passe par le verrou
+            r = self.db.execute("SELECT * FROM sites WHERE device=?", (dev,)).fetchone()
         if r is None:
             return None
         s = dict(r)
@@ -260,7 +266,8 @@ class Bared:
         return config_for(entry["profile"], entry["seuils"])
 
     def _org(self, org_id: str) -> dict | None:
-        r = self.db.execute("SELECT * FROM organisations WHERE id=?", (org_id,)).fetchone()
+        with self.lock:
+            r = self.db.execute("SELECT * FROM organisations WHERE id=?", (org_id,)).fetchone()
         return dict(r) if r else None
 
     # ---------------- ingestion ----------------
@@ -442,7 +449,8 @@ class Bared:
 
     # ---------------- comptes, connexion par code, sessions ----------------
     def get_user(self, phone: str) -> dict | None:
-        r = self.db.execute("SELECT * FROM users WHERE phone=?", (phone,)).fetchone()
+        with self.lock:
+            r = self.db.execute("SELECT * FROM users WHERE phone=?", (phone,)).fetchone()
         if r is None:
             return None
         u = dict(r)
@@ -463,7 +471,7 @@ class Bared:
                 raise ApiError(429, "attendez 30 secondes avant de demander un nouveau code")
             fails = row["fails"] if row and row["locked_until"] == 0 else 0
             user = self.get_user(phone)
-            if user is None:
+            if user is None or not user.get("actif", 1):
                 self.db.execute("INSERT OR REPLACE INTO otp(phone, salt, hash, expires, fails, locked_until, sent_at) "
                                 "VALUES(?,NULL,NULL,0,?,0,?)", (phone, fails, now))
                 return {"phone": phone, "code": None, "user": None}
@@ -499,7 +507,7 @@ class Bared:
                 raise bad
             self.db.execute("DELETE FROM otp WHERE phone=?", (phone,))
             user = self.get_user(phone)
-            if user is None:
+            if user is None or not user.get("actif", 1):
                 raise bad
             # TODO (laiterie et admin) : deuxième facteur (clé de sécurité FIDO2 ou application TOTP)
             # exigé avant d'ouvrir la session. Non implémenté dans le MVP.
@@ -516,7 +524,7 @@ class Bared:
             if r is None or r["expires"] < self.clock():
                 return None
             user = self.get_user(r["phone"])
-            return (user, r["csrf"]) if user else None
+            return (user, r["csrf"]) if user and user.get("actif", 1) else None
 
     def logout(self, token) -> None:
         if isinstance(token, str):
@@ -535,7 +543,7 @@ class Bared:
         rows = self.db.execute("SELECT device, org, installer FROM sites ORDER BY device").fetchall()
         role = user["role"]
         if role == "admin":
-            return [r["device"] for r in rows]
+            return [r["device"] for r in rows] if user.get("org") == TEAM_ORG else []
         if role == "laiterie":
             return [r["device"] for r in rows if r["org"] == user["org"]]
         if role == "installateur":
@@ -555,6 +563,14 @@ class Bared:
     def allow(user: dict, action: str) -> None:
         if user["role"] not in CAN[action]:
             raise ApiError(403, "action non autorisée pour ce rôle")
+        if user["role"] == "admin" and user.get("org") != TEAM_ORG:
+            # défense en profondeur : un compte admin hors de l'équipe (ancienne base, erreur) n'a aucun droit
+            raise ApiError(403, "rôle admin réservé à l'équipe Raqibe")
+
+    @staticmethod
+    def _check_team_admin(role: str, org) -> None:
+        if role == "admin" and org != TEAM_ORG:
+            raise ApiError(400, "le rôle admin est réservé aux membres de l'équipe Raqibe")
 
     # ---------------- journal des réglages (audit + chaîne signée) ----------------
     def _audit(self, actor: str, dev: str | None, action: str, avant, apres) -> None:
@@ -893,6 +909,7 @@ class Bared:
                 raise ApiError(400, "organisation inconnue")
             if role in ("gerant", "laiterie") and org is None:
                 raise ApiError(400, "organisation obligatoire pour ce rôle")
+            self._check_team_admin(role, org)
             sites = data.get("sites") or []
             if not isinstance(sites, list) or any(not isinstance(s, str) or self._site(s) is None for s in sites):
                 raise ApiError(400, "site inconnu")
@@ -900,15 +917,193 @@ class Bared:
                 raise ApiError(409, "utilisateur déjà créé")
             u = {"phone": phone, "nom": _text(data.get("nom"), "nom"), "role": role, "org": org,
                  "sites": json.dumps(sites), "langue": lang}
-            self.db.execute("INSERT INTO users VALUES(:phone,:nom,:role,:org,:sites,:langue)", u)
+            self.db.execute("INSERT INTO users(phone, nom, role, org, sites, langue) "
+                            "VALUES(:phone,:nom,:role,:org,:sites,:langue)", u)
             self._audit(self._actor(user), None, "utilisateur créé", None, {"nom": u["nom"], "role": role})
         return self.public_user(self.get_user(phone))
 
     def orgs(self) -> list[dict]:
-        return [dict(r) for r in self.db.execute("SELECT * FROM organisations ORDER BY nom")]
+        with self.lock:
+            return [dict(r) for r in self.db.execute("SELECT * FROM organisations ORDER BY nom")]
+
+    # ---------------- console d'administration (équipe Raqibe) ----------------
+    def _admin_target(self, user: dict, raw_phone) -> dict:
+        """Compte visé par une action d'administration (l'appelant doit être admin)."""
+        self.allow(user, "admin")
+        phone = norm_phone(raw_phone)
+        target = self.get_user(phone) if phone else None
+        if target is None:
+            raise ApiError(404, "utilisateur introuvable")
+        return target
+
+    def _active_admins(self) -> int:
+        return self.db.execute("SELECT COUNT(*) FROM users WHERE role='admin' AND actif=1").fetchone()[0]
+
+    def _guard_admin(self, user: dict, target: dict, losing_admin: bool) -> None:
+        """Jamais d'action sur son propre compte, jamais de plateforme sans admin actif."""
+        if target["phone"] == user["phone"]:
+            raise ApiError(409, "action impossible sur votre propre compte")
+        if losing_admin and target["role"] == "admin" and target.get("actif", 1) and self._active_admins() <= 1:
+            raise ApiError(409, "il doit rester au moins un admin actif")
+
+    def update_user(self, user: dict, raw_phone, data) -> dict:
+        if not isinstance(data, dict):
+            raise ApiError(400, "données invalides")
+        with self.lock:
+            t = self._admin_target(user, raw_phone)
+            role = data.get("role", t["role"])
+            if role not in ROLES:
+                raise ApiError(400, "rôle invalide")
+            if role != t["role"]:
+                self._guard_admin(user, t, losing_admin=(t["role"] == "admin"))
+            lang = data.get("langue", t["langue"])
+            if lang not in messages.LANGS:
+                raise ApiError(400, "langue invalide")
+            org = data.get("org", t["org"]) or None
+            if org is not None and (not isinstance(org, str) or self._org(org) is None):
+                raise ApiError(400, "organisation inconnue")
+            if role in ("gerant", "laiterie") and org is None:
+                raise ApiError(400, "organisation obligatoire pour ce rôle")
+            self._check_team_admin(role, org)
+            sites = data.get("sites", t["sites"])
+            if not isinstance(sites, list) or len(sites) > 200 or any(
+                    not isinstance(x, str) or self._site(x) is None for x in sites):
+                raise ApiError(400, "site inconnu")
+            nom = _text(data.get("nom", t["nom"]), "nom")
+            avant = {k: t[k] for k in ("nom", "role", "org", "sites", "langue")}
+            apres = {"nom": nom, "role": role, "org": org, "sites": sites, "langue": lang}
+            self.db.execute("UPDATE users SET nom=?, role=?, org=?, sites=?, langue=? WHERE phone=?",
+                            (nom, role, org, json.dumps(sites), lang, t["phone"]))
+            if role != t["role"]:   # nouveaux droits : on oblige à se reconnecter
+                self.db.execute("DELETE FROM sessions WHERE phone=?", (t["phone"],))
+            self._audit(self._actor(user), None, f"utilisateur modifié : {t['phone']}", avant, apres)
+            return self._admin_user(self.get_user(t["phone"]))
+
+    def set_user_active(self, user: dict, raw_phone, actif: bool) -> dict:
+        with self.lock:
+            t = self._admin_target(user, raw_phone)
+            if not actif:
+                self._guard_admin(user, t, losing_admin=True)
+            self.db.execute("UPDATE users SET actif=? WHERE phone=?", (1 if actif else 0, t["phone"]))
+            if not actif:
+                self.db.execute("DELETE FROM sessions WHERE phone=?", (t["phone"],))
+                self.db.execute("DELETE FROM otp WHERE phone=?", (t["phone"],))
+            self._audit(self._actor(user), None, ("compte réactivé : " if actif else "compte suspendu : ") + t["phone"],
+                        None, {"nom": t["nom"], "role": t["role"]})
+            return self._admin_user(self.get_user(t["phone"]))
+
+    def delete_user(self, user: dict, raw_phone) -> dict:
+        """Supprime le compte (pas les contacts d'escalade des sites, ni le journal d'audit)."""
+        with self.lock:
+            t = self._admin_target(user, raw_phone)
+            self._guard_admin(user, t, losing_admin=True)
+            for table in ("sessions", "otp", "users"):
+                self.db.execute(f"DELETE FROM {table} WHERE phone=?", (t["phone"],))
+            self._audit(self._actor(user), None, f"compte supprimé : {t['phone']}",
+                        {"nom": t["nom"], "role": t["role"], "org": t["org"]}, None)
+            return {"ok": True}
+
+    def revoke_sessions(self, user: dict, raw_phone) -> dict:
+        with self.lock:
+            t = self._admin_target(user, raw_phone)
+            n = self.db.execute("DELETE FROM sessions WHERE phone=?", (t["phone"],)).rowcount
+            self._audit(self._actor(user), None, f"sessions fermées : {t['phone']}", None, {"sessions": n})
+            return {"sessions_fermees": n}
+
+    def unlock_otp(self, user: dict, raw_phone) -> dict:
+        with self.lock:
+            t = self._admin_target(user, raw_phone)
+            self.db.execute("DELETE FROM otp WHERE phone=?", (t["phone"],))
+            self._audit(self._actor(user), None, f"connexion débloquée : {t['phone']}", None, None)
+            return self._admin_user(self.get_user(t["phone"]))
+
+    def update_org(self, user: dict, oid, data) -> dict:
+        self.allow(user, "admin")
+        if not isinstance(data, dict):
+            raise ApiError(400, "données invalides")
+        with self.lock:
+            org = self._org(oid) if isinstance(oid, str) else None
+            if org is None:
+                raise ApiError(404, "organisation introuvable")
+            new = {"id": org["id"], "nom": _text(data.get("nom", org["nom"]), "nom"),
+                   "type": data.get("type", org["type"]), "offre": data.get("offre", org["offre"]),
+                   "payeur": _text(data.get("payeur", org["payeur"]), "payeur")}
+            if new["type"] not in ORG_TYPES or new["offre"] not in OFFRES:
+                raise ApiError(400, "type ou offre invalide")
+            self.db.execute("UPDATE organisations SET nom=:nom, type=:type, offre=:offre, payeur=:payeur WHERE id=:id",
+                            new)
+            self._audit(self._actor(user), None, f"organisation modifiée : {org['id']}", dict(org), new)
+            return new
+
+    def _admin_user(self, u: dict) -> dict:
+        now = self.clock()
+        out = self.public_user(u)
+        out["actif"] = bool(u.get("actif", 1))
+        out["sites"] = u["sites"]
+        out["sessions"] = self.db.execute("SELECT COUNT(*) FROM sessions WHERE phone=? AND expires>=?",
+                                          (u["phone"], now)).fetchone()[0]
+        otp = self.db.execute("SELECT locked_until FROM otp WHERE phone=?", (u["phone"],)).fetchone()
+        out["bloque_jusqua"] = otp["locked_until"] if otp and otp["locked_until"] > now else None
+        return out
+
+    def admin_users(self, user: dict) -> list[dict]:
+        self.allow(user, "admin")
+        with self.lock:
+            return [self._admin_user(self.get_user(r["phone"]))
+                    for r in self.db.execute("SELECT phone FROM users ORDER BY role, nom")]
+
+    def admin_sites(self, user: dict) -> list[dict]:
+        self.allow(user, "admin")
+        with self.lock:
+            out = []
+            for r in self.db.execute("SELECT device FROM sites ORDER BY device").fetchall():
+                site = self._site(r["device"])
+                org = self._org(site["org"]) or {}
+                last = self.db.execute("SELECT MAX(received_at) FROM readings WHERE device=?",
+                                       (site["device"],)).fetchone()[0]
+                eng = self.engines.get(site["device"])
+                out.append({"device": site["device"], "nom": site["nom"], "lieu": site["lieu"],
+                            "statut": site["statut"], "profile": site["profile"],
+                            "profile_nom": PROFILES[site["profile"]]["nom"], "org": site["org"],
+                            "organisation": org.get("nom", ""), "offre": org.get("offre", ""),
+                            "gerant": site["contacts"][0]["nom"] if site["contacts"] else "",
+                            "etat": eng.status(self.conds.get(site["device"], {})) if eng and last else "inconnu",
+                            "dernier_releve": last})
+            return out
+
+    def admin_overview(self, user: dict) -> dict:
+        self.allow(user, "admin")
+        now = self.clock()
+        with self.lock:
+            one = lambda q, *a: self.db.execute(q, a).fetchone()[0]
+            roles = {r["role"]: r["n"] for r in self.db.execute("SELECT role, COUNT(*) n FROM users GROUP BY role")}
+            fleet = self.fleet(user)
+            return {
+                "utilisateurs": one("SELECT COUNT(*) FROM users"),
+                "suspendus": one("SELECT COUNT(*) FROM users WHERE actif=0"),
+                "par_role": {ROLE_NAMES[k]: roles.get(k, 0) for k in ROLES},
+                "sessions_actives": one("SELECT COUNT(*) FROM sessions WHERE expires>=?", now),
+                "organisations": one("SELECT COUNT(*) FROM organisations"),
+                "sites": one("SELECT COUNT(*) FROM sites"),
+                "boitiers": len(fleet), "boitiers_muets": sum(1 for b in fleet if b["muet"]),
+                "alertes_ouvertes": one("SELECT COUNT(*) FROM alerts WHERE status IN (?,?)", *OPEN),
+                "releves": one("SELECT COUNT(*) FROM readings"),
+                "releves_refuses_24h": one("SELECT COUNT(*) FROM rejects WHERE received_at>=?", now - 86400),
+                "messages_24h": one("SELECT COUNT(*) FROM outbox WHERE sent_at>=?", now - 86400),
+                "second_facteur_admin": "à implémenter",
+            }
+
+    def audit_log(self, user: dict, limit: int = 200) -> list[dict]:
+        self.allow(user, "admin")
+        limit = max(1, min(int(limit), 500))
+        with self.lock:
+            return [dict(r) for r in self.db.execute(
+                "SELECT id, ts, actor, device, action, avant, apres FROM audit ORDER BY id DESC LIMIT ?", (limit,))]
 
     def users(self) -> list[dict]:
-        return [self.public_user(self.get_user(r["phone"])) for r in self.db.execute("SELECT phone FROM users ORDER BY role, nom")]
+        with self.lock:
+            phones = [r["phone"] for r in self.db.execute("SELECT phone FROM users ORDER BY role, nom")]
+            return [self.public_user(self.get_user(p)) for p in phones]
 
     # ---------------- lecture ----------------
     def state(self, user: dict | None = None) -> dict:
@@ -982,6 +1177,10 @@ class Bared:
                 "server_pubkey": protocol.public_pem(self.server_key), "config": config}
 
     def verify(self, dev: str) -> dict:
+        with self.lock:
+            return self._verify(dev)
+
+    def _verify(self, dev: str) -> dict:
         j = self.journal(dev)
         res = protocol.verify_chain(j["readings"], self._keys[dev])
         if res["ok"] and j["readings"]:
@@ -1118,6 +1317,6 @@ class Bared:
                 self._audit("enrôlement de démonstration", s["device"], "site créé", None, {"profil": s["profile"]})
                 self._chain_config(s["device"], "enrôlement de démonstration", {"pose": {"profil": s["profile"]}})
             for u in users:
-                self.db.execute("INSERT OR IGNORE INTO users VALUES(?,?,?,?,?,?)",
+                self.db.execute("INSERT OR IGNORE INTO users(phone, nom, role, org, sites, langue) VALUES(?,?,?,?,?,?)",
                                 (u["phone"], u["nom"], u["role"], u.get("org"), json.dumps(u.get("sites", [])),
                                  u.get("langue", "fr")))

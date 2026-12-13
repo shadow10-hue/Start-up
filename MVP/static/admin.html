@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raqibe · console d'administration</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+
+<!-- connexion -->
+<main id="v-login" class="login" hidden>
+  <div class="login-card">
+    <div class="brand"><span class="ar" lang="ar" dir="rtl">رقيب</span><span>RAQIBE</span><small>console de l'équipe</small></div>
+    <p class="muted">Accès réservé aux membres de l'équipe Raqibe (compte <b>admin</b>). Les clients et les installateurs utilisent l'application.</p>
+    <form id="f-phone" class="stack" novalidate>
+      <label for="l-phone">Numéro de téléphone</label>
+      <input id="l-phone" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 01" maxlength="20" required>
+      <button type="submit">Recevoir un code</button>
+    </form>
+    <form id="f-code" class="stack" novalidate hidden>
+      <label for="l-code">Code à 6 chiffres</label>
+      <input id="l-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <button type="submit">Se connecter</button>
+      <button type="button" id="b-back" class="ghost">Changer de numéro</button>
+    </form>
+    <p id="l-msg" class="msg" role="status"></p>
+    <div id="l-demo" class="demo" hidden>
+      <p class="muted small">Mode démo : comptes fictifs.</p>
+      <div id="l-demo-list" class="row wrap"></div>
+    </div>
+    <p class="muted small">Deuxième facteur pour les admins : à implémenter (clé FIDO2 ou TOTP).</p>
+  </div>
+</main>
+
+<!-- refus -->
+<main id="v-denied" class="login" hidden>
+  <div class="login-card">
+    <div class="brand"><span>RAQIBE</span><small>console de l'équipe</small></div>
+    <p><b id="d-who"></b> : ce compte n'est pas un compte admin de l'équipe Raqibe. La console est réservée aux membres de la start-up.</p>
+    <button type="button" id="b-denied-out">Se déconnecter</button>
+  </div>
+</main>
+
+<!-- console -->
+<div id="v-app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="ar" lang="ar" dir="rtl">رقيب</span><span>RAQIBE</span><small>administration</small></div>
+    <nav id="nav" aria-label="Sections">
+      <button data-tab="overview" class="on">Vue d'ensemble</button>
+      <button data-tab="users">Utilisateurs</button>
+      <button data-tab="orgs">Organisations</button>
+      <button data-tab="sites">Sites</button>
+      <button data-tab="alerts">Alertes</button>
+      <button data-tab="fleet">Boîtiers</button>
+      <button data-tab="messages">Messages et refus</button>
+      <button data-tab="audit">Journal d'audit</button>
+    </nav>
+    <div class="me"><span id="me-name"></span><button type="button" id="b-out" class="ghost">Se déconnecter</button></div>
+  </aside>
+
+  <main class="main">
+    <p id="toast" class="toast" role="status" hidden></p>
+
+    <!-- vue d'ensemble -->
+    <section id="t-overview" class="tab">
+      <header class="th"><h1>Vue d'ensemble</h1><button type="button" class="ghost" data-refresh>Actualiser</button></header>
+      <div id="kpis" class="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h2>Comptes par rôle</h2><table id="ov-roles"><tbody></tbody></table></div>
+        <div class="card"><h2>Dernières actions</h2><ul id="ov-audit" class="feed"></ul></div>
+      </div>
+      <p class="note">Les relevés viennent du simulateur et les SMS ne sont pas réellement envoyés (prototype).</p>
+    </section>
+
+    <!-- utilisateurs -->
+    <section id="t-users" class="tab" hidden>
+      <header class="th"><h1>Utilisateurs</h1>
+        <div class="row"><input id="u-search" type="search" placeholder="Rechercher un nom ou un numéro" maxlength="40">
+          <select id="u-filter"><option value="">Tous les rôles</option><option value="gerant">Gérants</option><option value="laiterie">Laiteries</option><option value="installateur">Installateurs</option><option value="admin">Admins</option><option value="suspendu">Suspendus</option></select>
+          <button type="button" id="b-new-user">Nouvel utilisateur</button></div>
+      </header>
+      <div class="card scroll"><table id="users-table">
+        <thead><tr><th>Nom</th><th>Téléphone</th><th>Rôle</th><th>Organisation</th><th>Sites</th><th>Langue</th><th>État</th><th>Sessions</th><th>Actions</th></tr></thead>
+        <tbody></tbody></table></div>
+
+      <form id="f-user" class="card panel stack" novalidate hidden>
+        <h2 id="fu-title">Nouvel utilisateur</h2>
+        <div class="grid3">
+          <label>Téléphone<input id="fu-phone" maxlength="20" required></label>
+          <label>Nom<input id="fu-nom" maxlength="60" required></label>
+          <label>Rôle<select id="fu-role"><option value="gerant">gérant</option><option value="laiterie">laiterie</option><option value="installateur">installateur</option><option value="admin">admin</option></select></label>
+          <label>Organisation<select id="fu-org"></select></label>
+          <p class="muted" id="fu-team-hint" hidden>Le rôle admin est réservé aux membres de l'équipe Raqibe : l'organisation est fixée.</p>
+          <label>Langue<select id="fu-langue"><option value="fr">français</option><option value="darija">darija</option><option value="en">anglais</option></select></label>
+        </div>
+        <fieldset><legend>Sites (pour un gérant)</legend><div id="fu-sites" class="row wrap"></div></fieldset>
+        <div class="row"><button type="submit" id="fu-save">Créer</button><button type="button" class="ghost" data-close="f-user">Annuler</button></div>
+      </form>
+    </section>
+
+    <!-- organisations -->
+    <section id="t-orgs" class="tab" hidden>
+      <header class="th"><h1>Organisations</h1><button type="button" id="b-new-org">Nouvelle organisation</button></header>
+      <div class="card scroll"><table id="orgs-table">
+        <thead><tr><th>Identifiant</th><th>Nom</th><th>Type</th><th>Offre</th><th>Payeur</th><th>Sites</th><th>Comptes</th><th></th></tr></thead>
+        <tbody></tbody></table></div>
+      <form id="f-org" class="card panel stack" novalidate hidden>
+        <h2 id="fo-title">Nouvelle organisation</h2>
+        <div class="grid3">
+          <label>Identifiant<input id="fo-id" maxlength="32" placeholder="laiterie-souss" required></label>
+          <label>Nom<input id="fo-nom" maxlength="60" required></label>
+          <label>Type<select id="fo-type"><option>laiterie</option><option>cooperative</option><option>pharmacie</option><option>exportateur</option><option>transporteur</option></select></label>
+          <label>Offre<select id="fo-offre"><option>alerte</option><option>prediction</option><option>preuve</option><option>reseau</option></select></label>
+          <label>Payeur<input id="fo-payeur" maxlength="60" required></label>
+        </div>
+        <div class="row"><button type="submit" id="fo-save">Créer</button><button type="button" class="ghost" data-close="f-org">Annuler</button></div>
+      </form>
+    </section>
+
+    <!-- sites -->
+    <section id="t-sites" class="tab" hidden>
+      <header class="th"><h1>Sites</h1><button type="button" class="ghost" data-refresh>Actualiser</button></header>
+      <div class="card scroll"><table id="sites-table">
+        <thead><tr><th>Boîtier</th><th>Site</th><th>Organisation</th><th>Profil</th><th>Gérant</th><th>Statut</th><th>État</th><th>Dernier relevé</th><th></th></tr></thead>
+        <tbody></tbody></table></div>
+      <div id="site-panel" class="card panel" hidden>
+        <header class="th"><h2 id="sp-title"></h2><button type="button" class="ghost" data-close="site-panel">Fermer</button></header>
+        <div class="grid2">
+          <div class="stack">
+            <h3>Profil métier</h3>
+            <div class="row"><select id="sp-profile"><option value="lait">Centre de collecte de lait</option><option value="pharmacie">Pharmacie</option></select><button type="button" id="sp-profile-save">Changer</button></div>
+            <p class="muted small">Changer de profil remet les seuils à ceux du métier. Inscrit dans la chaîne signée.</p>
+            <h3>Seuils</h3>
+            <form id="sp-seuils" class="stack" novalidate></form>
+          </div>
+          <div class="stack">
+            <h3>Personnes prévenues, dans l'ordre</h3>
+            <ol id="sp-contacts" class="plain"></ol>
+            <h3>Preuve</h3>
+            <div class="row wrap"><button type="button" id="sp-verify">Vérifier la chaîne</button><a id="sp-export" class="btn ghost" href="#">Exporter le journal</a><a id="sp-report" class="btn ghost" href="#" target="_blank" rel="noopener">Rapport du mois</a></div>
+            <p id="sp-verify-res" class="msg"></p>
+            <h3>Derniers réglages</h3>
+            <ul id="sp-audit" class="feed"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- alertes -->
+    <section id="t-alerts" class="tab" hidden>
+      <header class="th"><h1>Alertes</h1>
+        <div class="row"><label class="check"><input type="checkbox" id="a-open" checked> En cours seulement</label><button type="button" class="ghost" data-refresh>Actualiser</button></div></header>
+      <div class="card scroll"><table id="alerts-table">
+        <thead><tr><th>#</th><th>Boîtier</th><th>Alerte</th><th>Niveau</th><th>Depuis</th><th>Statut</th><th>Pris en charge par</th><th>Cause</th><th>Actions</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <!-- boîtiers -->
+    <section id="t-fleet" class="tab" hidden>
+      <header class="th"><h1>Parc de boîtiers</h1><button type="button" class="ghost" data-refresh>Actualiser</button></header>
+      <div class="card scroll"><table id="fleet-table">
+        <thead><tr><th>Boîtier</th><th>Site</th><th>Statut</th><th>Profil</th><th>Batterie</th><th>Dernier relevé</th><th>Muet</th><th>Version</th><th>Relevés</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+
+    <!-- messages -->
+    <section id="t-messages" class="tab" hidden>
+      <header class="th"><h1>Messages et relevés refusés</h1><button type="button" class="ghost" data-refresh>Actualiser</button></header>
+      <p class="note">SMS et appels simulés : rédigés et journalisés par le serveur, pas envoyés.</p>
+      <div class="grid2">
+        <div class="card scroll"><h2>Messages envoyés</h2><table id="out-table">
+          <thead><tr><th>Heure</th><th>Boîtier</th><th>Destinataire</th><th>Langue</th><th>Message</th><th>Réponse</th></tr></thead><tbody></tbody></table></div>
+        <div class="card scroll"><h2>Relevés refusés</h2><table id="rej-table">
+          <thead><tr><th>Heure</th><th>Boîtier</th><th>N°</th><th>Raison</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- audit -->
+    <section id="t-audit" class="tab" hidden>
+      <header class="th"><h1>Journal d'audit</h1>
+        <div class="row"><input id="au-search" type="search" placeholder="Filtrer (acteur, action, boîtier)" maxlength="40"><button type="button" class="ghost" data-refresh>Actualiser</button></div></header>
+      <div class="card scroll"><table id="audit-table">
+        <thead><tr><th>Heure</th><th>Acteur</th><th>Boîtier</th><th>Action</th><th>Avant</th><th>Après</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
