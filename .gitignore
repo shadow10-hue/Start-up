@@ -14,3 +14,6 @@ __pycache__/
 
 # Document du cours (propriété de l'enseignant, non publié)
 Atelier_Imaginez_votre_startup.pdf
+
+# Portraits de l'équipe utilisés dans la présentation locale
+/Livrables/src/img/team_*.jpg
