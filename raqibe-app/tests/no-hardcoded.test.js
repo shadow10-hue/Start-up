@@ -130,8 +130,10 @@ describe('aucun chiffre metier en dur dans l\'interface', () => {
   // reste a faire : il ne doit que diminuer. Toute nouvelle valeur en dur
   // fait echouer la suite immediatement.
   test('le reste a faire dans index.html ne remonte jamais', () => {
-    // Arrange : releve du 2026-12-13, apres extraction du CSS et des icones.
-    const PLAFOND = 186;
+    // Arrange : le plafond descend a chaque etape, jamais l'inverse.
+    //   186 — apres extraction du CSS, des icones et du logo
+    //   176 — apres le passage de l'assistant a DataService
+    const PLAFOND = 176;
 
     // Act
     const fautes = cibles.filter((f) => f === 'index.html').flatMap(releve);

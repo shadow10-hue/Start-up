@@ -271,7 +271,7 @@ OBV[6] = () => obHead('Votre offre et votre accord', 'Prix en hypothèse pendant
       + (ob().net ? field('netcode', 'Code réseau donné par la laiterie', 'TADLA-2026') : '') : '')
   + (!ob().net ? '<div class="stack-s">' + PLANS.map((p) => '<button class="catrow' + (ob().plan === p[0] ? ' on' : '') + '" data-a="ob:plan:' + p[0] + '"><span class="grow"><b>' + p[1] + '</b><span class="t-xs" style="display:block;opacity:.8">' + p[3] + '</span></span><b>' + p[2] + ' DH<span class="t-xs" style="font-weight:400">/mois</span></b></button>').join('') + '<div class="t-xs faint">+ frais de pose 300 DH · engagement 24 mois.</div></div>' : '')
   + (ob().err.plan ? '<div class="errtxt">' + ob().err.plan + '</div>' : '')
-  + '<div class="card stack-s" style="padding:12px">' + check('c1', 'J\'accepte qu\'Raqibe enregistre les températures de mes équipements et les réponses aux alertes. Je reste propriétaire de mes données (loi 09-08).')
+  + '<div class="card stack-s" style="padding:12px">' + check('c1', 'J\'accepte que Raqibe enregistre les températures de mes équipements et les réponses aux alertes. Je reste propriétaire de mes données (loi 09-08).')
   + check('c2', 'Les personnes que j\'ai ajoutées sont d\'accord pour être appelées en cas d\'alerte.') + '</div>'
   + (ob().err.consent ? '<div class="errtxt">' + ob().err.consent + '</div>' : '') + '</div>' + obNav();
 const check = (k, txt) => '<button class="checkrow" data-a="ob:' + k + ':' + (ob()[k] ? '0' : '1') + '"><span class="box' + (ob()[k] ? ' on' : '') + '">' + (ob()[k] ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm" style="text-align:left">' + txt + '</span></button>';
@@ -328,6 +328,9 @@ document.addEventListener('input', (e) => { const f = e.target.dataset && e.targ
 
 /* ===== logo Raqibe (vectoriel, aux trois couleurs) ===== */
 import { emblem, wordmark, gauge, spark, mcard } from './src/ui/brand.js';
+import { MATURITE_IA } from './src/config.js';
+import { contexteAssistant } from './src/views/assistantContext.js';
+import { ds } from './src/data/service.js';
 /**
  * Serie affichee par la courbe. Provisoire : elle part de SPARK en attendant
  * que la vue lise la vraie serie par DataService (etape 11 en cours).
@@ -503,7 +506,7 @@ const MV = {
       + '<p class="t-xs faint" style="margin:0">Montants estimés pour le pilote (prix du kWh ≈ 1,2 DH).</p>'; },
   maintenance: () => {
     return '<div class="card stack-s"><div class="row"><b class="grow">Santé du compresseur</b><span class="badge b-warn">À surveiller</span></div><div class="health"><div style="width:62%"></div><span style="left:62%">62</span></div><div class="row t-xs faint"><span class="grow">0 · panne</span><span>100 · neuf</span></div></div>'
-      + '<div class="card stack-s"><div class="eyebrow">Ce qu\'Raqibe a repéré</div>'
+      + '<div class="card stack-s"><div class="eyebrow">Ce que Raqibe a repéré</div>'
       + '<div class="sig">' + ic('pulse', 'ic-s') + '<span>Le compresseur tourne <b>12 % plus souvent</b> qu\'il y a un mois.</span></div>'
       + '<div class="sig">' + ic('clock', 'ic-s') + '<span>Les cycles sont plus courts depuis <b>9 jours</b>.</span></div>'
       + '<div class="sig">' + ic('warn', 'ic-s') + '<span>Panne probable sous <b>3 à 6 semaines</b> si rien n\'est fait (estimation).</span></div></div>'
@@ -616,6 +619,18 @@ const contrib = (l, v, hot) => '<div class="ctb"><div class="row t-sm"><span cla
 const askBtn = (q) => '<button class="askai" data-a="ask:' + encodeURIComponent(q) + '">' + ic('chat', 'ic-s') + 'Demander à l\'assistant</button>';
 const aiCard = (icn, tag, title, body) => '<div class="aicard"><div class="row" style="gap:10px;margin-bottom:10px"><span class="mtile" style="width:36px;height:36px;border-radius:11px">' + ic(icn, 'ic-s') + '</span><div class="grow"><div class="aitag">' + esc(tag) + '</div><b>' + esc(title) + '</b></div></div>' + body + '</div>';
 
+/**
+ * Bandeau de maturite. Son texte vient de MATURITE_IA (src/config.js), pas
+ * d'une phrase recopiee : le brief interdit de laisser croire a un modele
+ * entraine, et un texte en dur finirait par mentir le jour ou le modele
+ * existera vraiment.
+ */
+const bandeauMaturite = () => '<div class="trl"><b>Honnêteté pour le pilote :</b> aujourd\'hui, '
+  + esc(MATURITE_IA.aujourdhui) + ' (TRL ' + esc(MATURITE_IA.trl) + '). '
+  + (MATURITE_IA.modeleEntraine
+    ? 'Un modèle appris est en service.'
+    : 'Aucun modèle n\'est encore entraîné : ' + esc(MATURITE_IA.plusTard) + '.')
+  + ' Données de démonstration.</div>';
 V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
   let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Raqibe IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
     + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>';
@@ -631,7 +646,7 @@ V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
   h += aiCard('bolt', 'Comparaison avec 12 équipements semblables', 'Consommation +23 % : ' + enLeft() + ' DH / mois', '<div class="t-xs faint" style="margin-bottom:6px">Cause probable selon l\'IA :</div>'
     + contrib('Joint de porte usé', '64 %', true) + contrib('Dégivrage en retard', '22 %', false) + contrib('Trop d\'ouvertures', '14 %', false) + askBtn('Combien je perds en électricité, et pourquoi ?'));
   h += aiCard('ai', 'Analyse de votre métier', a.extra[0], '<p class="t-sm" style="margin:0">' + a.extra[1] + '</p>' + askBtn(a.q));
-  h += '<div class="trl"><b>Honnêteté pour le pilote :</b> aujourd\'hui, règles et détection d\'anomalies (TRL 4-5). La prévision fine s\'améliore avec 6 à 12 mois de données. Données de démonstration.</div></div>';
+  h += bandeauMaturite() + '</div>';
   return h; };
 
 /* ----- assistant ----- */
@@ -656,36 +671,117 @@ const ctxData = () => { const k = SEC(), f = FC(), a = aiS();
       analyse_metier: a.extra[0] + ' : ' + a.extra[1], maturite: 'règles + détection d\'anomalies aujourd\'hui (TRL 4-5), prédiction fine après 6 à 12 mois de données' },
     historique: { incidents_ce_mois: 2 + S.done.inc, reaction_mediane: '7 min', conformite: '99,6 % du temps dans la plage', rapport: 'rapport signé avec QR code dans l\'onglet Rapport' },
     service_raqibe: { promesse: 'surveiller, prévenir, agir, prouver', boitier: 'sondes + capteur de porte + courant, batterie 48 h, GSM et SMS de secours', prix_hypotheses_pilote: 'Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, pose 300 DH, engagement 24 mois ; pour le lait la laiterie peut payer (offre Réseau)', langues: 'darija, français, anglais' } }; };
-const faq = (q) => { const t = q.toLowerCase(), d = ctxData(), a = aiS();
+/**
+ * Reponses hors ligne, quand aucun modele n'est joignable.
+ *
+ * Elles se construisent a partir du contexte reel (DataService + src/ai/),
+ * jamais de chiffres recopies : avant, ce repli repondait « 23 %, 184 DH »
+ * alors que le calcul donnait tout autre chose, et le client n'avait aucun
+ * moyen de savoir lequel croire.
+ *
+ * @param {string} q
+ * @param {object} d - contexte, tel que contexteAssistant() le rend
+ */
+const faq = (q, d) => {
+  const t = (q || '').toLowerCase();
+  const a = aiS();
   if (a.q.toLowerCase() === t) return a.extra[1];
-  if (/compress|panne|sant|62/.test(t)) return 'Votre compresseur est à **62 / 100**. L\'IA a comparé ses 30 derniers jours à son fonctionnement normal : il démarre 12 % plus souvent, met 18 % plus de temps à refroidir, et tire 9 % de courant en plus au démarrage. Panne probable sous 3 à 6 semaines. Une visite préventive (≈ 400 DH) évite une panne avec pertes (≈ 6 000 DH).';
-  if (/consomm|énergie|energie|électric|electric|facture|dh|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) return 'Votre équipement consomme **23 % de plus** que 12 équipements semblables, soit environ **' + enLeft() + ' DH par mois** en trop. Cause la plus probable : joint de porte usé (64 %), puis dégivrage en retard (22 %) et ouvertures trop fréquentes (14 %).';
-  if (/fausse|évit|evit|alarme/.test(t)) return 'Cette semaine, l\'IA a évité **' + a.fa.length + ' fausses alertes** :\n' + a.fa.map((x) => '• ' + x[0] + ' : ' + x[1] + '. ' + x[2]).join('\n');
-  if (/prévi|previ|dépass|depass|sait|futur/.test(t)) return 'L\'IA compare la courbe actuelle aux 30 derniers jours à la même heure. Elle prévoit ' + d.ia.prevision + '. Raqibe peut donc vous appeler avant que le produit soit en danger, pas après.';
-  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) return 'Dans l\'ordre : ' + d.contacts_dans_l_ordre.join(', puis ') + '. Chacun reçoit un appel vocal et un SMS dans sa langue. Sans réponse en 10 min, Raqibe passe au suivant. Taper 1 = « j\'y vais », 2 = « je ne peux pas ».';
-  if (/prix|coût|cout|combien coûte|offre|abonnement|payer/.test(t)) return 'Prix en hypothèse pour le pilote : Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, plus 300 DH de pose et un engagement de 24 mois. Votre offre actuelle : ' + d.client.offre + '.';
-  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|vaccin|2 et 8/.test(t)) return 'Ce mois-ci : ' + d.historique.conformite + ', ' + d.historique.incidents_ce_mois + ' incidents fermés avec leur cause. Le rapport signé, avec son QR code, se génère dans l\'onglet Rapport.';
-  if (/capteur|sonde|boîtier|boitier|batterie/.test(t)) return 'Le boîtier Raqibe porte les sondes de température, un capteur de porte et un capteur de courant. Il a 48 h de batterie et envoie par GSM, avec des SMS de secours.';
-  if (/ia|intelligence/.test(t)) return 'L\'IA d\'Raqibe fait 4 choses sur votre site : prévoir la température des 60 prochaines minutes, noter la santé du compresseur, éviter les fausses alertes, et trouver l\'excès d\'électricité. Aujourd\'hui : règles et détection d\'anomalies (TRL 4-5).';
-  return 'Je peux répondre sur votre site (' + d.client.equipements + ', plage ' + d.client.plage + ') : alertes, prévision, santé du compresseur, électricité, rapports, prix. Essayez une des questions proposées.';
+  const ia = d.ia || {}, hist = d.historique || {}, cli = d.client || {};
+
+  if (/compress|panne|sant/.test(t)) {
+    const f = (ia.facteursSante || []).join(', ');
+    return 'Santé du compresseur : **' + (ia.santeCompresseur || INCONNU_UI) + '**.'
+      + (f ? ' Ce qui a bougé par rapport à ses premières semaines : ' + f + '.' : '')
+      + ' Une visite préventive coûte moins cher qu\'une panne avec pertes.';
+  }
+  if (/consomm|énergie|energie|électric|electric|facture|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) {
+    const c = (ia.causesEnergie || []).join(', ');
+    return 'Électricité : **' + (ia.energie || INCONNU_UI) + '**.'
+      + (c ? ' Causes probables : ' + c + '.' : '');
+  }
+  if (/fausse|évit|evit|alarme/.test(t)) {
+    const m = (ia.motifsEvitees || []).join(', ');
+    return 'Fausses alertes évitées : **' + (ia.faussesAlertesEvitees ?? INCONNU_UI) + '**.'
+      + (m ? ' Motifs reconnus : ' + m + '.' : '');
+  }
+  if (/prévi|previ|dépass|depass|futur/.test(t)) {
+    return 'Prévision : **' + (ia.prevision || INCONNU_UI) + '**. '
+      + 'La confiance vient de l\'erreur mesurée sur les sept derniers jours.';
+  }
+  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) {
+    const o = (d.equipe && d.equipe.ordreDAppel) || [];
+    return o.length
+      ? 'Dans l\'ordre : ' + o.join(', puis ') + '. Relance après '
+        + d.equipe.relanceMin + ' min sans réponse.'
+      : INCONNU_UI + ' pour la chaîne d\'appel.';
+  }
+  if (/prix|coût|cout|offre|abonnement|payer/.test(t)) {
+    const o = d.offre || {};
+    return 'Prix **en hypothèse** pour le pilote : ' + (o.plans || []).join(', ')
+      + ', pose ' + (o.poseUnique || INCONNU_UI) + ', engagement ' + (o.engagement || INCONNU_UI) + '.';
+  }
+  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|conformit/.test(t)) {
+    return 'Sur la période : **' + (hist.conformiteBrutePct ?? INCONNU_UI) + ' %** du temps dans la plage, '
+      + '**' + (hist.conformiteHorsEvenementsPct ?? INCONNU_UI) + ' %** hors évènements reconnus '
+      + '(collecte, dégivrage, livraison). ' + (hist.incidentsSurLaPeriode ?? INCONNU_UI)
+      + ' incidents. Le rapport signé est dans l\'onglet Rapport.';
+  }
+  if (/durée de vie|duree de vie|fraîch|fraich|périm|perim/.test(t)) {
+    return ia.dureeDeVie || INCONNU_UI;
+  }
+  if (/ia|intelligence/.test(t)) {
+    return 'L\'IA de Raqibe fait quatre choses : prévoir la température de l\'heure qui vient, '
+      + 'noter la santé du compresseur, écarter les fausses alertes, et chiffrer l\'électricité en trop. '
+      + (ia.maturite || '');
+  }
+  return 'Je peux répondre sur votre site (' + (cli.equipements || []).join(', ')
+    + ', plage ' + (cli.plageSurveillee || INCONNU_UI) + ') : alertes, prévision, '
+    + 'santé du compresseur, électricité, rapport.';
 };
+/* Ce que l'assistant dit quand il ne sait pas, plutot qu'un chiffre plausible. */
+const INCONNU_UI = 'donnée non disponible';
 const LNAME = { fr: 'français', en: 'English', lat: 'darija marocaine en lettres latines', ar: 'darija marocaine en écriture arabe' };
+/** Identifiant du client de demonstration, par metier. */
+const CLIENT_DEMO = { lait: 'cli-lait-demo', resto: 'cli-resto-demo', pharma: 'cli-pharma-demo',
+  commerce: 'cli-commerce-demo', entrepot: 'cli-entrepot-demo', camion: 'cli-camion-demo' };
+
+/**
+ * Contexte envoye a l'assistant.
+ *
+ * Il vient de DataService, pour le client connecte uniquement. Si les
+ * donnees ne sont pas joignables, on retombe sur l'ancien contexte plutot
+ * que d'envoyer un prompt vide — mais on le signale, pour qu'une reponse
+ * fondee sur des valeurs de demonstration soit reconnaissable.
+ */
+const contexteReel = async () => {
+  const metier = SEC();
+  try {
+    const c = await contexteAssistant(ds, CLIENT_DEMO[metier], { metier });
+    if (c) return c;
+  } catch (e) {
+    // Mode api injoignable, fixtures absentes : on ne bloque pas le chat.
+  }
+  return Object.assign({ _source: 'contexte de secours, chiffres de démonstration' }, ctxData());
+};
 const askAI = async (q) => {
   q = (q || '').trim(); if (!q || S.busy) return;
   S.chat.push({ r: 'u', t: q }, { r: 'a', t: '' }); S.draft = ''; S.busy = true; render(); scrollChat();
   const last = S.chat[S.chat.length - 1];
   const done = (t) => { last.t = t; S.busy = false; render(); scrollChat(); };
-  if (!SAMPLE) { setTimeout(() => done(faq(q)), 700); return; }
+  // Le contexte est charge une seule fois par question : les reponses hors
+  // ligne et le prompt du modele parlent ainsi des memes chiffres.
+  const ctx = await contexteReel();
+  if (!SAMPLE) { setTimeout(() => done(faq(q, ctx)), 700); return; }
   const hist = S.chat.slice(0, -2).slice(-8).map((m) => (m.r === 'u' ? 'Client : ' : 'Assistant : ') + m.t).join('\n');
   const prompt = 'Tu es l\'assistant de l\'application Raqibe (surveillance de la chaîne du froid au Maroc). Tu parles au client ci-dessous, gérant de son site.\n'
-    + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce qu\'Raqibe peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
-    + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctxData()) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
+    + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce que Raqibe peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
+    + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctx) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
   try {
     const r = await SAMPLE(prompt, { cache: false, modelTier: 'quick', onText: ({ text }) => { last.t = text; const el = document.querySelectorAll('.bub.a'); const b = el[el.length - 1]; if (b) b.innerHTML = md(text); scrollChat(); } });
-    done(r.text || faq(q));
+    done(r.text || faq(q, ctx));
   } catch (e) {
     if (e && e.code === 'not_granted') { SAMPLE = null; S.aiMode = 'demo'; }
-    done(faq(q) + (e && e.code === 'rate_limited' ? '\n(Réponse de démonstration : trop de questions d\'un coup, réessayez dans un instant.)' : ''));
+    done(faq(q, ctx) + (e && e.code === 'rate_limited' ? '\n(Réponse de démonstration : trop de questions d\'un coup, réessayez dans un instant.)' : ''));
   }
 };
 const scrollChat = () => { const l = document.getElementById('chatlog'); if (l) l.scrollTop = l.scrollHeight; window.scrollTo(0, document.body.scrollHeight); };
