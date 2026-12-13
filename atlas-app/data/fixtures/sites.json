@@ -9,11 +9,13 @@
       "creneaux": [
         {
           "debut": "07:00",
-          "fin": "09:00"
+          "fin": "09:00",
+          "apport": true
         },
         {
           "debut": "17:30",
-          "fin": "19:00"
+          "fin": "19:00",
+          "apport": true
         }
       ]
     }
@@ -88,7 +90,8 @@
       "creneaux": [
         {
           "debut": "05:00",
-          "fin": "14:00"
+          "fin": "14:00",
+          "apport": true
         }
       ]
     }

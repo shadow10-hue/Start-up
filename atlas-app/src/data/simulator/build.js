@@ -163,14 +163,25 @@ const LIBELLE_HORAIRES = Object.freeze({
   entrepot: 'Heures d\'activité', camion: 'Horaires des tournées'
 });
 
-/** Créneaux de travail par métier. */
+/**
+ * Créneaux de travail par métier.
+ * `apport: true` signale un créneau qui fait entrer du produit tiède : le
+ * froid met alors légitimement plus longtemps à revenir, et l'écart constaté
+ * est le procédé normal, pas un incident.
+ */
 const CRENEAUX = Object.freeze({
-  lait: [{ debut: '07:00', fin: '09:00' }, { debut: '17:30', fin: '19:00' }],
+  lait: [
+    { debut: '07:00', fin: '09:00', apport: true },
+    { debut: '17:30', fin: '19:00', apport: true }
+  ],
   resto: [{ debut: '11:00', fin: '23:00' }],
   pharma: [{ debut: '09:00', fin: '20:00' }],
   commerce: [{ debut: '08:00', fin: '22:00' }],
   entrepot: [{ debut: '06:00', fin: '18:00' }],
-  camion: [{ debut: '05:00', fin: '14:00' }]
+  // Les livraisons ouvrent la caisse en plein air : très légère, elle monte
+  // vite et haut (près de 11 °C) alors que l'ouverture est planifiée. C'est
+  // bien un apport de chaleur subi, au même titre qu'une collecte.
+  camion: [{ debut: '05:00', fin: '14:00', apport: true }]
 });
 
 /** Document attendu par chaque métier. */
