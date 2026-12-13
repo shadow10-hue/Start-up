@@ -1,0 +1,38 @@
+[
+  {
+    "id": "trp-camion-1",
+    "equipmentId": "eqp-camion-1",
+    "depart": "2026-12-12T05:10:00.000Z",
+    "arrivee": null,
+    "arrets": [
+      {
+        "nom": "Dépôt",
+        "ville": "Casablanca",
+        "arriveeLe": "2026-12-12T05:10:00.000Z",
+        "porteOuverteMin": 10,
+        "etat": "fait"
+      },
+      {
+        "nom": "Client 1",
+        "ville": "Settat",
+        "arriveeLe": "2026-12-12T06:40:00.000Z",
+        "porteOuverteMin": 5,
+        "etat": "fait"
+      },
+      {
+        "nom": "Client 2",
+        "ville": "Khouribga",
+        "arriveeLe": "2026-12-12T08:05:00.000Z",
+        "porteOuverteMin": 5,
+        "etat": "fait"
+      },
+      {
+        "nom": "Client 3",
+        "ville": "Béni Mellal",
+        "arriveeLe": "2026-12-12T09:50:00.000Z",
+        "porteOuverteMin": 10,
+        "etat": "en_route"
+      }
+    ]
+  }
+]

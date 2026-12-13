@@ -1,0 +1,173 @@
+[
+  {
+    "id": "usr-lait-1",
+    "clientId": "cli-lait-demo",
+    "prenom": "Ahmed",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 11",
+    "langue": "lat",
+    "fonction": "Gérant du centre"
+  },
+  {
+    "id": "usr-lait-2",
+    "clientId": "cli-lait-demo",
+    "prenom": "Karim",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 12",
+    "langue": "ar",
+    "fonction": "Gardien de nuit"
+  },
+  {
+    "id": "usr-lait-3",
+    "clientId": "cli-lait-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 13",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  },
+  {
+    "id": "usr-lait-4",
+    "clientId": "cli-lait-demo",
+    "prenom": "Laila",
+    "role": "laiterie",
+    "tel": "+212 6 00 00 00 14",
+    "langue": "fr",
+    "fonction": "Qualité laiterie"
+  },
+  {
+    "id": "usr-resto-1",
+    "clientId": "cli-resto-demo",
+    "prenom": "Youness",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 21",
+    "langue": "fr",
+    "fonction": "Propriétaire"
+  },
+  {
+    "id": "usr-resto-2",
+    "clientId": "cli-resto-demo",
+    "prenom": "Saïd",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 22",
+    "langue": "ar",
+    "fonction": "Chef de nuit"
+  },
+  {
+    "id": "usr-resto-3",
+    "clientId": "cli-resto-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 23",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  },
+  {
+    "id": "usr-pharma-1",
+    "clientId": "cli-pharma-demo",
+    "prenom": "Nadia",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 31",
+    "langue": "fr",
+    "fonction": "Pharmacienne titulaire"
+  },
+  {
+    "id": "usr-pharma-2",
+    "clientId": "cli-pharma-demo",
+    "prenom": "Omar",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 32",
+    "langue": "fr",
+    "fonction": "Pharmacien adjoint"
+  },
+  {
+    "id": "usr-pharma-3",
+    "clientId": "cli-pharma-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 33",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  },
+  {
+    "id": "usr-commerce-1",
+    "clientId": "cli-commerce-demo",
+    "prenom": "Rachid",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 41",
+    "langue": "lat",
+    "fonction": "Responsable magasin"
+  },
+  {
+    "id": "usr-commerce-2",
+    "clientId": "cli-commerce-demo",
+    "prenom": "Fatima",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 42",
+    "langue": "ar",
+    "fonction": "Responsable de nuit"
+  },
+  {
+    "id": "usr-commerce-3",
+    "clientId": "cli-commerce-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 43",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  },
+  {
+    "id": "usr-entrepot-1",
+    "clientId": "cli-entrepot-demo",
+    "prenom": "Khalid",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 51",
+    "langue": "fr",
+    "fonction": "Responsable qualité"
+  },
+  {
+    "id": "usr-entrepot-2",
+    "clientId": "cli-entrepot-demo",
+    "prenom": "Mustapha",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 52",
+    "langue": "ar",
+    "fonction": "Gardien"
+  },
+  {
+    "id": "usr-entrepot-3",
+    "clientId": "cli-entrepot-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 53",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  },
+  {
+    "id": "usr-camion-1",
+    "clientId": "cli-camion-demo",
+    "prenom": "Abdellah",
+    "role": "gerant",
+    "tel": "+212 6 00 00 00 61",
+    "langue": "lat",
+    "fonction": "Exploitant"
+  },
+  {
+    "id": "usr-camion-2",
+    "clientId": "cli-camion-demo",
+    "prenom": "Brahim",
+    "role": "gardien",
+    "tel": "+212 6 00 00 00 62",
+    "langue": "ar",
+    "fonction": "Chauffeur"
+  },
+  {
+    "id": "usr-camion-3",
+    "clientId": "cli-camion-demo",
+    "prenom": "Hamid",
+    "role": "frigoriste",
+    "tel": "+212 6 00 00 00 63",
+    "langue": "ar",
+    "fonction": "Frigoriste"
+  }
+]

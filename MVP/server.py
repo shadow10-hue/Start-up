@@ -44,23 +44,48 @@ STATIC = {  # liste blanche : aucun accès libre au disque
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'")
-# Application mobile Raqibe (../atlas-app), servie sur la même origine que l'API :
+# Application mobile Raqibe (../raqibe-app), servie sur la même origine que l'API :
 # le cookie SameSite=Strict et le jeton anti-CSRF fonctionnent sans CORS.
-ATLAS = ROOT.parent / "atlas-app"
+ATLAS = ROOT.parent / "raqibe-app"
 _PNG = "image/png"
-ATLAS_STATIC = {  # liste blanche exacte, comme STATIC
+_JS = "text/javascript; charset=utf-8"
+ATLAS_STATIC = {  # fichiers de premier niveau : liste blanche exacte
     "/raqibe/": ("index.html", "text/html; charset=utf-8"),
     "/raqibe/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/raqibe/src/escalade.js": ("src/escalade.js", "text/javascript; charset=utf-8"),
-    "/raqibe/src/regles.js": ("src/regles.js", "text/javascript; charset=utf-8"),
-    "/raqibe/src/serveur.js": ("src/serveur.js", "text/javascript; charset=utf-8"),
-    "/raqibe/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/raqibe/sw.js": ("sw.js", _JS),
     "/raqibe/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
-    "/raqibe/icons/icon-192.png": ("icons/icon-192.png", _PNG),
-    "/raqibe/icons/icon-512.png": ("icons/icon-512.png", _PNG),
-    "/raqibe/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", _PNG),
-    "/raqibe/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", _PNG),
 }
+# Modules, styles, images et données simulées de l'app : seulement ces dossiers, ces extensions,
+# aucun segment caché ni « .. », et le chemin résolu doit rester dans raqibe-app/.
+# Ni tests/, ni scripts/, ni mock-server/, ni package.json ne sont servis.
+ATLAS_DIRS = {"src", "styles", "data", "icons", "logo"}
+ATLAS_TYPES = {".js": _JS, ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+               ".png": _PNG, ".svg": "image/svg+xml"}
+_SEG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
+
+
+def atlas_file(path: str):
+    """(fichier, type) pour une adresse /raqibe/..., ou None si elle n'est pas autorisée."""
+    if path in ATLAS_STATIC:
+        name, ctype = ATLAS_STATIC[path]
+        return ATLAS / name, ctype
+    if not path.startswith("/raqibe/"):
+        return None
+    parts = path[len("/raqibe/"):].split("/")
+    if len(parts) < 2 or len(parts) > 6 or parts[0] not in ATLAS_DIRS:
+        return None
+    if any(not _SEG_RE.match(x) or ".." in x for x in parts):
+        return None
+    ext = Path(parts[-1]).suffix.lower()
+    if ext not in ATLAS_TYPES:
+        return None
+    root = ATLAS.resolve()
+    f = (root / Path(*parts)).resolve()
+    if not f.is_relative_to(root) or not f.is_file():
+        return None
+    return f, ATLAS_TYPES[ext]
+
+
 _INLINE = {tag: re.compile(rf"<{tag}(?![^>]*\bsrc=)[^>]*>(.*?)</{tag}>", re.S) for tag in ("script", "style")}
 
 
@@ -188,13 +213,13 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = F
             if url.path == "/raqibe":
                 self._headers(308, "text/plain; charset=utf-8", 0, {"Location": "/raqibe/"})
                 return None
-            if url.path in ATLAS_STATIC:
-                name, ctype = ATLAS_STATIC[url.path]
-                f = ATLAS / name
+            found = atlas_file(url.path)
+            if found is not None:
+                f, ctype = found
                 if not f.is_file():
                     return self._json(404, {"error": "introuvable"})
                 data = f.read_bytes()
-                extra = {"_csp": atlas_csp(data.decode("utf-8"))} if name == "index.html" else {}
+                extra = {"_csp": atlas_csp(data.decode("utf-8"))} if f.name == "index.html" else {}
                 self._headers(200, ctype, len(data), extra)
                 return self.wfile.write(data)
             dev = q.get("device", [""])[0]

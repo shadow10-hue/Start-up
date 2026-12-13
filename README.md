@@ -29,7 +29,7 @@ Raqibe surveille la chaîne du froid des petits acteurs. Le projet commence par 
 | [Présentation Raqibe](Livrables/src/presentation.html) | Version HTML interactive en 13 diapositives |
 | `Livrables/Raqibe_Fiche_appels.pdf` | La fiche d'appels terrain |
 | `Livrables/src/` | Sources HTML des livrables, rendues en PDF avec Microsoft Edge |
-| `atlas-app/` | L'application mobile du gérant (prototype PWA) : inscription, alertes, onglets IA et Assistant, multi-métiers. Voir [atlas-app/README.md](atlas-app/README.md) |
+| `raqibe-app/` | L'application mobile du gérant (prototype PWA) : inscription, alertes, onglets IA et Assistant, multi-métiers. Voir [raqibe-app/README.md](raqibe-app/README.md) |
 | `MVP/` | Le MVP logiciel : boîtier simulé, serveur, règles, tableau de bord, vérificateur, tests. Voir [MVP/README.md](MVP/README.md) |
 | `A1 · Accueil — mosaïque des lots-html.zip` | Référence de design (zellige, bleu Majorelle) |
 

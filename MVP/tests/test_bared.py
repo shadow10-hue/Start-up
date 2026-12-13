@@ -892,7 +892,7 @@ class HttpTests(unittest.TestCase):
         import hashlib
         import server
         if not (server.ATLAS / "index.html").is_file():
-            self.skipTest("dossier atlas-app absent")
+            self.skipTest("dossier raqibe-app absent")
         s, h, body = self.req("GET", "/raqibe/")
         self.assertEqual(s, 200)
         csp = h["Content-Security-Policy"]
@@ -906,11 +906,15 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(h["X-Frame-Options"], "DENY")
         # la CSP des pages Bared n'est pas touchée
         self.assertNotIn("style-src-attr", self.req("GET", "/")[1]["Content-Security-Policy"])
-        for p in ("/raqibe/src/escalade.js", "/raqibe/src/regles.js", "/raqibe/src/serveur.js", "/raqibe/sw.js", "/raqibe/icons/icon-192.png"):
+        for p in ("/raqibe/src/escalade.js", "/raqibe/src/ui/dom.js", "/raqibe/styles/app.css", "/raqibe/sw.js",
+                  "/raqibe/data/seed.js", "/raqibe/data/fixtures/manifest.json", "/raqibe/icons/icon-192.png"):
             self.assertEqual(self.req("GET", p)[0], 200, p)
         self.assertEqual(self.req("GET", "/raqibe")[1].get("Location"), "/raqibe/")
         for p in ("/raqibe/../server.py", "/raqibe/src/../../MVP/server.py", "/raqibe/package.json",
-                  "/raqibe/tests/regles.test.js", "/raqibe/%2e%2e/MVP/server.py", "/raqibe/src/"):
+                  "/raqibe/tests/regles.test.js", "/raqibe/%2e%2e/MVP/server.py", "/raqibe/src/",
+                  "/raqibe/mock-server/server.py", "/raqibe/scripts/generate.mjs", "/raqibe/src/.hidden.js",
+                  "/raqibe/src/..%2f..%2fMVP/server.py", "/raqibe/data/.gitattributes", "/raqibe/README.md",
+                  "/raqibe/src//escalade.js", "/raqibe/src/data/../../../MVP/server.py"):
             self.assertIn(self.req("GET", p)[0], (401, 404), p)
 
     def test_host_header_rebinding(self):

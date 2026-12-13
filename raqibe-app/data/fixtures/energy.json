@@ -1,0 +1,1892 @@
+[
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-13",
+    "kwh": 10.91,
+    "minutesMarche": 595,
+    "ouvertures": 2,
+    "demarrages": 37,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-14",
+    "kwh": 11,
+    "minutesMarche": 600,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-15",
+    "kwh": 11.22,
+    "minutesMarche": 612,
+    "ouvertures": 2,
+    "demarrages": 37,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-16",
+    "kwh": 12.89,
+    "minutesMarche": 703,
+    "ouvertures": 2,
+    "demarrages": 42,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-17",
+    "kwh": 12.27,
+    "minutesMarche": 669,
+    "ouvertures": 2,
+    "demarrages": 39,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-18",
+    "kwh": 11.15,
+    "minutesMarche": 608,
+    "ouvertures": 2,
+    "demarrages": 35,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-19",
+    "kwh": 11.68,
+    "minutesMarche": 637,
+    "ouvertures": 2,
+    "demarrages": 39,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-20",
+    "kwh": 12.49,
+    "minutesMarche": 681,
+    "ouvertures": 2,
+    "demarrages": 39,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-21",
+    "kwh": 12.01,
+    "minutesMarche": 655,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-22",
+    "kwh": 11.09,
+    "minutesMarche": 605,
+    "ouvertures": 2,
+    "demarrages": 38,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-23",
+    "kwh": 11.73,
+    "minutesMarche": 640,
+    "ouvertures": 2,
+    "demarrages": 38,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-24",
+    "kwh": 11.37,
+    "minutesMarche": 620,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-25",
+    "kwh": 11.51,
+    "minutesMarche": 628,
+    "ouvertures": 2,
+    "demarrages": 37,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-26",
+    "kwh": 11.39,
+    "minutesMarche": 621,
+    "ouvertures": 2,
+    "demarrages": 37,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-27",
+    "kwh": 11.64,
+    "minutesMarche": 635,
+    "ouvertures": 2,
+    "demarrages": 38,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-28",
+    "kwh": 11.39,
+    "minutesMarche": 621,
+    "ouvertures": 2,
+    "demarrages": 34,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-29",
+    "kwh": 11.4,
+    "minutesMarche": 622,
+    "ouvertures": 2,
+    "demarrages": 37,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-11-30",
+    "kwh": 12.12,
+    "minutesMarche": 661,
+    "ouvertures": 2,
+    "demarrages": 34,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-01",
+    "kwh": 13.73,
+    "minutesMarche": 749,
+    "ouvertures": 2,
+    "demarrages": 32,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-02",
+    "kwh": 13.31,
+    "minutesMarche": 726,
+    "ouvertures": 2,
+    "demarrages": 34,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-03",
+    "kwh": 13.77,
+    "minutesMarche": 751,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-04",
+    "kwh": 12.94,
+    "minutesMarche": 706,
+    "ouvertures": 2,
+    "demarrages": 31,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-05",
+    "kwh": 13.73,
+    "minutesMarche": 749,
+    "ouvertures": 2,
+    "demarrages": 36,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-06",
+    "kwh": 14.19,
+    "minutesMarche": 774,
+    "ouvertures": 2,
+    "demarrages": 29,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-07",
+    "kwh": 14.5,
+    "minutesMarche": 791,
+    "ouvertures": 2,
+    "demarrages": 31,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-08",
+    "kwh": 14.28,
+    "minutesMarche": 779,
+    "ouvertures": 2,
+    "demarrages": 31,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-09",
+    "kwh": 14.96,
+    "minutesMarche": 816,
+    "ouvertures": 2,
+    "demarrages": 31,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-10",
+    "kwh": 15.24,
+    "minutesMarche": 831,
+    "ouvertures": 2,
+    "demarrages": 30,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-11",
+    "kwh": 15.13,
+    "minutesMarche": 825,
+    "ouvertures": 2,
+    "demarrages": 29,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-lait-1",
+    "jour": "2026-12-12",
+    "kwh": 15.29,
+    "minutesMarche": 834,
+    "ouvertures": 2,
+    "demarrages": 28,
+    "minutesPorteOuverte": 16
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-13",
+    "kwh": 9.24,
+    "minutesMarche": 739,
+    "ouvertures": 18,
+    "demarrages": 53,
+    "minutesPorteOuverte": 50
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-14",
+    "kwh": 9.45,
+    "minutesMarche": 756,
+    "ouvertures": 17,
+    "demarrages": 52,
+    "minutesPorteOuverte": 59
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-15",
+    "kwh": 9.19,
+    "minutesMarche": 735,
+    "ouvertures": 19,
+    "demarrages": 53,
+    "minutesPorteOuverte": 51
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-16",
+    "kwh": 9.11,
+    "minutesMarche": 729,
+    "ouvertures": 16,
+    "demarrages": 52,
+    "minutesPorteOuverte": 48
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-17",
+    "kwh": 9.69,
+    "minutesMarche": 775,
+    "ouvertures": 20,
+    "demarrages": 48,
+    "minutesPorteOuverte": 73
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-18",
+    "kwh": 9.23,
+    "minutesMarche": 738,
+    "ouvertures": 18,
+    "demarrages": 53,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-19",
+    "kwh": 9.05,
+    "minutesMarche": 724,
+    "ouvertures": 18,
+    "demarrages": 53,
+    "minutesPorteOuverte": 46
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-20",
+    "kwh": 8.99,
+    "minutesMarche": 719,
+    "ouvertures": 21,
+    "demarrages": 52,
+    "minutesPorteOuverte": 48
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-21",
+    "kwh": 9.28,
+    "minutesMarche": 742,
+    "ouvertures": 15,
+    "demarrages": 54,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-22",
+    "kwh": 9.04,
+    "minutesMarche": 723,
+    "ouvertures": 18,
+    "demarrages": 56,
+    "minutesPorteOuverte": 46
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-23",
+    "kwh": 8.88,
+    "minutesMarche": 710,
+    "ouvertures": 16,
+    "demarrages": 55,
+    "minutesPorteOuverte": 45
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-24",
+    "kwh": 9.09,
+    "minutesMarche": 727,
+    "ouvertures": 18,
+    "demarrages": 51,
+    "minutesPorteOuverte": 56
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-25",
+    "kwh": 9.17,
+    "minutesMarche": 734,
+    "ouvertures": 19,
+    "demarrages": 54,
+    "minutesPorteOuverte": 45
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-26",
+    "kwh": 9.43,
+    "minutesMarche": 754,
+    "ouvertures": 18,
+    "demarrages": 54,
+    "minutesPorteOuverte": 47
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-27",
+    "kwh": 9.48,
+    "minutesMarche": 758,
+    "ouvertures": 19,
+    "demarrages": 53,
+    "minutesPorteOuverte": 54
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-28",
+    "kwh": 8.89,
+    "minutesMarche": 711,
+    "ouvertures": 15,
+    "demarrages": 52,
+    "minutesPorteOuverte": 44
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-29",
+    "kwh": 9.51,
+    "minutesMarche": 761,
+    "ouvertures": 15,
+    "demarrages": 50,
+    "minutesPorteOuverte": 60
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-11-30",
+    "kwh": 8.75,
+    "minutesMarche": 700,
+    "ouvertures": 18,
+    "demarrages": 55,
+    "minutesPorteOuverte": 44
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-01",
+    "kwh": 9.38,
+    "minutesMarche": 750,
+    "ouvertures": 20,
+    "demarrages": 49,
+    "minutesPorteOuverte": 63
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-02",
+    "kwh": 9.05,
+    "minutesMarche": 724,
+    "ouvertures": 20,
+    "demarrages": 54,
+    "minutesPorteOuverte": 45
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-03",
+    "kwh": 9.04,
+    "minutesMarche": 723,
+    "ouvertures": 18,
+    "demarrages": 56,
+    "minutesPorteOuverte": 43
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-04",
+    "kwh": 9.09,
+    "minutesMarche": 727,
+    "ouvertures": 17,
+    "demarrages": 53,
+    "minutesPorteOuverte": 46
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-05",
+    "kwh": 9.17,
+    "minutesMarche": 734,
+    "ouvertures": 19,
+    "demarrages": 50,
+    "minutesPorteOuverte": 53
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-06",
+    "kwh": 9.05,
+    "minutesMarche": 724,
+    "ouvertures": 19,
+    "demarrages": 52,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-07",
+    "kwh": 8.95,
+    "minutesMarche": 716,
+    "ouvertures": 16,
+    "demarrages": 51,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-08",
+    "kwh": 9.71,
+    "minutesMarche": 777,
+    "ouvertures": 20,
+    "demarrages": 48,
+    "minutesPorteOuverte": 71
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-09",
+    "kwh": 9.11,
+    "minutesMarche": 729,
+    "ouvertures": 17,
+    "demarrages": 52,
+    "minutesPorteOuverte": 46
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-10",
+    "kwh": 8.8,
+    "minutesMarche": 704,
+    "ouvertures": 17,
+    "demarrages": 54,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-11",
+    "kwh": 8.61,
+    "minutesMarche": 689,
+    "ouvertures": 15,
+    "demarrages": 52,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-resto-1",
+    "jour": "2026-12-12",
+    "kwh": 9.16,
+    "minutesMarche": 733,
+    "ouvertures": 17,
+    "demarrages": 54,
+    "minutesPorteOuverte": 49
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-13",
+    "kwh": 1.35,
+    "minutesMarche": 449,
+    "ouvertures": 5,
+    "demarrages": 45,
+    "minutesPorteOuverte": 7
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-14",
+    "kwh": 1.41,
+    "minutesMarche": 469,
+    "ouvertures": 7,
+    "demarrages": 45,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-15",
+    "kwh": 1.36,
+    "minutesMarche": 452,
+    "ouvertures": 7,
+    "demarrages": 45,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-16",
+    "kwh": 1.38,
+    "minutesMarche": 461,
+    "ouvertures": 8,
+    "demarrages": 45,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-17",
+    "kwh": 1.35,
+    "minutesMarche": 449,
+    "ouvertures": 5,
+    "demarrages": 42,
+    "minutesPorteOuverte": 7
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-18",
+    "kwh": 1.35,
+    "minutesMarche": 450,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-19",
+    "kwh": 1.4,
+    "minutesMarche": 466,
+    "ouvertures": 7,
+    "demarrages": 45,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-20",
+    "kwh": 1.36,
+    "minutesMarche": 453,
+    "ouvertures": 7,
+    "demarrages": 44,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-21",
+    "kwh": 1.4,
+    "minutesMarche": 466,
+    "ouvertures": 8,
+    "demarrages": 46,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-22",
+    "kwh": 1.4,
+    "minutesMarche": 466,
+    "ouvertures": 8,
+    "demarrages": 45,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-23",
+    "kwh": 1.41,
+    "minutesMarche": 470,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-24",
+    "kwh": 1.43,
+    "minutesMarche": 477,
+    "ouvertures": 7,
+    "demarrages": 47,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-25",
+    "kwh": 1.35,
+    "minutesMarche": 449,
+    "ouvertures": 6,
+    "demarrages": 44,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-26",
+    "kwh": 1.43,
+    "minutesMarche": 475,
+    "ouvertures": 7,
+    "demarrages": 46,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-27",
+    "kwh": 1.36,
+    "minutesMarche": 453,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-28",
+    "kwh": 1.34,
+    "minutesMarche": 447,
+    "ouvertures": 8,
+    "demarrages": 45,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-29",
+    "kwh": 1.37,
+    "minutesMarche": 457,
+    "ouvertures": 6,
+    "demarrages": 46,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-11-30",
+    "kwh": 1.36,
+    "minutesMarche": 452,
+    "ouvertures": 6,
+    "demarrages": 43,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-01",
+    "kwh": 1.39,
+    "minutesMarche": 464,
+    "ouvertures": 9,
+    "demarrages": 46,
+    "minutesPorteOuverte": 11
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-02",
+    "kwh": 1.45,
+    "minutesMarche": 483,
+    "ouvertures": 8,
+    "demarrages": 47,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-03",
+    "kwh": 1.37,
+    "minutesMarche": 458,
+    "ouvertures": 7,
+    "demarrages": 46,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-04",
+    "kwh": 1.36,
+    "minutesMarche": 453,
+    "ouvertures": 5,
+    "demarrages": 43,
+    "minutesPorteOuverte": 7
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-05",
+    "kwh": 1.44,
+    "minutesMarche": 479,
+    "ouvertures": 6,
+    "demarrages": 46,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-06",
+    "kwh": 1.36,
+    "minutesMarche": 452,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-07",
+    "kwh": 1.35,
+    "minutesMarche": 450,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-08",
+    "kwh": 1.42,
+    "minutesMarche": 474,
+    "ouvertures": 8,
+    "demarrages": 47,
+    "minutesPorteOuverte": 10
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-09",
+    "kwh": 1.35,
+    "minutesMarche": 449,
+    "ouvertures": 7,
+    "demarrages": 44,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-10",
+    "kwh": 1.42,
+    "minutesMarche": 474,
+    "ouvertures": 5,
+    "demarrages": 44,
+    "minutesPorteOuverte": 7
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-11",
+    "kwh": 1.36,
+    "minutesMarche": 453,
+    "ouvertures": 5,
+    "demarrages": 44,
+    "minutesPorteOuverte": 7
+  },
+  {
+    "equipmentId": "eqp-pharma-1",
+    "jour": "2026-12-12",
+    "kwh": 1.39,
+    "minutesMarche": 463,
+    "ouvertures": 6,
+    "demarrages": 45,
+    "minutesPorteOuverte": 8
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-13",
+    "kwh": 6.51,
+    "minutesMarche": 630,
+    "ouvertures": 9,
+    "demarrages": 89,
+    "minutesPorteOuverte": 28
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-14",
+    "kwh": 7.27,
+    "minutesMarche": 704,
+    "ouvertures": 24,
+    "demarrages": 83,
+    "minutesPorteOuverte": 58
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-15",
+    "kwh": 6.69,
+    "minutesMarche": 647,
+    "ouvertures": 12,
+    "demarrages": 87,
+    "minutesPorteOuverte": 38
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-16",
+    "kwh": 6.87,
+    "minutesMarche": 665,
+    "ouvertures": 14,
+    "demarrages": 87,
+    "minutesPorteOuverte": 43
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-17",
+    "kwh": 6.76,
+    "minutesMarche": 654,
+    "ouvertures": 10,
+    "demarrages": 90,
+    "minutesPorteOuverte": 30
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-18",
+    "kwh": 6.65,
+    "minutesMarche": 644,
+    "ouvertures": 10,
+    "demarrages": 90,
+    "minutesPorteOuverte": 33
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-19",
+    "kwh": 6.52,
+    "minutesMarche": 631,
+    "ouvertures": 10,
+    "demarrages": 91,
+    "minutesPorteOuverte": 27
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-20",
+    "kwh": 6.26,
+    "minutesMarche": 606,
+    "ouvertures": 10,
+    "demarrages": 88,
+    "minutesPorteOuverte": 26
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-21",
+    "kwh": 7.02,
+    "minutesMarche": 679,
+    "ouvertures": 19,
+    "demarrages": 87,
+    "minutesPorteOuverte": 45
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-22",
+    "kwh": 6.44,
+    "minutesMarche": 623,
+    "ouvertures": 10,
+    "demarrages": 88,
+    "minutesPorteOuverte": 30
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-23",
+    "kwh": 6.65,
+    "minutesMarche": 644,
+    "ouvertures": 14,
+    "demarrages": 82,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-24",
+    "kwh": 6.84,
+    "minutesMarche": 662,
+    "ouvertures": 14,
+    "demarrages": 88,
+    "minutesPorteOuverte": 37
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-25",
+    "kwh": 6.4,
+    "minutesMarche": 619,
+    "ouvertures": 9,
+    "demarrages": 89,
+    "minutesPorteOuverte": 30
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-26",
+    "kwh": 6.38,
+    "minutesMarche": 617,
+    "ouvertures": 9,
+    "demarrages": 89,
+    "minutesPorteOuverte": 26
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-27",
+    "kwh": 6.8,
+    "minutesMarche": 658,
+    "ouvertures": 13,
+    "demarrages": 89,
+    "minutesPorteOuverte": 37
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-28",
+    "kwh": 7.27,
+    "minutesMarche": 704,
+    "ouvertures": 18,
+    "demarrages": 83,
+    "minutesPorteOuverte": 55
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-29",
+    "kwh": 6.69,
+    "minutesMarche": 647,
+    "ouvertures": 14,
+    "demarrages": 90,
+    "minutesPorteOuverte": 36
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-11-30",
+    "kwh": 6.4,
+    "minutesMarche": 619,
+    "ouvertures": 9,
+    "demarrages": 92,
+    "minutesPorteOuverte": 26
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-01",
+    "kwh": 6.79,
+    "minutesMarche": 657,
+    "ouvertures": 13,
+    "demarrages": 86,
+    "minutesPorteOuverte": 39
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-02",
+    "kwh": 6.68,
+    "minutesMarche": 646,
+    "ouvertures": 9,
+    "demarrages": 92,
+    "minutesPorteOuverte": 29
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-03",
+    "kwh": 6.32,
+    "minutesMarche": 612,
+    "ouvertures": 11,
+    "demarrages": 90,
+    "minutesPorteOuverte": 29
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-04",
+    "kwh": 6.65,
+    "minutesMarche": 644,
+    "ouvertures": 12,
+    "demarrages": 91,
+    "minutesPorteOuverte": 31
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-05",
+    "kwh": 7,
+    "minutesMarche": 677,
+    "ouvertures": 21,
+    "demarrages": 86,
+    "minutesPorteOuverte": 52
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-06",
+    "kwh": 6.82,
+    "minutesMarche": 660,
+    "ouvertures": 12,
+    "demarrages": 87,
+    "minutesPorteOuverte": 38
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-07",
+    "kwh": 6.76,
+    "minutesMarche": 654,
+    "ouvertures": 14,
+    "demarrages": 88,
+    "minutesPorteOuverte": 36
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-08",
+    "kwh": 6.21,
+    "minutesMarche": 601,
+    "ouvertures": 9,
+    "demarrages": 89,
+    "minutesPorteOuverte": 23
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-09",
+    "kwh": 6.41,
+    "minutesMarche": 620,
+    "ouvertures": 10,
+    "demarrages": 90,
+    "minutesPorteOuverte": 27
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-10",
+    "kwh": 6.77,
+    "minutesMarche": 655,
+    "ouvertures": 14,
+    "demarrages": 85,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-11",
+    "kwh": 6.4,
+    "minutesMarche": 619,
+    "ouvertures": 11,
+    "demarrages": 90,
+    "minutesPorteOuverte": 27
+  },
+  {
+    "equipmentId": "eqp-commerce-1",
+    "jour": "2026-12-12",
+    "kwh": 7.45,
+    "minutesMarche": 721,
+    "ouvertures": 25,
+    "demarrages": 83,
+    "minutesPorteOuverte": 61
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-13",
+    "kwh": 5.58,
+    "minutesMarche": 540,
+    "ouvertures": 13,
+    "demarrages": 85,
+    "minutesPorteOuverte": 35
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-14",
+    "kwh": 6.21,
+    "minutesMarche": 601,
+    "ouvertures": 23,
+    "demarrages": 83,
+    "minutesPorteOuverte": 54
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-15",
+    "kwh": 5.54,
+    "minutesMarche": 536,
+    "ouvertures": 9,
+    "demarrages": 87,
+    "minutesPorteOuverte": 28
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-16",
+    "kwh": 5.67,
+    "minutesMarche": 549,
+    "ouvertures": 14,
+    "demarrages": 83,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-17",
+    "kwh": 5.69,
+    "minutesMarche": 551,
+    "ouvertures": 15,
+    "demarrages": 86,
+    "minutesPorteOuverte": 41
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-18",
+    "kwh": 5.51,
+    "minutesMarche": 533,
+    "ouvertures": 14,
+    "demarrages": 83,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-19",
+    "kwh": 5.71,
+    "minutesMarche": 553,
+    "ouvertures": 14,
+    "demarrages": 84,
+    "minutesPorteOuverte": 42
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-20",
+    "kwh": 5.61,
+    "minutesMarche": 543,
+    "ouvertures": 12,
+    "demarrages": 86,
+    "minutesPorteOuverte": 39
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-21",
+    "kwh": 6,
+    "minutesMarche": 581,
+    "ouvertures": 19,
+    "demarrages": 81,
+    "minutesPorteOuverte": 52
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-22",
+    "kwh": 5.1,
+    "minutesMarche": 494,
+    "ouvertures": 9,
+    "demarrages": 83,
+    "minutesPorteOuverte": 26
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-23",
+    "kwh": 5.38,
+    "minutesMarche": 521,
+    "ouvertures": 9,
+    "demarrages": 82,
+    "minutesPorteOuverte": 27
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-24",
+    "kwh": 5.55,
+    "minutesMarche": 537,
+    "ouvertures": 15,
+    "demarrages": 87,
+    "minutesPorteOuverte": 34
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-25",
+    "kwh": 5.57,
+    "minutesMarche": 539,
+    "ouvertures": 15,
+    "demarrages": 83,
+    "minutesPorteOuverte": 38
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-26",
+    "kwh": 5.47,
+    "minutesMarche": 529,
+    "ouvertures": 11,
+    "demarrages": 82,
+    "minutesPorteOuverte": 31
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-27",
+    "kwh": 5.65,
+    "minutesMarche": 547,
+    "ouvertures": 14,
+    "demarrages": 85,
+    "minutesPorteOuverte": 40
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-28",
+    "kwh": 6.18,
+    "minutesMarche": 598,
+    "ouvertures": 22,
+    "demarrages": 82,
+    "minutesPorteOuverte": 59
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-29",
+    "kwh": 5.5,
+    "minutesMarche": 532,
+    "ouvertures": 10,
+    "demarrages": 83,
+    "minutesPorteOuverte": 29
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-11-30",
+    "kwh": 5.77,
+    "minutesMarche": 558,
+    "ouvertures": 15,
+    "demarrages": 81,
+    "minutesPorteOuverte": 42
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-01",
+    "kwh": 5.57,
+    "minutesMarche": 539,
+    "ouvertures": 10,
+    "demarrages": 84,
+    "minutesPorteOuverte": 31
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-02",
+    "kwh": 5.4,
+    "minutesMarche": 523,
+    "ouvertures": 10,
+    "demarrages": 83,
+    "minutesPorteOuverte": 28
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-03",
+    "kwh": 5.58,
+    "minutesMarche": 540,
+    "ouvertures": 12,
+    "demarrages": 81,
+    "minutesPorteOuverte": 36
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-04",
+    "kwh": 5.6,
+    "minutesMarche": 542,
+    "ouvertures": 15,
+    "demarrages": 82,
+    "minutesPorteOuverte": 39
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-05",
+    "kwh": 5.94,
+    "minutesMarche": 575,
+    "ouvertures": 24,
+    "demarrages": 80,
+    "minutesPorteOuverte": 54
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-06",
+    "kwh": 5.52,
+    "minutesMarche": 534,
+    "ouvertures": 10,
+    "demarrages": 87,
+    "minutesPorteOuverte": 29
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-07",
+    "kwh": 5.49,
+    "minutesMarche": 531,
+    "ouvertures": 11,
+    "demarrages": 82,
+    "minutesPorteOuverte": 32
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-08",
+    "kwh": 5.76,
+    "minutesMarche": 557,
+    "ouvertures": 14,
+    "demarrages": 82,
+    "minutesPorteOuverte": 39
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-09",
+    "kwh": 5.38,
+    "minutesMarche": 521,
+    "ouvertures": 7,
+    "demarrages": 82,
+    "minutesPorteOuverte": 28
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-10",
+    "kwh": 5.51,
+    "minutesMarche": 533,
+    "ouvertures": 9,
+    "demarrages": 86,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-11",
+    "kwh": 5.48,
+    "minutesMarche": 530,
+    "ouvertures": 10,
+    "demarrages": 89,
+    "minutesPorteOuverte": 28
+  },
+  {
+    "equipmentId": "eqp-commerce-2",
+    "jour": "2026-12-12",
+    "kwh": 5.99,
+    "minutesMarche": 580,
+    "ouvertures": 22,
+    "demarrages": 79,
+    "minutesPorteOuverte": 60
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-13",
+    "kwh": 23.43,
+    "minutesMarche": 639,
+    "ouvertures": 1,
+    "demarrages": 53,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-14",
+    "kwh": 22.7,
+    "minutesMarche": 619,
+    "ouvertures": 1,
+    "demarrages": 52,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-15",
+    "kwh": 25.23,
+    "minutesMarche": 688,
+    "ouvertures": 2,
+    "demarrages": 46,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-16",
+    "kwh": 24.02,
+    "minutesMarche": 655,
+    "ouvertures": 1,
+    "demarrages": 50,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-17",
+    "kwh": 23.47,
+    "minutesMarche": 640,
+    "ouvertures": 1,
+    "demarrages": 53,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-18",
+    "kwh": 22.77,
+    "minutesMarche": 621,
+    "ouvertures": 1,
+    "demarrages": 49,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-19",
+    "kwh": 23.25,
+    "minutesMarche": 634,
+    "ouvertures": 1,
+    "demarrages": 50,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-20",
+    "kwh": 23.28,
+    "minutesMarche": 635,
+    "ouvertures": 1,
+    "demarrages": 51,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-21",
+    "kwh": 23.91,
+    "minutesMarche": 652,
+    "ouvertures": 1,
+    "demarrages": 53,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-22",
+    "kwh": 27.24,
+    "minutesMarche": 743,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-23",
+    "kwh": 25.56,
+    "minutesMarche": 697,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-24",
+    "kwh": 26.18,
+    "minutesMarche": 714,
+    "ouvertures": 2,
+    "demarrages": 49,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-25",
+    "kwh": 22.95,
+    "minutesMarche": 626,
+    "ouvertures": 1,
+    "demarrages": 52,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-26",
+    "kwh": 24.71,
+    "minutesMarche": 674,
+    "ouvertures": 2,
+    "demarrages": 48,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-27",
+    "kwh": 25.59,
+    "minutesMarche": 698,
+    "ouvertures": 2,
+    "demarrages": 49,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-28",
+    "kwh": 24.02,
+    "minutesMarche": 655,
+    "ouvertures": 1,
+    "demarrages": 51,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-29",
+    "kwh": 26.18,
+    "minutesMarche": 714,
+    "ouvertures": 2,
+    "demarrages": 45,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-11-30",
+    "kwh": 25.74,
+    "minutesMarche": 702,
+    "ouvertures": 2,
+    "demarrages": 45,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-01",
+    "kwh": 25.41,
+    "minutesMarche": 693,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-02",
+    "kwh": 25.78,
+    "minutesMarche": 703,
+    "ouvertures": 2,
+    "demarrages": 49,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-03",
+    "kwh": 24.68,
+    "minutesMarche": 673,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-04",
+    "kwh": 25.56,
+    "minutesMarche": 697,
+    "ouvertures": 2,
+    "demarrages": 46,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-05",
+    "kwh": 24.24,
+    "minutesMarche": 661,
+    "ouvertures": 1,
+    "demarrages": 50,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-06",
+    "kwh": 22.62,
+    "minutesMarche": 617,
+    "ouvertures": 1,
+    "demarrages": 49,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-07",
+    "kwh": 26.11,
+    "minutesMarche": 712,
+    "ouvertures": 2,
+    "demarrages": 48,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-08",
+    "kwh": 23.36,
+    "minutesMarche": 637,
+    "ouvertures": 1,
+    "demarrages": 51,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-09",
+    "kwh": 23.06,
+    "minutesMarche": 629,
+    "ouvertures": 1,
+    "demarrages": 50,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-10",
+    "kwh": 22.73,
+    "minutesMarche": 620,
+    "ouvertures": 1,
+    "demarrages": 53,
+    "minutesPorteOuverte": 9
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-11",
+    "kwh": 25.41,
+    "minutesMarche": 693,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-entrepot-1",
+    "jour": "2026-12-12",
+    "kwh": 25.19,
+    "minutesMarche": 687,
+    "ouvertures": 2,
+    "demarrages": 47,
+    "minutesPorteOuverte": 20
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-13",
+    "kwh": 10.61,
+    "minutesMarche": 707,
+    "ouvertures": 4,
+    "demarrages": 114,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-14",
+    "kwh": 10.68,
+    "minutesMarche": 712,
+    "ouvertures": 4,
+    "demarrages": 118,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-15",
+    "kwh": 10.77,
+    "minutesMarche": 718,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-16",
+    "kwh": 10.67,
+    "minutesMarche": 711,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-17",
+    "kwh": 10.67,
+    "minutesMarche": 711,
+    "ouvertures": 4,
+    "demarrages": 118,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-18",
+    "kwh": 10.79,
+    "minutesMarche": 719,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-19",
+    "kwh": 10.85,
+    "minutesMarche": 723,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-20",
+    "kwh": 10.58,
+    "minutesMarche": 705,
+    "ouvertures": 4,
+    "demarrages": 113,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-21",
+    "kwh": 10.64,
+    "minutesMarche": 709,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-22",
+    "kwh": 10.88,
+    "minutesMarche": 725,
+    "ouvertures": 4,
+    "demarrages": 116,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-23",
+    "kwh": 10.83,
+    "minutesMarche": 722,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-24",
+    "kwh": 10.89,
+    "minutesMarche": 726,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-25",
+    "kwh": 10.77,
+    "minutesMarche": 718,
+    "ouvertures": 4,
+    "demarrages": 118,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-26",
+    "kwh": 10.73,
+    "minutesMarche": 715,
+    "ouvertures": 4,
+    "demarrages": 118,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-27",
+    "kwh": 10.92,
+    "minutesMarche": 728,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-28",
+    "kwh": 10.8,
+    "minutesMarche": 720,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-29",
+    "kwh": 10.7,
+    "minutesMarche": 713,
+    "ouvertures": 4,
+    "demarrages": 118,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-11-30",
+    "kwh": 10.7,
+    "minutesMarche": 713,
+    "ouvertures": 4,
+    "demarrages": 114,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-01",
+    "kwh": 10.76,
+    "minutesMarche": 717,
+    "ouvertures": 4,
+    "demarrages": 114,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-02",
+    "kwh": 10.79,
+    "minutesMarche": 719,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-03",
+    "kwh": 10.83,
+    "minutesMarche": 722,
+    "ouvertures": 4,
+    "demarrages": 116,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-04",
+    "kwh": 10.8,
+    "minutesMarche": 720,
+    "ouvertures": 4,
+    "demarrages": 120,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-05",
+    "kwh": 10.82,
+    "minutesMarche": 721,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-06",
+    "kwh": 10.61,
+    "minutesMarche": 707,
+    "ouvertures": 4,
+    "demarrages": 116,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-07",
+    "kwh": 10.7,
+    "minutesMarche": 713,
+    "ouvertures": 4,
+    "demarrages": 116,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-08",
+    "kwh": 10.86,
+    "minutesMarche": 724,
+    "ouvertures": 4,
+    "demarrages": 115,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-09",
+    "kwh": 10.64,
+    "minutesMarche": 709,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-10",
+    "kwh": 10.86,
+    "minutesMarche": 724,
+    "ouvertures": 4,
+    "demarrages": 114,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-11",
+    "kwh": 10.82,
+    "minutesMarche": 721,
+    "ouvertures": 4,
+    "demarrages": 114,
+    "minutesPorteOuverte": 25
+  },
+  {
+    "equipmentId": "eqp-camion-1",
+    "jour": "2026-12-12",
+    "kwh": 10.8,
+    "minutesMarche": 720,
+    "ouvertures": 4,
+    "demarrages": 117,
+    "minutesPorteOuverte": 25
+  }
+]

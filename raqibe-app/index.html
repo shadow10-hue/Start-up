@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142950">
+<title>Raqibe · application du gérant</title>
+<meta name="claude:search" content="Prototype mobile de l'application Raqibe pour un client professionnel du froid (centre de collecte de lait, restaurant, pharmacie, entrepôt, transport) : inscription par téléphone ou email en 7 étapes, état des équipements, alertes de chaîne du froid avec réponse « j'y vais » ou « je ne peux pas », fermeture d'incident avec cause et litres, rapport du mois et réglages de langue. Interface plein écran en indigo, gris pierre et vermillon, en darija, français ou anglais. Comprend un mode démo caché pour simuler des incidents.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Raqibe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script type="module">
+/* Un module a deja sa propre portee : pas de bloc englobant. */
+import * as E from './src/escalade.js';
+const $app = document.getElementById('app'), $layer = document.getElementById('layer');
+import { store, esc, P, ic } from './src/ui/dom.js';
+const LANGS = { ar: 'Darija · العربية', lat: 'Darija · latin', fr: 'Français', en: 'English' };
+const SHORT = { ar: 'دارجة', lat: 'Darija', fr: 'FR', en: 'EN' };
+const CHAIN = E.CHAIN;
+const NAME = { gerant: 'Vous', gardien: 'Karim · gardien', frigoriste: 'Hamid · frigoriste', laiterie: 'Laiterie · qualité' };
+const FIRST = { gerant: 'Ahmed', gardien: 'Karim', frigoriste: 'Hamid', laiterie: 'La laiterie' };
+const INC = {
+  temp: { b: 'Température haute', title: 'Température trop haute', val: '8,6 °C', start: 0,
+    fr: 'Le tank n° 2 est à 8,6 °C depuis 25 min (plage 2 à 4 °C). Vérifiez le groupe froid maintenant.', en: 'Tank 2 has been at 8.6 °C for 25 min (range 2 to 4 °C). Check the cooling unit now.',
+    lat: 'Salam, t-tank 2 fih 8,6 daraja mn 25 dqiqa (khasso bin 2 w 4). Chouf l-frigo daba.', ar: 'السلام، التانك 2 فيه 8,6 درجة من 25 دقيقة (خاصو بين 2 و 4). شوف الفريكو دابا.' },
+  cool: { b: 'Collecte : refroidit mal', title: 'Refroidissement trop lent', val: '11 °C après 1 h', start: 0,
+    fr: 'Après la collecte de 18 h, le tank est encore à 11 °C au bout d\'1 h (attendu : 7 °C). Le compresseur ne suit pas.', en: 'After the 6 pm collection, the tank is still at 11 °C after 1 h (expected 7 °C). The compressor is not keeping up.',
+    lat: 'Salam, mn b3d jjem3 dyal 6, t-tank mazal fih 11 daraja mn b3d sa3a (khasso 7). L-compresseur ma tab3ch.', ar: 'السلام، من بعد الجمع ديال 6، التانك مازال فيه 11 درجة من بعد ساعة (خاصو 7). الكومبريسور ما تابعش.' },
+  power: { b: 'Coupure de courant', title: 'Coupure de courant', val: 'Secteur coupé', start: 2,
+    fr: 'Coupure de courant au centre depuis 21:02. Le boîtier tient sur batterie, mais le tank ne refroidit plus. Lancez le groupe électrogène ou appelez l\'ONEE.', en: 'Power cut at the centre since 21:02. The box is on battery, but the tank is no longer cooling. Start the generator or call ONEE.',
+    lat: 'Salam, d-dow ma9tou3 f l-markaz mn 21:02. T-tank ma b9ach kaybrd. Chghel l-groupe wla 3ayet l-ONEE.', ar: 'السلام، الضو مقطوع ف المركز من 21:02. التانك ما بقاش كيبرد. شغل الكروب ولا عيط للمكتب ديال الضو.' },
+  mute: { b: 'Boîtier muet', title: 'Boîtier muet', val: 'Aucun signal · 15 min', start: 15,
+    fr: 'Le boîtier n\'envoie plus rien depuis 15 min (courant ou réseau). Dernier relevé : 3,4 °C à 20:45. Passez vérifier le tank.', en: 'The box has sent nothing for 15 min (power or network). Last reading: 3.4 °C at 8:45 pm. Please go and check the tank.',
+    lat: 'Salam, l-jihaz ma b9ach kaysifet walou mn 15 dqiqa. Douz chouf t-tank.', ar: 'السلام، الجهاز ما بقاش كيصيفط والو من 15 دقيقة. دوز شوف التانك.' },
+  probe: { b: 'Sonde débranchée', title: 'Sonde débranchée', val: 'Sonde hors du lait', start: 0,
+    fr: 'La sonde du tank n° 2 est débranchée ou n\'est plus dans le lait. Les relevés ne sont plus valables : remettez-la en place.', en: 'The tank 2 probe is unplugged or out of the milk. Readings are no longer valid: put it back.',
+    lat: 'Salam, s-sonde dyal t-tank 2 m9lou3a wla kharja mn l-7lib. Rj3ha f blastha.', ar: 'السلام، السوند ديال التانك 2 مقلوعة ولا خارجة من الحليب. رجعها ف بلاصتها.' }
+};
+const KEYS = { fr: ' Tapez 1 si vous y allez, 2 si vous ne pouvez pas.', en: ' Press 1 if you are going, 2 if you cannot.', lat: ' Dghet 1 ila ghadi tmchi, 2 ila ma t9derch.', ar: ' ضغط 1 إلا غادي تمشي، 2 إلا ما تقدرش.' };
+const PRE = {
+  noanswer: { fr: (n) => n + ' n\'a pas répondu. ', en: (n) => n + ' did not answer. ', lat: (n) => n + ' ma jawbch. ', ar: (n) => n + ' ما جاوبش. ' },
+  declined: { fr: (n) => n + ' ne peut pas y aller. ', en: (n) => n + ' cannot go. ', lat: (n) => n + ' ma y9derch. ', ar: (n) => n + ' ما يقدرش. ' },
+  nobody: { fr: () => 'Personne n\'a pris l\'alerte en charge. ', en: () => 'Nobody has taken the alert. ', lat: () => '7ta wa7ed ma khda t-tanbih. ', ar: () => 'حتى واحد ما خدا التنبيه. ' },
+  stillbad: { fr: (n) => n + ' s\'en occupe depuis 30 min mais ce n\'est pas réglé. ', en: (n) => n + ' took it 30 min ago but it is not fixed. ', lat: (n) => n + ' khda l-mochkil walakin mazal ma tsgwach. ', ar: (n) => n + ' خدا المشكل ولكن مازال ما تسڭواش. ' }
+};
+const RELANCE = { fr: (v) => 'Le problème continue (' + v + '). Êtes-vous toujours dessus ? 1 oui, 2 non.', en: (v) => 'The problem is still there (' + v + '). Are you still on it? 1 yes, 2 no.', lat: (v) => 'Mazal l-mochkil (' + v + '). Wach mazal nta 3lih? 1 ah, 2 la.', ar: (v) => 'مازال المشكل (' + v + '). واش مازال نتا عليه؟ 1 اه، 2 لا.' };
+const FIXED = { fr: 'Température revenue dans la plage (3,4 °C). Fermez l\'incident avec sa cause.', en: 'Temperature back in range (3.4 °C). Please close the incident with its cause.', lat: 'L-7arara rj3at mzyana (3,4). Sedd l-incident w goul s-sabab.', ar: 'الحرارة رجعات مزيانة (3,4). سد الحادث وقول السبب.' };
+const T = {
+  fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer et signer', recheck: 'Raqibe revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
+  en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save and sign', recheck: 'Raqibe checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
+  lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel w sena', recheck: 'Raqibe ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
+  ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل وسني', recheck: 'أطلس غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
+};
+const CK = ['bolt', 'door', 'wrench', 'drop', 'thermo', 'x'];
+const fresh = E.fresh;
+let S = Object.assign(fresh(), { g: store.get('logged', false) && store.get('profile', null) ? 'home' : 'welcome', lang: store.get('lang', 'ar'), done: store.get('done', { inc: 0, saved: 0, lost: 0 }), sheet: false, speaking: false, toast: '', pushSeen: -1 });
+const set = (o) => { Object.assign(S, o); render(); };
+const hh = (m) => { const x = 21 * 60 + m; return String(Math.floor(x / 60) % 24).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+const cur = () => S.inc ? INC[S.inc] : null;
+const isOpen = () => E.isOpen(S);
+const now = () => (cur() ? cur().start : 0) + S.t;
+const msgText = (e, l) => { const inc = cur(); return sectorize(e.kind === 'relance' ? RELANCE[l](inc.val) : e.kind === 'fixed' ? FIXED[l] : (e.pre ? PRE[e.pre][l](FIRST[e.by]) : '') + inc[l] + KEYS[l], l); };
+const add = (ev, to, kind, extra) => ev.concat([Object.assign({ to, kind, at: now() }, extra || {})]);
+const pendingFor = (who) => E.pendingFor(S, who);
+const vib = () => { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} };
+/* Les transitions viennent de src/escalade.js ; la page n'ajoute que
+   le retour utilisateur (vibration, toast) et le reperage horaire. */
+const stamp = (prev, next) => {
+  const base = (INC[next.inc] ? INC[next.inc].start : 0);
+  const ev = next.ev.map((e, i) => (i < prev.length ? prev[i] : Object.assign({}, e, { at: base + e.at })));
+  return Object.assign({}, next, { ev });
+};
+const apply = (next, extra) => { const n = stamp(S.ev, next); Object.keys(fresh()).forEach((k) => { S[k] = n[k]; }); set(extra || {}); };
+const startInc = (k) => { stopSpeak(); S.sheet = false; apply(E.startInc(S, k, INC[k].start), { sheet: false }); vib(); };
+const press = (who, key) => { if (!pendingFor(who)) return; apply(E.press(S, who, key, S.t)); };
+const plus10 = () => {
+  const avant = S.ev.length;
+  const next = E.plus10(S);
+  // Le gerant est rebuzze quand c'est lui qu'on rappelle ou qu'on relance.
+  const pourLui = next.ev.slice(avant).some((e) => e.to === 'gerant' && (e.pre === 'nobody' || e.kind === 'relance'));
+  apply(next);
+  if (pourLui) vib();
+};
+const fixTemp = () => {
+  if (!isOpen() || S.fixed) { toast(isOpen() ? 'La température est déjà revenue.' : 'Aucun incident en cours : lancez-en un d\'abord.'); return; }
+  apply(E.fixTemp(S, S.t), { sheet: false });
+};
+const doClose = () => {
+  if (S.cause === null) { toast('Choisissez d\'abord la cause.'); return; }
+  const done = { inc: S.done.inc + 1, saved: S.done.saved + S.saved, lost: S.done.lost + S.lost };
+  store.set('done', done);
+  const next = E.closeInc(S, now());
+  set({ closed: next.closed, g: 'done', done, ev: next.ev });
+};
+let voice = null;
+const stopSpeak = () => { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} S.speaking = false; };
+const speak = (txt) => {
+  if (S.speaking) { stopSpeak(); render(); return; }
+  try {
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = S.lang === 'ar' ? 'ar-MA' : S.lang === 'en' ? 'en-GB' : 'fr-FR'; u.rate = .95;
+    u.onend = () => { S.speaking = false; render(); };
+    speechSynthesis.speak(u); S.speaking = true; render();
+  } catch (e) { toast('La lecture vocale n\'est pas disponible ici. Dans le vrai produit : voix enregistrée en darija.'); }
+};
+let tt; const toast = (m) => { S.toast = m; render(); clearTimeout(tt); tt = setTimeout(() => { S.toast = ''; render(); }, 3200); };
+
+/* ---------- vues ---------- */
+const V = {};
+const langGrid = () => '<div class="grid-2">' + Object.keys(LANGS).map((l) => '<button class="seg' + (S.lang === l ? ' on' : '') + '" data-a="lang:' + l + '">' + LANGS[l] + '</button>').join('') + '</div>';
+const statusCls = () => isOpen() && !S.fixed ? 'st-alert' : isOpen() ? 'st-warn' : 'st-ok';
+/* Profil de repli, utilise champ par champ : un profil incomplet — ecrit
+   par une version precedente, ou laisse par une inscription interrompue —
+   ne doit pas faire planter l'ecran d'accueil. */
+const PF_DEFAUT = { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+const pf = () => Object.assign({}, PF_DEFAUT, S.profile || {});
+const dir = () => S.lang === 'ar' ? 'rtl' : 'ltr';
+V.alert = () => {
+  const t = T[S.lang], inc = cur();
+  if (!isOpen()) return history();
+  const last = [...S.ev].reverse().find((e) => e.to === 'gerant' && (e.kind === 'alert' || e.kind === 'relance' || e.kind === 'fixed'));
+  const msg = last ? msgText(last, S.lang) : '', fr = last ? msgText(last, 'fr') : '';
+  const canAct = pendingFor('gerant');
+  let h = '<div class="stack"><div class="status ' + statusCls() + '"><div class="label">Depuis ' + hh(inc.start) + '</div><div class="title">' + (S.fixed ? '3,4 °C' : esc(inc.val)) + '</div><div class="sub">' + (S.fixed ? 'Température revenue' : esc(inc.title)) + '</div></div>';
+  h += '<div class="stack-s"><div dir="' + dir() + '" lang="' + (S.lang === 'ar' ? 'ar' : S.lang === 'lat' ? 'ary-Latn' : S.lang) + '" class="msg' + (S.lang === 'ar' ? ' ar' : '') + '">' + esc(msg) + '</div>'
+    + (S.lang !== 'fr' ? '<div class="t-xs faint" style="padding:0 4px">Traduction : ' + esc(fr) + '</div>' : '')
+    + '<button class="btn btn-ghost" data-a="speak">' + (S.speaking ? ic('stop', 'ic-s') + 'Arrêter' : ic('play', 'ic-s') + t.listen) + '</button></div>';
+  if (S.fixed) h += '<div class="callout"><b style="color:var(--ink)">La température est revenue dans la plage.</b> Indiquez la cause pour fermer l\'incident.</div><button class="btn btn-primary btn-lg" data-a="go:close">' + t.fixed + '</button>';
+  else if (canAct) h += '<div dir="' + dir() + '" class="stack-s"><button class="btn btn-primary btn-lg" data-a="p1">' + t.go + '</button><button class="btn btn-secondary btn-lg" data-a="p2">' + t.cant + '</button></div>';
+  else if (S.owner === 'gerant') h += '<div class="callout"><b style="color:var(--ink)">Vous vous en occupez.</b> ' + t.recheck + hh(inc.start + S.ackT + 30) + (S.fixed ? ' · température déjà revenue.' : '.') + '</div><button class="btn btn-primary btn-lg" data-a="go:close">' + t.fixed + '</button>';
+  else if (S.owner) h += '<div class="callout">' + esc(FIRST[S.owner]) + ' s\'en occupe. Vous pouvez fermer l\'incident quand c\'est réglé.</div><button class="btn btn-secondary btn-lg" data-a="go:close">Fermer l\'incident</button>';
+  else h += '<div class="callout">Vous avez passé la main. Raqibe prévient la personne suivante.</div>';
+  h += '<div class="card"><div class="eyebrow" style="margin-bottom:6px">Qui est prévenu</div><ul class="chain">' + chainRows() + '</ul></div></div>';
+  return h;
+};
+const chainRows = () => CHAIN.map((p, i) => {
+  const told = S.ev.some((e) => e.to === p && e.kind === 'alert');
+  const r = [...S.ev].reverse().find((e) => e.kind === 'reply' && e.by === p);
+  const st = S.owner === p ? ['own', 's\'en occupe'] : r && r.key === 2 ? ['off', 'a tapé 2'] : pendingFor(p) ? ['cur', 'appel en cours'] : told ? ['off', 'prévenu'] : ['off', 'en attente'];
+  const badge = st[0] === 'own' ? 'b-ok' : st[0] === 'cur' ? 'b-alert' : 'b-warn b-plain';
+  return '<li><span class="avatar ' + st[0] + '">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge ' + badge + '">' + st[1] + '</span></li>';
+}).join('');
+const history = () => '<h1 class="t-lg" style="margin:4px 0 12px">Alertes</h1><div class="card" style="padding:4px 16px">' + [
+  ...(S.closed && S.inc ? [['Aujourd\'hui · ' + hh(now()), esc(cur().title) + ' · fermé', 'Cause : ' + esc(T.fr.causes[S.cause]) + ' · ' + esc(S.saved) + ' L sauvés']] : []),
+  ['09/12 · 03:40', 'Sonde débranchée', 'Remise en place par Ahmed en 6 min · signé'],
+  ['02/12 · 18:55', 'Refroidissement trop lent', 'Karim a tapé 1 · compresseur relancé · 0 L jeté'],
+  ['27/11 · 14:00', 'Prédiction : usure du compresseur', 'Rendez-vous pris avec Froid Tadla']
+].map((r) => '<div class="lrow"><div class="grow stack-s"><div class="t-xs faint">' + r[0] + '</div><div class="strong">' + r[1] + '</div><div class="t-sm muted">' + r[2] + '</div></div></div>').join('') + '</div>';
+V.close = () => {
+  const t = T[S.lang];
+  return '<div class="stack"><button class="btn btn-ghost" style="margin-left:-10px" data-a="go:alert">' + ic('back', 'ic-s') + 'Retour</button><h1 dir="' + dir() + '" class="t-lg">' + t.cause + '</h1><div dir="' + dir() + '" class="grid-2">'
+    + t.causes.map((c, i) => '<button class="tile' + (S.cause === i ? ' on' : '') + '" data-a="cause:' + i + '">' + ic(CK[i], 'ic-l') + '<span>' + c + '</span></button>').join('') + '</div>'
+    + '<div class="card stack">' + stepper(U().a, S.saved, 'saved', U().s1) + stepper(U().b, S.lost, 'lost', U().s2) + '</div>'
+    + '<button class="btn btn-primary btn-lg" aria-disabled="' + (S.cause === null) + '" data-a="close">' + t.save + '</button>'
+    + '<p class="t-xs faint" style="margin:0;text-align:center">' + (S.cause === null ? 'Choisissez une cause pour fermer.' : 'Fermeture signée et inscrite au journal.') + '</p></div>';
+};
+const stepper = (l, v, k, s) => '<div class="stepper"><span class="t-sm muted grow">' + l + '</span><button class="btn btn-secondary" data-a="step:' + k + ':-' + s + '" aria-label="moins">−</button><span class="val">' + v + '</span><button class="btn btn-secondary" data-a="step:' + k + ':' + s + '" aria-label="plus">+</button></div>';
+V.done = () => '<div class="stack" style="padding-top:16px"><div class="status st-ok" style="text-align:center;padding:30px 20px"><div style="display:flex;justify-content:center">' + ic('check', 'ic-xl') + '</div><div class="title">Incident fermé</div><div>Cause : ' + T.fr.causes[S.cause] + ' · ' + S.saved + ' ' + U().u + ' sauvés · ' + S.lost + ' ' + U().u + ' perdus · signé à ' + hh(now()) + '</div></div>'
+  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, ' + sx().who + ' voit l\'incident fermé, Raqibe reste en surveillance.</div>'
+  + '<button class="btn btn-primary btn-lg" data-a="go:report">Voir le rapport</button><button class="btn btn-ghost btn-block" data-a="go:home">Retour à l\'accueil</button></div>';
+V.report = () => '<div class="stack"><h1 class="t-lg" style="margin-top:4px">Décembre</h1><div class="grid-2">'
+  + '<div class="kpi acc"><div class="t-xs faint">Incidents</div><b>' + (2 + S.done.inc) + '</b></div>' + kpi('Réaction médiane', '7 min') + kpi(U().a, (U().base + S.done.saved) + ' ' + U().u) + kpi(U().b, S.done.lost + ' ' + U().u) + '</div>'
+  + '<button class="btn btn-primary btn-lg" data-a="go:mod:conformite">' + ic('download', 'ic-s') + 'Rapport signé (PDF)</button>'
+  + '<p class="t-xs faint" style="margin:0">Le QR code du rapport permet à ' + sx().who + ' ou à l\'assureur de vérifier que les relevés n\'ont pas été modifiés.</p></div>';
+const kpi = (l, v) => '<div class="kpi"><div class="t-xs faint">' + l + '</div><b>' + v + '</b></div>';
+V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="eyebrow">Mon entreprise</div><b>' + esc(pf().company) + '</b><div class="t-sm muted">' + esc(pf().catLabel) + ' · ' + esc(pf().site) + (pf().city ? ', ' + esc(pf().city) : '') + '</div><div class="t-sm muted">Offre : ' + esc(pf().offer) + '</div><div class="t-sm muted">' + esc(pf().equip) + '</div></div>'
+  + '<div class="stack-s"><div class="eyebrow">Ma langue</div>' + langGrid() + '</div>'
+  + '<div class="stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><div class="card" style="padding:4px 14px">'
+  + (S.profile ? (pf().contacts || []).map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
+  + (S.profile ? '' : CHAIN.map((p, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + (p === 'gerant' ? SHORT[S.lang] : p === 'gardien' ? 'دارجة' : 'FR') + '</span></div>').join('')) + '</div></div>'
+  + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à ' + sx().who + '.">Demander un changement</button></div>'
+  + '<div class="stack-s"><div class="eyebrow">Autres espaces (démo)</div><div class="card" style="padding:4px 14px">' + [['net', 'users', SEC() === 'lait' ? 'Laiterie · réseau de centres' : 'Siège · tous les sites'], ['pose', 'wrench', 'Installateur · pose du boîtier'], ['parc', 'box', 'Admin · parc de boîtiers']].map((r) => '<button class="lnk" data-a="go:' + r[0] + '">' + ic(r[1], 'ic-s') + '<span class="grow">' + r[2] + '</span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div></div>'
+  + '<button class="btn btn-secondary btn-block" data-a="sheet">' + ic('flask', 'ic-s') + 'Mode démo</button>'
+  + '<button class="btn btn-ghost btn-block" data-a="logout">Se déconnecter</button><button class="btn btn-ghost btn-block" style="color:var(--verm-700)" data-a="wipe">Effacer le compte de ce téléphone</button>'
+  + '<p class="t-xs faint" style="margin:0;text-align:center">Prototype Raqibe · données simulées · darija à faire relire</p></div>';
+const sheet = () => '<div class="scrim" data-a="unsheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="row" style="margin-bottom:12px"><h2 class="t-lg grow">Mode démo</h2><span class="t-sm faint">' + hh(now()) + '</span></div>'
+  + '<div class="eyebrow" style="margin-bottom:8px">Déclencher un incident</div><div class="row wrap">' + Object.keys(INC).map((k) => '<button class="chipd' + (S.inc === k ? ' on' : '') + '" data-a="inc:' + k + '">' + esc(INC[k].b) + '</button>').join('') + '</div>'
+  + '<div class="eyebrow" style="margin:16px 0 8px">Faire avancer</div><div class="grid-2">'
+  + '<button class="btn btn-primary" data-a="plus10">+10 min</button><button class="btn btn-secondary" data-a="fix">Température revient</button>'
+  + '<button class="btn btn-secondary" data-a="k1">Karim tape 1</button><button class="btn btn-secondary" data-a="k2">Karim tape 2</button>'
+  + '<button class="btn btn-secondary" data-a="h1">Hamid tape 1</button><button class="btn btn-ghost" data-a="reset">Réinitialiser</button></div>'
+  + '<div class="eyebrow" style="margin:16px 0 8px">Changer de métier (démo)</div><div class="row wrap">' + Object.keys(CAT).map((k) => '<button class="chipd' + (SEC() === k ? ' on' : '') + '" data-a="sector:' + k + '">' + CAT[k].label.split(/[ ,]/)[0] + '</button>').join('') + '</div>'
+  + '<p class="t-sm muted" style="margin:14px 0 0">' + demoStatus() + '</p></div></div>';
+const demoStatus = () => {
+  if (!S.inc) return 'Aucun incident. Choisissez-en un : l\'alerte arrive sur cet écran.';
+  if (S.closed) return 'Incident fermé et signé.';
+  if (S.fixed) return 'Température revenue : fermez l\'incident avec sa cause.';
+  if (S.owner) return esc(FIRST[S.owner]) + ' s\'en occupe. Revérification à ' + hh(cur().start + S.ackT + 30) + '.';
+  return 'En attente de ' + esc(FIRST[CHAIN[S.lvl]]) + '. Sans réponse dans 10 min : ' + (S.lvl < 3 ? esc(FIRST[CHAIN[S.lvl + 1]]) : 'nouvel appel au gérant') + '.';
+};
+/* ---------- inscription du client ---------- */
+/* Plages surveillees par metier. Source unique : CAT et les vues la lisent. */
+const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
+/**
+ * Libelle d'une plage, construit a partir de RG plutot qu'ecrit a la main :
+ * la plage affichee ne peut pas se desynchroniser de celle qui est
+ * surveillee.
+ */
+const plageTexte = (k) => RG[k][0] + ' à ' + RG[k][1] + ' °C';
+const CAT = {
+  lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '2 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
+  resto: { label: 'Restaurant ou traiteur', eq: ['Chambre froide', 'Réfrigérateur', 'Congélateur'], th: '0 à 4 °C · congélateur −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '11:00–23:00', c2: 'Chef ou employé de nuit', icon: 'home' },
+  pharma: { label: 'Pharmacie', eq: ['Réfrigérateur à médicaments'], th: '2 à 8 °C', hl: 'Heures d\'ouverture', hp: '09:00–20:00, garde le vendredi', c2: 'Pharmacien adjoint', icon: 'thermo' },
+  commerce: { label: 'Commerce ou supérette', eq: ['Vitrine réfrigérée', 'Réfrigérateur', 'Congélateur'], th: plageTexte('commerce'), hl: 'Heures d\'ouverture', hp: '07:00–22:00', c2: 'Responsable de rayon', icon: 'box' },
+  entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: 'selon les produits (0 à 8 °C)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
+  camion: { label: 'Transport frigorifique', eq: ['Caisse frigorifique'], th: '0 à 4 °C · porte ouverte hors livraison', hl: 'Horaires des tournées', hp: '05:00–14:00', c2: 'Chauffeur', icon: 'truck' }
+};
+const ROLES = ['Propriétaire ou gérant', 'Responsable qualité', 'Employé'];
+const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Vitrine réfrigérée', 'Congélateur', 'Caisse frigorifique'];
+const PLANS = [['alerte', 'Alerte', '99', 'Alertes par appel et SMS, escalade, journal'], ['prediction', 'Prédiction', '149', 'Alerte + risque de panne du compresseur'], ['preuve', 'Preuve', '199', 'Prédiction + rapports signés pour la laiterie, l\'assureur ou l\'ONSSA']];
+const SLOTS = ['Demain · 9 h – 12 h', 'Demain · 14 h – 17 h', 'Après-demain · 9 h – 12 h'];
+const blankOb = () => ({ step: 1, method: 'tel', id: '', first: '', last: '', role: '', cat: '', company: '', ice: '', city: '', site: '', addr: '', hours: '', equip: [{ type: '', n: 1, vol: '' }], contacts: [{ name: '', tel: '', lang: 'ar', who: '' }, { name: '', tel: '', lang: 'ar', who: '' }], plan: '', net: false, netcode: '', c1: false, c2: false, box: '', slot: '', boxId: 'ATL-0141', paired: false, tested: false, err: {} });
+S.ob = Object.assign(blankOb(), store.get('ob', {}), { err: {} });
+S.profile = store.get('profile', null);
+const OBN = 7;
+const ob = () => S.ob;
+const field = (k, label, ph, opt, type, why) => '<div><label for="f-' + k + '">' + label + (opt ? ' <span class="faint">(facultatif)</span>' : '') + '</label>'
+  + '<input id="f-' + k + '" class="inp' + (ob().err[k] ? ' bad' : '') + '" data-f="' + k + '" value="' + esc(getPath(k)) + '" placeholder="' + esc(ph || '') + '"' + (type ? ' inputmode="' + type + '"' : '') + ' autocomplete="off">'
+  + (ob().err[k] ? '<div class="errtxt">' + ob().err[k] + '</div>' : why ? '<div class="t-xs faint" style="margin-top:4px">' + why + '</div>' : '') + '</div>';
+const getPath = (k) => k.split('.').reduce((o, p) => (o == null ? '' : o[p]), ob());
+const setPath = (k, v) => { const ps = k.split('.'); let o = ob(); ps.slice(0, -1).forEach((p) => { o = o[p]; }); o[ps[ps.length - 1]] = v; };
+const choice = (k, val, label, on, sub) => '<button class="seg' + (on ? ' on' : '') + '" data-a="ob:' + k + ':' + val + '" style="text-align:left' + (sub ? ';display:block' : '') + '">' + label + (sub ? '<div class="t-xs" style="opacity:.8;font-weight:400;margin-top:2px">' + sub + '</div>' : '') + '</button>';
+const obHead = (title, sub) => '<div class="obstep">' + Array.from({ length: OBN }, (_, i) => '<span class="' + (i + 1 < ob().step ? 'd' : i + 1 === ob().step ? 'c' : '') + '"></span>').join('') + '</div><div class="t-xs faint" style="margin:0 0 4px">Étape ' + ob().step + ' sur ' + OBN + '</div><div class="stack-s" style="margin-bottom:16px"><h1 class="t-lg">' + title + '</h1>' + (sub ? '<p class="t-sm muted" style="margin:0">' + sub + '</p>' : '') + '</div>';
+const obNav = (label) => '<div class="obnav"><button class="btn btn-primary btn-lg" data-a="obnext">' + (label || 'Continuer') + '</button></div>';
+const OBV = {};
+V.signin = () => '<div class="stack-l" style="padding-top:12px"><button class="btn btn-ghost" style="margin-left:-10px" data-a="go:welcome">' + ic('back', 'ic-s') + 'Retour</button><h1 class="t-xl">Se connecter</h1>' + idBlock() + '<button class="btn btn-primary btn-lg" data-a="signin">Recevoir le code</button></div>';
+const idBlock = () => '<div class="grid-2">' + choice('method', 'tel', 'Téléphone', ob().method === 'tel') + choice('method', 'mail', 'Email', ob().method === 'mail') + '</div>'
+  + (ob().method === 'tel' ? field('id', 'Numéro de téléphone', '+212 6 12 34 56 78', false, 'tel') : field('id', 'Adresse email', 'nom@entreprise.ma', false, 'email'));
+OBV[1] = () => obHead('Votre identifiant', 'Vous recevrez un code de connexion. Pas de mot de passe.') + '<div class="stack">' + idBlock()
+  + (ob().codeSent ? '<div><label>Code reçu</label><div class="digits">' + '481072'.split('').map((d) => '<span class="digit">' + d + '</span>').join('') + '</div><div class="t-xs faint" style="margin-top:4px">Prototype : le code se remplit tout seul.</div></div>' : '') + '</div>'
+  + obNav(ob().codeSent ? 'Valider le code' : 'Recevoir le code');
+OBV[2] = () => obHead('Vous', 'Pour savoir qui agit et qui signe les incidents.') + '<div class="stack">'
+  + '<div class="grid-2">' + field('first', 'Prénom', 'Ahmed') + field('last', 'Nom', 'El Idrissi') + '</div>'
+  + '<div><label>Votre rôle</label><div class="stack-s">' + ROLES.map((r) => choice('role', r, r, ob().role === r)).join('') + '</div>' + (ob().err.role ? '<div class="errtxt">' + ob().err.role + '</div>' : '<div class="t-xs faint" style="margin-top:4px">Le rôle décide de ce que vous pouvez modifier.</div>') + '</div>'
+  + '<div><label>Langue de l\'application et de vos alertes</label>' + langGrid() + '</div></div>' + obNav();
+OBV[3] = () => obHead('Votre activité', 'La catégorie règle les seuils, les capteurs et les messages.') + '<div class="stack">'
+  + '<div class="stack-s">' + Object.keys(CAT).map((k) => '<button class="catrow' + (ob().cat === k ? ' on' : '') + '" data-a="ob:cat:' + k + '">' + ic(CAT[k].icon) + '<span class="grow"><b>' + CAT[k].label + '</b><span class="t-xs" style="display:block;opacity:.8">Plage proposée : ' + CAT[k].th + '</span></span></button>').join('') + '</div>'
+  + (ob().err.cat ? '<div class="errtxt">' + ob().err.cat + '</div>' : '')
+  + field('company', 'Nom de l\'entreprise ou de la coopérative', 'Coopérative laitière Al Amal')
+  + field('ice', 'ICE', '15 chiffres', true, 'numeric', 'Nécessaire pour la facture. Vous pouvez l\'ajouter plus tard.')
+  + field('city', 'Ville', 'Souk Sebt') + '</div>' + obNav();
+OBV[4] = () => { const c = CAT[ob().cat] || CAT.lait;
+  return obHead('Votre site et vos équipements', 'Pour préparer l\'installation et poser le bon nombre de sondes.') + '<div class="stack">'
+  + field('site', 'Nom du site', 'Centre de collecte n° 2') + field('addr', 'Adresse ou repère', 'Route de Béni Mellal, à côté de la mosquée', false, '', 'Pour que le technicien vous trouve.')
+  + field('hours', c.hl, c.hp, false, '', 'Pendant ces heures, Raqibe tolère les ouvertures de porte et le produit chaud : moins de fausses alertes.')
+  + '<div><label>Équipements froids à surveiller</label><div class="stack-s">' + ob().equip.map((e, i) => '<div class="card stack-s" style="padding:12px"><div class="row wrap" style="gap:6px">' + (c.eq.concat(EQTYPES.filter((t) => !c.eq.includes(t))).slice(0, 4)).map((t) => '<button class="chipd' + (e.type === t ? ' sel' : '') + '" data-a="eqt:' + i + ':' + t + '">' + t + '</button>').join('') + '</div>'
+    + '<div class="grid-2">' + field('equip.' + i + '.n', 'Nombre', '1', false, 'numeric') + field('equip.' + i + '.vol', 'Volume (L)', '2000', true, 'numeric') + '</div>'
+    + (ob().equip.length > 1 ? '<button class="btn btn-ghost btn-sm" data-a="eqdel:' + i + '">Retirer</button>' : '') + '</div>').join('')
+  + '<button class="btn btn-secondary btn-block" data-a="eqadd">+ Ajouter un équipement</button></div>' + (ob().err.equip ? '<div class="errtxt">' + ob().err.equip + '</div>' : '<div class="t-xs faint" style="margin-top:4px">Le volume sert à chiffrer la marchandise à risque.</div>') + '</div></div>' + obNav(); };
+OBV[5] = () => { const c = CAT[ob().cat] || CAT.lait;
+  return obHead('Qui prévenir, et dans quel ordre', 'En cas d\'alerte, Raqibe vous appelle d\'abord. Sans réponse en 10 min, la personne suivante.') + '<div class="stack">'
+  + '<div class="card row" style="padding:12px"><span class="avatar own">1</span><div class="grow"><b class="t-sm">' + esc(ob().first + ' ' + ob().last) + ' (vous)</b><div class="t-xs faint">' + (ob().method === 'tel' ? esc(ob().id) : 'téléphone à saisir ci-dessous') + ' · ' + LANGS[S.lang] + '</div></div></div>'
+  + (ob().method === 'mail' ? field('mytel', 'Votre téléphone pour les appels d\'alerte', '+212 6…', false, 'tel', 'Indispensable : les alertes arrivent par appel et SMS.') : '')
+  + ob().contacts.map((ct, i) => '<div class="card stack-s" style="padding:12px"><div class="row"><span class="avatar">' + (i + 2) + '</span><b class="t-sm grow">' + (i === 0 ? c.c2 : 'Frigoriste') + '</b>' + (i === 1 ? '<span class="t-xs faint">facultatif</span>' : '') + '</div>'
+    + field('contacts.' + i + '.name', 'Nom', i === 0 ? 'Karim' : 'Hamid · Froid Tadla', i === 1) + field('contacts.' + i + '.tel', 'Téléphone', '+212 6…', i === 1, 'tel')
+    + '<div class="row wrap" style="gap:6px">' + Object.keys(LANGS).map((l) => '<button class="chipd' + (ct.lang === l ? ' sel' : '') + '" data-a="ctl:' + i + ':' + l + '">' + LANGS[l] + '</button>').join('') + '</div></div>').join('')
+  + '<div class="callout">Pas de frigoriste ? Raqibe vous proposera un partenaire de votre ville. Chaque personne reçoit un SMS pour accepter d\'être prévenue.</div></div>' + obNav(); };
+OBV[6] = () => obHead('Votre offre et votre accord', 'Prix en hypothèse pendant le pilote.') + '<div class="stack">'
+  + (ob().cat === 'lait' ? '<button class="catrow' + (ob().net ? ' on' : '') + '" data-a="ob:net:1">' + ic('drop') + '<span class="grow"><b>Mon centre est financé par ma laiterie</b><span class="t-xs" style="display:block;opacity:.8">Offre Réseau : la laiterie paie, vous n\'avez rien à régler.</span></span></button>'
+      + (ob().net ? field('netcode', 'Code réseau donné par la laiterie', 'TADLA-2026') : '') : '')
+  + (!ob().net ? '<div class="stack-s">' + PLANS.map((p) => '<button class="catrow' + (ob().plan === p[0] ? ' on' : '') + '" data-a="ob:plan:' + p[0] + '"><span class="grow"><b>' + p[1] + '</b><span class="t-xs" style="display:block;opacity:.8">' + p[3] + '</span></span><b>' + p[2] + ' DH<span class="t-xs" style="font-weight:400">/mois</span></b></button>').join('') + '<div class="t-xs faint">+ frais de pose 300 DH · engagement 24 mois.</div></div>' : '')
+  + (ob().err.plan ? '<div class="errtxt">' + ob().err.plan + '</div>' : '')
+  + '<div class="card stack-s" style="padding:12px">' + check('c1', 'J\'accepte que Raqibe enregistre les températures de mes équipements et les réponses aux alertes. Je reste propriétaire de mes données (loi 09-08).')
+  + check('c2', 'Les personnes que j\'ai ajoutées sont d\'accord pour être appelées en cas d\'alerte.') + '</div>'
+  + (ob().err.consent ? '<div class="errtxt">' + ob().err.consent + '</div>' : '') + '</div>' + obNav();
+const check = (k, txt) => '<button class="checkrow" data-a="ob:' + k + ':' + (ob()[k] ? '0' : '1') + '"><span class="box' + (ob()[k] ? ' on' : '') + '">' + (ob()[k] ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm" style="text-align:left">' + txt + '</span></button>';
+OBV[7] = () => obHead('Votre boîtier', 'Dernière étape : le boîtier qui porte les sondes.') + '<div class="stack">'
+  + '<div class="grid-2">' + choice('box', 'install', 'Faire installer', ob().box === 'install', 'un technicien vient') + choice('box', 'have', 'J\'ai le boîtier', ob().box === 'have', 'je l\'associe') + '</div>'
+  + (ob().box === 'install' ? '<div><label>Créneau d\'installation</label><div class="stack-s">' + SLOTS.map((s) => choice('slot', s, s, ob().slot === s)).join('') + '</div><div class="t-xs faint" style="margin-top:4px">Le technicien pose les sondes, règle les seuils avec vous et fait l\'appel de test.</div></div>' : '')
+  + (ob().box === 'have' ? '<div class="card stack-s" style="padding:12px">' + field('boxId', 'Code du boîtier (étiquette QR)', 'ATL-0000') + (ob().paired ? '<span class="badge b-ok">Boîtier associé · clé vérifiée</span>' : '<button class="btn btn-secondary btn-block" data-a="pair">Associer le boîtier</button>')
+      + (ob().paired ? (ob().tested ? '<span class="badge b-ok">Appel de test reçu</span>' : '<button class="btn btn-tonal btn-block" data-a="testcall">' + ic('phone', 'ic-s') + 'Recevoir l\'appel de test</button>') : '') + '</div>' : '')
+  + (ob().err.box ? '<div class="errtxt">' + ob().err.box + '</div>' : '') + '</div>' + obNav('Terminer');
+V.ob = () => OBV[ob().step]();
+const req = (v) => String(v || '').trim().length > 0;
+const validate = () => {
+  const o = ob(), e = {};
+  if (o.step === 1) { if (o.method === 'tel' && !/^\+?[\d\s]{9,}$/.test(o.id)) e.id = 'Numéro incomplet.'; if (o.method === 'mail' && !/^\S+@\S+\.\S+$/.test(o.id)) e.id = 'Adresse email invalide.'; }
+  if (o.step === 2) { if (!req(o.first)) e.first = 'Obligatoire.'; if (!req(o.last)) e.last = 'Obligatoire.'; if (!o.role) e.role = 'Choisissez votre rôle.'; }
+  if (o.step === 3) { if (!o.cat) e.cat = 'Choisissez votre activité.'; if (!req(o.company)) e.company = 'Obligatoire.'; if (!req(o.city)) e.city = 'Obligatoire.'; if (req(o.ice) && !/^\d{15}$/.test(o.ice.replace(/\s/g, ''))) e.ice = 'L\'ICE compte 15 chiffres.'; }
+  if (o.step === 4) { if (!req(o.site)) e.site = 'Obligatoire.'; if (!req(o.addr)) e.addr = 'Obligatoire.'; if (!req(o.hours)) e.hours = 'Obligatoire.'; if (!o.equip.every((q) => q.type && +q.n > 0)) e.equip = 'Choisissez le type et le nombre de chaque équipement.'; }
+  if (o.step === 5) { if (o.method === 'mail' && !/^\+?[\d\s]{9,}$/.test(o.mytel || '')) e.mytel = 'Numéro obligatoire pour recevoir les alertes.'; if (!req(o.contacts[0].name)) e['contacts.0.name'] = 'Il faut au moins une deuxième personne.'; if (!/^\+?[\d\s]{9,}$/.test(o.contacts[0].tel)) e['contacts.0.tel'] = 'Numéro incomplet.'; }
+  if (o.step === 6) { if (o.net ? !req(o.netcode) : !o.plan) e.plan = o.net ? 'Saisissez le code réseau.' : 'Choisissez une offre.'; if (o.net && !req(o.netcode)) e.netcode = 'Obligatoire.'; if (!o.c1 || !o.c2) e.consent = 'Les deux accords sont nécessaires.'; }
+  if (o.step === 7) { if (!o.box) e.box = 'Choisissez une option.'; else if (o.box === 'install' && !o.slot) e.box = 'Choisissez un créneau.'; else if (o.box === 'have' && !o.tested) e.box = 'Associez le boîtier et recevez l\'appel de test.'; }
+  o.err = e; return Object.keys(e).length === 0;
+};
+const obSave = () => store.set('ob', Object.assign({}, ob(), { err: {} }));
+const obNext = () => {
+  const o = ob();
+  if (o.step === 1 && !o.codeSent) { if (validate()) { o.codeSent = true; } render(); return; }
+  if (!validate()) { render(); toast('Vérifiez les champs en rouge.'); return; }
+  if (o.step < OBN) { o.step += 1; obSave(); render(); window.scrollTo(0, 0); return; }
+  const c = CAT[o.cat];
+  S.profile = { name: o.first + ' ' + o.last, first: o.first, company: o.company, site: o.site, city: o.city, cat: o.cat, catLabel: c.label, th: c.th, hours: o.hours, hl: c.hl,
+    equip: o.equip.map((q) => q.n + ' × ' + q.type + (q.vol ? ' ' + q.vol + ' L' : '')).join(', '), offer: o.net ? 'Réseau (payé par la laiterie)' : PLANS.find((p) => p[0] === o.plan)[1],
+    contacts: [{ name: o.first + ' (vous)', lang: S.lang }].concat(o.contacts.filter((x) => req(x.name)).map((x, i) => ({ name: x.name + ' · ' + (i === 0 ? c.c2.toLowerCase() : 'frigoriste'), lang: x.lang }))),
+    pending: o.box === 'install' ? o.slot : '' };
+  store.set('profile', S.profile); store.set('logged', true); obSave();
+  set({ g: 'home' }); toast(o.box === 'install' ? 'Compte créé. Installation prévue : ' + o.slot + '.' : 'Compte créé. Votre site est surveillé.');
+  inscritDansLesDonnees(o);
+};
+
+/**
+ * Cree le client dans la couche de donnees, avec son historique « depuis la
+ * pose ». A partir de la, les ecrans et l'assistant lisent SES chiffres et
+ * non plus ceux d'un client de demonstration.
+ *
+ * L'appel est volontairement apres le passage a l'accueil : l'inscription ne
+ * doit pas attendre la fabrication de trente jours de releves. Si elle
+ * echoue, le compte reste utilisable sur les donnees de demonstration, et on
+ * le dit au lieu de faire croire a des mesures reelles.
+ */
+const inscritDansLesDonnees = async (o) => {
+  try {
+    const cree = await ds.creeClient({
+      metier: o.cat, company: o.company, site: o.site, city: o.city,
+      plan: o.net ? 'reseau' : o.plan,
+      equip: o.equip.map((q) => ({ type: q.type, n: q.n, vol: q.vol })),
+      contacts: o.contacts
+    });
+    S.profile = Object.assign({}, S.profile, {
+      clientId: cree.clientId, siteId: cree.siteId, equipmentIds: cree.equipmentIds
+    });
+    store.set('profile', S.profile);
+    render();
+  } catch (e) {
+    S.profile = Object.assign({}, S.profile, { donneesReelles: false });
+    store.set('profile', S.profile);
+    toast('Compte créé, mais les mesures de votre site ne sont pas encore disponibles.');
+  }
+};
+function obAct(k, v, w) {
+  const o = ob();
+  if (k === 'ob') { if (v === 'net') o.net = !o.net; else if (v === 'c1' || v === 'c2') o[v] = w === '1'; else { o[v] = w; if (v === 'method') { o.id = ''; o.codeSent = false; } if (v === 'cat') o.equip = [{ type: CAT[w].eq[0], n: 1, vol: '' }]; } o.err = {}; render(); return true; }
+  if (k === 'eqt') { o.equip[+v].type = w; render(); return true; }
+  if (k === 'eqadd') { o.equip.push({ type: '', n: 1, vol: '' }); render(); return true; }
+  if (k === 'eqdel') { o.equip.splice(+v, 1); render(); return true; }
+  if (k === 'ctl') { o.contacts[+v].lang = w; render(); return true; }
+  if (k === 'pair') { if (!/^ATL-\d{4}$/.test(o.boxId)) { o.err = { boxId: 'Format attendu : ATL-0000.' }; render(); return true; } o.paired = true; o.err = {}; render(); return true; }
+  if (k === 'testcall') { toast('Appel de test reçu : vous avez tapé 1.'); o.tested = true; render(); return true; }
+  if (k === 'obnext') { obNext(); return true; }
+  if (k === 'obstart') { S.ob = blankOb(); set({ g: 'ob' }); return true; }
+  if (k === 'obback') { if (o.step > 1) { o.step -= 1; o.err = {}; render(); } else set({ g: 'welcome' }); return true; }
+  if (k === 'signin') { if (!/^\+?[\d\s]{9,}$/.test(o.id) && !/^\S+@\S+\.\S+$/.test(o.id)) { o.err = { id: o.method === 'tel' ? 'Numéro incomplet.' : 'Adresse email invalide.' }; render(); return true; } if (!S.profile) { toast('Aucun compte sur ce téléphone : créez-en un.'); set({ g: 'welcome' }); return true; } store.set('logged', true); set({ g: 'home' }); return true; }
+  return false;
+}
+document.addEventListener('input', (e) => { const f = e.target.dataset && e.target.dataset.f; if (!f) return; setPath(f, e.target.value); if (ob().err[f]) { delete ob().err[f]; e.target.classList.remove('bad'); const n = e.target.nextElementSibling; if (n && n.classList.contains('errtxt')) n.remove(); } obSave(); });
+
+
+/* ===== logo Raqibe (vectoriel, aux trois couleurs) ===== */
+import { emblem, wordmark, gauge, spark, mcard } from './src/ui/brand.js';
+import { MATURITE_IA } from './src/config.js';
+import { contexteAssistant } from './src/views/assistantContext.js';
+import { ds } from './src/data/service.js';
+/**
+ * Serie affichee par la courbe. Provisoire : elle part de SPARK en attendant
+ * que la vue lise la vraie serie par DataService (etape 11 en cours).
+ */
+const serieCourbe = (red, v) => {
+  const pts = SPARK.slice();
+  if (red && v !== null) { pts[21] = 4.6; pts[22] = 6.8; pts[23] = v; }
+  return pts;
+};
+
+/* Valeurs de demonstration, en attendant que les scenarios injectes
+   de DataService remplacent les anciens boutons de demo. */
+const VALS = { temp: 8.6, cool: 11, power: 6.2, mute: null, probe: null };
+const SPARK = [3.1,3.0,3.2,3.4,3.3,3.1,3.0,2.9,3.0,3.3,3.6,3.5,3.4,3.2,3.1,3.0,3.2,3.5,3.4,3.3,3.2,3.3,3.4,3.4];
+V.home = () => {
+  const t = T[S.lang], inc = cur(), red = isOpen() && !S.fixed, v = red ? VALS[S.inc] : 3.4;
+  let h = '<section class="hero"><div class="site">' + esc(pf().site) + (pf().city ? ' · ' + esc(pf().city) : '') + '</div><div class="company">' + esc(pf().company) + '</div>'
+    + '<div class="gwrap">' + gauge(v, red, { min: RG[SEC()][0], max: RG[SEC()][1] }) + '<div class="gcenter"><div class="gval">' + (v === null ? '—' : String(v).replace('.', ',')) + '<small>°C</small></div><div class="gsub">' + esc(pf().equip.split(',')[0]) + '</div>'
+    + '<span class="pill-ok' + (red ? ' pill-bad' : '') + '">' + (red ? esc(inc.title) : isOpen() ? 'Revenu dans la plage' : t.ok) + '</span></div></div>'
+    + spark(serieCourbe(red, v), { min: RG[SEC()][0], max: RG[SEC()][1] }) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C</span><span>maintenant</span></div></section>';
+  if (red) h += '<button class="alertcard" data-a="go:alert"><span class="ring">' + ic('warn') + '</span><span class="grow"><b>' + t.act + '</b><span style="font-size:15px;font-weight:600">' + esc(inc.val) + ' · depuis ' + hh(inc.start) + '</span></span><span class="go">' + t.open + '</span></button>';
+  else if (isOpen()) h += '<button class="okcard" style="border:0;width:calc(100% - 8px);font:inherit;text-align:left;cursor:pointer" data-a="go:close"><span class="ring">' + ic('check') + '</span><span class="grow"><b>Température revenue</b><br><span class="t-sm muted">Fermez l\'incident avec sa cause.</span></span>' + ic('chev', 'ic-s') + '</button>';
+  else h += '<div class="okcard"><span class="ring">' + ic('check') + '</span><div class="grow"><b>' + t.ok + '</b><div class="t-sm muted">Dernier relevé il y a 1 min · ' + t.okSub + '</div></div></div>';
+  h += '<div class="sec"><h2>État du site</h2><button data-a="go:report">Rapport</button></div><div class="mgrid">'
+    + mcard('bolt', 'Courant', S.inc === 'power' && red ? 'Coupé · sur batterie' : 'Secteur OK', S.inc === 'power' && red)
+    + mcard('thermo', 'Refroidissement', S.inc === 'cool' && red ? '11 °C après 1 h' : '≤ 4 °C en 3 h 05', S.inc === 'cool' && red)
+    + mcard('cal', esc(pf().hl), esc(pf().hours), false)
+    + mcard('signal', 'Boîtier', S.inc === 'mute' && red ? 'Muet depuis 15 min' : S.inc === 'probe' && red ? 'Sonde débranchée' : 'Signal il y a 1 min', (S.inc === 'mute' || S.inc === 'probe') && red) + '</div>';
+  if (pf().pending) h += '<div class="callout" style="margin-top:12px"><b style="color:var(--ink)">Installation prévue : ' + esc(pf().pending) + '.</b> Le technicien pose les sondes et fait l\'appel de test.</div>';
+  h += '<div class="sec"><h2>Raqibe IA</h2><button data-a="go:ia">Tout voir</button></div><button class="aihome" data-a="go:ia"><div class="row" style="gap:8px;margin-bottom:6px"><span class="aibadge">' + ic('ai', 'ic-s') + 'IA</span><b class="grow" style="text-align:left">' + (isOpen() && !S.fixed ? 'La température continue de monter' : 'Dépassement prévu vers 21:40') + '</b></div>' + fchart()
+    + '<div class="aimini"><span><b>62</b> santé du compresseur</span><span><b>' + aiS().fa.length + '</b> fausses alertes évitées</span><span><b>' + enLeft() + ' DH</b> d\'électricité en trop</span></div></button>'
+    + '<button class="askbar" data-a="go:chat">' + ic('chat', 'ic-s') + '<span class="grow">Posez une question à l\'assistant…</span>' + ic('send', 'ic-s') + '</button>';
+  if (!S.inc) h += '<p class="t-xs faint" style="margin:16px 4px 0;text-align:center">Démo : appui long sur le logo, ou Réglages → Mode démo.</p>';
+  return h;
+};
+V.welcome = () => '<section class="welcome">' + emblem(true) + wordmark() + '<div class="tagline" style="text-align:center;margin-top:10px">PRESERVING MORE. <b>WASTING LESS.</b></div>'
+  + '<h1>Votre froid, surveillé jour et nuit.</h1>'
+  + '<div class="feat"><span class="fi">' + ic('thermo', 'ic-s') + '</span><span>Des sondes mesurent vos frigos, tanks et chambres froides toutes les minutes.</span></div>'
+  + '<div class="feat"><span class="fi v">' + ic('bell', 'ic-s') + '</span><span>En cas de problème, Raqibe appelle la bonne personne, dans sa langue.</span></div>'
+  + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Chaque relevé est signé : une preuve pour l\'inspection, votre client ou l\'assureur.</span></div>'
+  + '<div style="margin-top:auto;padding-top:28px" class="stack-s"><button class="btn btn-accent btn-lg" data-a="obstart">Créer un compte</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)" data-a="go:signin">J\'ai déjà un compte</button>'
+  + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">Prototype · les données restent sur ce téléphone.</p></div></section>';
+
+/* ===== v3 : un problème → une solution, selon le métier ===== */
+Object.assign(P, {
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  leaf: '<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 13 11"/>',
+  route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10h8v4H6z"/>',
+  pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>'
+});
+CAT.commerce = { label: 'Supermarché, boucherie ou poissonnerie', eq: ['Vitrine réfrigérée', 'Congélateur', 'Chambre froide'], th: '0 à 4 °C · surgelés −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '08:00–22:00', c2: 'Responsable de nuit', icon: 'cart' };
+CAT.entrepot.label = 'Export fruits et légumes, entrepôt';
+if (!EQTYPES.includes('Vitrine réfrigérée')) EQTYPES.push('Vitrine réfrigérée');
+const SEC = () => (S.profile && CAT[S.profile.cat] ? S.profile.cat : 'lait');
+/* le 4e maillon et les mots changent selon le métier */
+const SX = {
+  lait: { top: ['Laiterie · qualité', 'La laiterie'], eq: ['Le tank n° 2', 'Tank 2'], prod: ['lait', 'milk'], who: 'la laiterie', unit: 'L', proof: 'la laiterie et l\'ONSSA' },
+  resto: { top: ['Propriétaire', 'Le propriétaire'], eq: ['La chambre froide', 'The cold room'], prod: ['produit', 'food'], who: 'le propriétaire', unit: 'DH', proof: 'le contrôle d\'hygiène (HACCP, ONSSA)' },
+  pharma: { top: ['Pharmacien titulaire', 'Le titulaire'], eq: ['Le frigo à médicaments', 'The medicine fridge'], prod: ['médicament', 'medicine'], who: 'le pharmacien titulaire', unit: 'DH', proof: 'l\'inspection de la pharmacie' },
+  commerce: { top: ['Responsable magasin', 'Le responsable'], eq: ['La vitrine réfrigérée', 'The display fridge'], prod: ['produit', 'goods'], who: 'le responsable du magasin', unit: 'DH', proof: 'l\'ONSSA et vos fournisseurs' },
+  entrepot: { top: ['Client export', 'Le client'], eq: ['La chambre froide n° 2', 'Cold room 2'], prod: ['produit', 'produce'], who: 'le responsable qualité', unit: 'DH', proof: 'votre client à l\'export' },
+  camion: { top: ['Client destinataire', 'Le client'], eq: ['La caisse du camion', 'The truck box'], prod: ['produit', 'goods'], who: 'le client destinataire', unit: 'DH', proof: 'l\'expéditeur et le client' }
+};
+const sx = () => SX[SEC()];
+const applySector = () => {
+  const k = SEC(), x = SX[k], c = CAT[k];
+  NAME.laiterie = x.top[0]; FIRST.laiterie = x.top[1];
+  NAME.gardien = 'Karim · ' + c.c2.toLowerCase();
+  T.fr.causes[3] = k === 'lait' ? 'Lait trop chaud' : k === 'camion' ? 'Chargé trop chaud' : 'Produit trop chaud';
+  const g = RG[k]; T.fr.okSub = '3,4 °C · plage ' + g[0] + ' à ' + g[1] + ' °C'; T.en.okSub = '3.4 °C · range ' + g[0] + ' to ' + g[1] + ' °C';
+  T.en.causes[3] = k === 'lait' ? 'Milk too warm' : 'Loaded too warm';
+};
+const sectorize = (txt, l) => {
+  const k = SEC(); if (k === 'lait') return txt; const x = SX[k], g = RG[k];
+  txt = txt.replace('plage 2 à 4 °C', 'plage ' + g[0] + ' à ' + g[1] + ' °C').replace('range 2 to 4 °C', 'range ' + g[0] + ' to ' + g[1] + ' °C').replace('bin 2 w 4', 'bin ' + g[0] + ' w ' + g[1]).replace('بين 2 و 4', 'بين ' + g[0] + ' و ' + g[1]);
+  if (l === 'fr') return txt.replace(/Le tank n° 2/g, x.eq[0]).replace(/le tank/g, x.eq[0].toLowerCase()).replace(/du tank n° 2/g, { resto: 'de la chambre froide', pharma: 'du frigo à médicaments', commerce: 'de la vitrine réfrigérée', entrepot: 'de la chambre froide n° 2', camion: 'de la caisse du camion' }[k]).replace(/dans le lait/g, 'en place').replace(/du lait/g, 'du produit').replace(/Après la collecte de 18 h/g, 'Après le chargement de 18 h').replace(/au centre/g, 'sur le site');
+  if (l === 'en') return txt.replace(/Tank 2/g, x.eq[1]).replace(/the tank 2/gi, x.eq[1].toLowerCase()).replace(/the tank/g, x.eq[1].toLowerCase()).replace(/the milk/g, 'place').replace(/6 pm collection/g, '6 pm loading').replace(/at the centre/g, 'on site');
+  if (l === 'lat') return txt.replace(/t-tank 2/g, 'l-frigo').replace(/t-tank/gi, 'l-frigo').replace(/l-7lib/g, 's-sel3a').replace(/jjem3/g, 'chargement');
+  if (l === 'ar') return txt.replace(/التانك 2/g, 'الفريكو').replace(/التانك/g, 'الفريكو').replace(/الحليب/g, 'السلعة').replace(/الجمع/g, 'الشارجمون');
+  return txt;
+};
+const U = () => (SEC() === 'lait' ? { a: 'Litres sauvés', b: 'Litres jetés', u: 'L', s1: 100, s2: 50, base: 1800 } : { a: 'Marchandise sauvée (DH)', b: 'Marchandise perdue (DH)', u: 'DH', s1: 1000, s2: 250, base: 14500 });
+const NAVL = { fr: ['Accueil', 'Alertes', 'Solutions', 'Rapport', 'Réglages'], en: ['Home', 'Alerts', 'Solutions', 'Report', 'Settings'], lat: ['L-bdya', 'Tanbihat', 'L-7oloul', 'Taqrir', 'I3dadat'], ar: ['البداية', 'التنبيهات', 'الحلول', 'التقرير', 'الإعدادات'] };
+Object.assign(S, { mod: null, en: [], visit: null, proc: [], per: 0, gen: false, dispatched: false });
+
+/* ----- les 9 solutions ----- */
+const MODS = {
+  alerte: { icon: 'bell', t: 'Alerte et escalade', p: 'Le froid lâche sans que personne le voie.', s: 'Appel + SMS à la bonne personne, dans sa langue, puis la suivante si personne ne répond.' },
+  courant: { icon: 'battery', t: 'Coupure et boîtier muet', p: 'La nuit ou pendant une coupure, personne n\'est prévenu.', s: 'Batterie de secours 48 h, envoi GSM et SMS. Si le boîtier se tait, c\'est une alerte.' },
+  energie: { icon: 'bolt', t: 'Énergie en dirhams', p: 'La facture d\'électricité est trop élevée.', s: 'Compare la consommation à la normale et chiffre l\'excès en DH, avec les gestes qui l\'annulent.' },
+  maintenance: { icon: 'wrench', t: 'Maintenance prédictive', p: 'On répare seulement quand ça casse.', s: 'Repère le compresseur qui force et propose une visite avant la panne.' },
+  conformite: { icon: 'shield', t: 'Rapport de conformité', p: 'Il faut prouver la chaîne du froid lors d\'un contrôle.', s: 'Relevés signés, rapport prêt en un clic pour ' },
+  preuve: { icon: 'lock', t: 'Preuve en cas de litige', p: 'Une perte se termine en dispute sans preuve.', s: 'Chronologie horodatée et signée : où, quand, qui a réagi. L\'assureur indemnise plus vite.' },
+  porte: { icon: 'door', t: 'Porte et procédures', p: 'Porte ouverte, procédure oubliée : l\'erreur humaine.', s: 'Alerte si la porte reste ouverte, et une procédure à cocher pour chaque incident.' },
+  qualite: { icon: 'leaf', t: 'Qualité et conservation', p: 'Les produits s\'abîment trop vite.', s: 'Humidité, éthylène et CO₂ suivis : Raqibe estime les jours de conservation restants.' },
+  trajet: { icon: 'route', t: 'Suivi du transport', p: 'Le trajet est l\'angle mort de la chaîne du froid.', s: 'Température, porte et GPS tout au long de la tournée, partagés avec le client.' }
+};
+const SECMODS = {
+  lait: ['alerte', 'courant', 'maintenance', 'conformite', 'energie', 'preuve'],
+  resto: ['alerte', 'porte', 'energie', 'conformite', 'maintenance', 'courant'],
+  pharma: ['alerte', 'conformite', 'courant', 'porte', 'preuve', 'maintenance'],
+  commerce: ['alerte', 'energie', 'courant', 'maintenance', 'conformite', 'porte'],
+  entrepot: ['alerte', 'qualite', 'conformite', 'preuve', 'energie', 'maintenance'],
+  camion: ['alerte', 'trajet', 'porte', 'preuve', 'conformite', 'maintenance']
+};
+const modS = (k) => k === 'conformite' ? MODS[k].s + sx().proof + '.' : MODS[k].s;
+const modBadge = (k) => ({
+  alerte: isOpen() && !S.fixed ? ['b-alert', 'Alerte en cours'] : ['b-ok', 'Actif'],
+  courant: S.inc === 'power' && isOpen() && !S.fixed ? ['b-alert', 'Sur batterie'] : S.inc === 'mute' && isOpen() && !S.fixed ? ['b-alert', 'Boîtier muet'] : ['b-ok', 'Secteur OK'],
+  energie: [S.en.length >= 3 ? 'b-ok' : 'b-warn', S.en.length >= 3 ? 'Optimisé' : '+23 % · ' + enLeft() + ' DH/mois'],
+  maintenance: S.visit !== null ? ['b-ok', 'Visite réservée'] : ['b-warn', 'À surveiller'],
+  conformite: ['b-ok', '99,6 % dans la plage'],
+  preuve: ['b-ok', (3 + S.done.inc) + ' incidents signés'],
+  porte: ['b-warn', '2 ouvertures longues'],
+  qualite: ['b-warn', '9 jours restants'],
+  trajet: S.dispatched ? ['b-ok', 'Litige évité'] : ['b-alert', '1 écart · Settat']
+}[k]);
+const modRow = (k, compact) => { const m = MODS[k], b = modBadge(k);
+  return '<button class="modrow" data-a="go:mod:' + k + '"><span class="mtile' + (b[0] === 'b-alert' ? ' hot' : '') + '">' + ic(m.icon) + '</span><span class="grow"><b>' + esc(m.t) + '</b>'
+    + (compact ? '' : '<span class="mp">' + esc(m.p) + '</span>') + '<span class="badge ' + b[0] + '" style="margin-top:6px">' + b[1] + '</span></span>' + ic('chev', 'ic-s') + '</button>'; };
+
+V.sol = () => { const k = SEC(), mine = SECMODS[k], other = Object.keys(MODS).filter((m) => !mine.includes(m));
+  return '<div class="stack"><div class="solhero"><div class="eyebrow" style="color:var(--stone)">' + esc(CAT[k].label) + '</div><h1>Vos solutions Raqibe</h1>'
+    + '<div class="steps4"><span>Surveiller</span><span>Prévenir</span><span>Agir</span><span class="hot">Prouver</span></div>'
+    + '<p>Chaque problème du froid a sa réponse. Celles-ci sont réglées pour votre métier.</p></div>'
+    + '<div class="stack-s">' + mine.map((m) => modRow(m)).join('') + '</div>'
+    + '<div class="sec"><h2>Autres modules</h2><span class="t-xs faint">pour d\'autres métiers</span></div><div class="stack-s">' + other.map((m) => modRow(m, true)).join('') + '</div></div>'; };
+
+const modHead = (k) => { const m = MODS[k];
+  return '<button class="btn btn-ghost" style="margin-left:-10px" data-a="go:report">' + ic('back', 'ic-s') + 'Rapport</button>'
+    + '<div class="modhead"><span class="mtile big">' + ic(m.icon) + '</span><div><h1 class="t-lg" style="margin:0">' + esc(m.t) + '</h1></div></div>'
+    + '<div class="ps"><div><span class="pl">Problème</span>' + esc(m.p) + '</div><div><span class="pl sol">Solution</span>' + esc(modS(k)) + '</div></div>'; };
+const kv = (l, v, bad) => '<div class="kv"><span>' + l + '</span><b' + (bad ? ' class="bad"' : '') + '>' + v + '</b></div>';
+
+const EN_ACT = [['Changer le joint de la porte', 72], ['Dégivrer l\'évaporateur', 48], ['Réduire les ouvertures (porte fermée entre deux services)', 41], ['Décaler le dégivrage en heures creuses', 23]];
+const enLeft = () => EN_ACT.reduce((a, x, i) => a + (S.en.includes(i) ? 0 : x[1]), 0);
+const PROC = {
+  lait: ['Vérifier que le groupe froid tourne', 'Fermer le couvercle du tank', 'Ne plus accepter de lait chaud', 'Prévenir la laiterie si plus de 2 h'],
+  resto: ['Fermer la porte et vérifier le joint', 'Déplacer les produits sensibles (viande, poisson) dans le frigo de secours', 'Noter les produits au-dessus de 8 °C plus de 2 h', 'Jeter ce qui est hors délai, et le noter'],
+  pharma: ['Ne pas ouvrir le frigo inutilement', 'Transférer vaccins et insuline dans le frigo de secours', 'Mettre les produits en quarantaine', 'Noter la décision du pharmacien titulaire'],
+  commerce: ['Fermer la vitrine et vérifier le rideau de nuit', 'Transférer les produits dans la chambre froide', 'Retirer de la vente les produits exposés trop longtemps', 'Noter les pertes pour le fournisseur'],
+  entrepot: ['Fermer la porte du quai', 'Vérifier la ventilation de la chambre', 'Isoler le lot concerné', 'Prévenir le client export avec la courbe'],
+  camion: ['Fermer la porte entre deux livraisons', 'Vérifier le groupe froid du camion', 'Photographier la marchandise', 'Faire signer le bon de livraison avec la courbe']
+};
+const SLOTS2 = ['Demain · 8 h – 10 h', 'Lundi · 14 h – 16 h'];
+const PERSF = () => ['Ce mois', '7 jours', SEC() === 'camion' ? 'Ce trajet' : 'Un lot'];
+
+const MV = {
+  alerte: () => { const c = CAT[SEC()];
+    return '<div class="card stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><ul class="chain">' + CHAIN.map((p, i) => '<li><span class="avatar ' + (i ? 'off' : 'own') + '">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (i ? 'après ' + i * 10 + ' min sans réponse' : 'tout de suite') + '</div></div></li>').join('') + '</ul></div>'
+      + '<div class="grid-2">' + kpi('Réaction médiane', '7 min') + kpi('Alertes prises en charge', '100 %') + '</div>'
+      + '<div class="card">' + kv('Plage surveillée', esc(c.th)) + kv('Tolérance pendant', esc(pf().hl ? pf().hl.toLowerCase() : c.hl)) + kv('Langues', 'darija, français, anglais') + '</div>'
+      + '<button class="btn btn-accent btn-lg" data-a="tryinc:temp">' + ic('bell', 'ic-s') + 'Tester une alerte maintenant</button>'; },
+  courant: () => { const pw = S.inc === 'power' && isOpen() && !S.fixed, mu = S.inc === 'mute' && isOpen() && !S.fixed;
+    return '<div class="boxcard' + (pw || mu ? ' hot' : '') + '"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">Boîtier ATL-0141</div><b style="font-size:20px">' + (pw ? 'Sur batterie' : mu ? 'Aucun signal' : 'Tout fonctionne') + '</b></span>' + ic('battery') + '</div>'
+      + '<div class="batt"><div style="width:' + (pw ? 86 : 100) + '%"></div></div><div class="t-xs" style="opacity:.8">' + (pw ? 'Batterie 86 % · encore environ 41 h' : 'Batterie 100 % · autonomie 48 h') + '</div></div>'
+      + '<div class="card">' + kv('Courant secteur', pw ? 'Coupé depuis 21:02' : 'OK', pw) + kv('Réseau GSM', mu ? 'Perdu' : '4 barres', mu) + kv('Dernier signal', mu ? 'il y a 15 min' : 'il y a 1 min', mu) + kv('SMS de secours', 'Actif') + '</div>'
+      + '<div class="callout">Le boîtier envoie un signal chaque minute. Si Raqibe ne reçoit rien pendant 15 min, il prévient comme pour une alerte.</div>'
+      + '<div class="grid-2"><button class="btn btn-secondary" data-a="tryinc:power">Simuler une coupure</button><button class="btn btn-secondary" data-a="tryinc:mute">Simuler un boîtier muet</button></div>'; },
+  energie: () => { const days = [31, 33, 32, 36, 38, 37, 39], base = 30, mx = 42; const left = enLeft();
+    return '<div class="kpi acc" style="padding:18px"><div class="t-xs" style="opacity:.8">Ce que votre froid coûte en trop</div><b style="font-size:34px">' + left + ' DH<small style="font-size:15px;font-weight:500"> / mois</small></b><div class="t-xs" style="opacity:.85">' + (left ? 'Consommation +23 % au-dessus de la normale pour ' + esc((pf().equip || '').split(',')[0]) : 'Excès supprimé : bravo') + '</div></div>'
+      + '<div class="card"><div class="row" style="margin-bottom:8px"><b class="grow t-sm">kWh par jour</b><span class="legend"><i class="lg-n"></i>normale<i class="lg-x"></i>excès</span></div><div class="bars">'
+      + days.map((d, i) => '<div class="bcol"><div class="bstack" style="height:' + (d / mx * 100).toFixed(0) + '%"><div class="bx" style="height:' + ((d - base) / d * 100).toFixed(0) + '%"></div></div><span>' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'][i] + '</span></div>').join('') + '<div class="bline" style="bottom:calc(18px + ' + (base / mx * 100 * 0.86).toFixed(0) + '%)"></div></div></div>'
+      + '<div class="card">' + kv('Ouvertures de porte par jour', '47 (normale : 30)', true) + kv('Durée des cycles du compresseur', '+18 %', true) + kv('Dernier dégivrage', 'il y a 21 jours') + '</div>'
+      + '<div class="eyebrow">Gestes proposés · cochez ce qui est fait</div><div class="card" style="padding:4px 12px">'
+      + EN_ACT.map((x, i) => '<button class="checkrow" data-a="en:' + i + '"><span class="box' + (S.en.includes(i) ? ' on' : '') + '">' + (S.en.includes(i) ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm grow" style="text-align:left">' + x[0] + '</span><b class="t-sm">−' + x[1] + ' DH</b></button>').join('') + '</div>'
+      + '<p class="t-xs faint" style="margin:0">Montants estimés pour le pilote (prix du kWh ≈ 1,2 DH).</p>'; },
+  maintenance: () => {
+    return '<div class="card stack-s"><div class="row"><b class="grow">Santé du compresseur</b><span class="badge b-warn">À surveiller</span></div><div class="health"><div style="width:62%"></div><span style="left:62%">62</span></div><div class="row t-xs faint"><span class="grow">0 · panne</span><span>100 · neuf</span></div></div>'
+      + '<div class="card stack-s"><div class="eyebrow">Ce que Raqibe a repéré</div>'
+      + '<div class="sig">' + ic('pulse', 'ic-s') + '<span>Le compresseur tourne <b>12 % plus souvent</b> qu\'il y a un mois.</span></div>'
+      + '<div class="sig">' + ic('clock', 'ic-s') + '<span>Les cycles sont plus courts depuis <b>9 jours</b>.</span></div>'
+      + '<div class="sig">' + ic('warn', 'ic-s') + '<span>Panne probable sous <b>3 à 6 semaines</b> si rien n\'est fait (estimation).</span></div></div>'
+      + '<div class="grid-2"><div class="kpi"><div class="t-xs faint">Visite préventive</div><b>≈ 400 DH</b></div><div class="kpi hotk"><div class="t-xs">Panne + pertes</div><b>≈ 6 000 DH</b></div></div>'
+      + (S.visit !== null ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Visite réservée</b><div class="t-sm muted">' + SLOTS2[S.visit] + ' · Hamid, frigoriste</div></div></div><button class="btn btn-ghost btn-block" data-a="visit:-1">Annuler la visite</button>'
+        : '<div class="eyebrow">Réserver une visite du frigoriste</div><div class="stack-s">' + SLOTS2.map((s, i) => '<button class="seg" style="text-align:left" data-a="visit:' + i + '">' + s + '</button>').join('') + '</div>')
+      + '<p class="t-xs faint" style="margin:0">Montants indicatifs, à confirmer pendant le pilote.</p>'; },
+  conformite: () => { const k = SEC(), PERS = PERSF();
+    const doc = { lait: 'Rapport laiterie / ONSSA', resto: 'Registre HACCP des températures', pharma: 'Relevé 2–8 °C pour l\'inspection', commerce: 'Registre ONSSA de la chaîne du froid', entrepot: 'Certificat de température export', camion: 'Bon de livraison avec courbe' }[k];
+    return '<div class="card stack-s"><div class="eyebrow">Document</div><b>' + doc + '</b>'
+      + ['Relevés toutes les 5 minutes, sans trou', 'Incidents, causes et qui a réagi', 'Signature horodatée de chaque relevé', 'QR code pour vérifier sans compte Raqibe'].map((x) => '<div class="sig">' + ic('tick', 'ic-s') + '<span>' + x + '</span></div>').join('') + '</div>'
+      + '<div class="grid-3">' + PERS.map((p, i) => '<button class="seg' + (S.per === i ? ' on' : '') + '" data-a="per:' + i + '">' + p + '</button>').join('') + '</div>'
+      + (S.gen ? '<div class="repcard"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">ATL-R-2612-' + (41 + S.per) + '</div><b>' + doc + '</b><div class="t-xs" style="opacity:.8">' + esc(pf().company) + ' · ' + PERS[S.per].toLowerCase() + '</div></span><span class="qr">' + qr() + '</span></div>'
+        + '<div class="row" style="gap:16px;margin-top:12px"><div><div class="t-xs" style="opacity:.75">Dans la plage</div><b style="font-size:22px">99,6 %</b></div><div><div class="t-xs" style="opacity:.75">Incidents</div><b style="font-size:22px">' + (2 + S.done.inc) + '</b></div><div><div class="t-xs" style="opacity:.75">Empreinte</div><b class="mono">9f3a…c21e</b></div></div></div>'
+        + '<button class="btn btn-primary btn-lg" data-a="share:rapport">' + ic('share', 'ic-s') + 'Partager le rapport</button>'
+        : '<button class="btn btn-accent btn-lg" data-a="gen">' + ic('doc', 'ic-s') + 'Générer le rapport</button>')
+      + '<p class="t-xs faint" style="margin:0">Remplace le relevé à la main. Prototype : le PDF signé sera produit par le serveur.</p>'; },
+  preuve: () => { const x = sx(), e = [['21:00', 'Écart détecté · 8,6 °C', 'hot'], ['21:00', 'Appel et SMS à Ahmed (gérant)', ''], ['21:04', 'Ahmed tape 1 : « j\'y vais »', ''], ['21:31', 'Température revenue · 3,4 °C', ''], ['21:35', 'Fermé · cause : porte mal fermée', '']];
+    return '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Dernier incident · chronologie signée</div><ul class="tl">' + e.map((r) => '<li class="' + r[2] + '"><span class="tm">' + r[0] + '</span><span class="grow">' + r[1] + '</span>' + ic('lock', 'ic-s') + '</li>').join('') + '</ul></div>'
+      + '<div class="callout">Un relevé signé ne peut plus être modifié, ni par vous, ni par Raqibe. C\'est ce qui en fait une preuve pour ' + x.proof + ' ou pour l\'assureur.</div>'
+      + '<div class="grid-2"><button class="btn btn-primary" data-a="share:assureur">Envoyer à l\'assureur</button><button class="btn btn-secondary" data-a="share:client">Envoyer au client</button></div>'; },
+  porte: () => { const k = SEC(), pr = PROC[k];
+    const ticks = [6, 7.5, 9, 9.3, 11, 12.2, 12.5, 13, 15, 18.5, 19, 20, 21.4, 22];
+    return '<div class="card stack-s"><div class="row"><b class="grow">Porte aujourd\'hui</b><span class="badge b-warn">2 ouvertures longues</span></div><div class="dline">' + ticks.map((t) => '<i style="left:' + (t / 24 * 100).toFixed(1) + '%"></i>').join('') + '<i class="long" style="left:' + (12.5 / 24 * 100).toFixed(1) + '%"></i><i class="long" style="left:' + (21.4 / 24 * 100).toFixed(1) + '%"></i></div><div class="row t-xs faint"><span class="grow">0 h</span><span class="grow" style="text-align:center">12 h</span><span>24 h</span></div>'
+      + kv('Ouvertures', '47') + kv('La plus longue', '6 min à 21:24', true) + kv('Alerte si ouverte plus de', '5 min') + '</div>'
+      + '<div class="eyebrow">Procédure en cas d\'alerte · ' + (S.proc.length) + '/' + pr.length + '</div><div class="card" style="padding:4px 12px">'
+      + pr.map((x, i) => '<button class="checkrow" data-a="proc:' + i + '"><span class="box' + (S.proc.includes(i) ? ' on' : '') + '">' + (S.proc.includes(i) ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm" style="text-align:left">' + x + '</span></button>').join('') + '</div>'
+      + '<p class="t-xs faint" style="margin:0">Chaque case cochée est signée avec le nom et l\'heure : on sait qui a fait quoi.</p>'; },
+  qualite: () => {
+    return '<div class="card stack-s"><div class="row"><b class="grow">Conservation restante · lot L-1207</b><span class="badge b-warn">Estimation</span></div><div class="health"><div style="width:' + (9 / 14 * 100).toFixed(0) + '%"></div><span style="left:' + (9 / 14 * 100).toFixed(0) + '%">9 j</span></div><div class="t-xs faint">Au lieu de 14 jours attendus pour ce produit.</div></div>'
+      + '<div class="mgrid" style="margin:0">' + mcard('drop', 'Humidité', '92 %', false) + mcard('leaf', 'Éthylène', '0,4 ppm ↑', true) + mcard('pulse', 'CO₂', '0,6 %', false) + mcard('thermo', 'Température', '1,8 °C', false) + '</div>'
+      + '<div class="callout"><b style="color:var(--ink)">Conseil :</b> ventiler la chambre 2 et sortir en priorité le lot L-1207. Séparer les produits qui dégagent de l\'éthylène (tomates, pommes).</div>'
+      + '<p class="t-xs faint" style="margin:0">Capteurs d\'humidité, d\'éthylène et de CO₂ en option.</p>'; },
+  trajet: () => { const stops = [['Dépôt · Casablanca', '05:10', '2,1 °C', ''], ['Client 1 · Settat', '06:40', '7,1 °C · porte 14 min', 'hot'], ['Client 2 · Khouribga', '08:05', '3,0 °C', ''], ['Client 3 · Béni Mellal', '09:50', 'en route', 'next']];
+    return '<div class="card"><div class="row" style="margin-bottom:10px"><b class="grow">Tournée du jour · camion 12-A-4567</b><span class="badge ' + (S.dispatched ? 'b-ok' : 'b-alert') + '">' + (S.dispatched ? 'Litige évité' : '1 écart') + '</span></div>'
+      + '<svg class="routemap" viewBox="0 0 320 120" aria-hidden="true"><path d="M20 95C70 90 80 40 130 45S200 95 240 70 290 30 300 25" fill="none" stroke="#C9D2E3" stroke-width="6" stroke-linecap="round"/><path d="M20 95C70 90 80 40 130 45S200 95 240 70" fill="none" stroke="#142950" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="95" r="7" fill="#142950"/><circle cx="130" cy="45" r="9" fill="#E63C0D" stroke="#fff" stroke-width="3"/><circle cx="240" cy="70" r="7" fill="#142950"/><circle cx="300" cy="25" r="7" fill="#fff" stroke="#B9BEC8" stroke-width="3"/></svg>'
+      + '<ul class="tl">' + stops.map((s) => '<li class="' + s[3] + '"><span class="tm">' + s[1] + '</span><span class="grow"><b class="t-sm">' + s[0] + '</b><br><span class="t-xs muted">' + s[2] + '</span></span></li>').join('') + '</ul></div>'
+      + '<div class="callout">L\'écart a eu lieu chez le client 1, porte ouverte pendant le déchargement. La preuve montre que la marchandise des clients 2 et 3 est restée dans la plage.</div>'
+      + (S.dispatched ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Suivi partagé</b><div class="t-sm muted">L\'expéditeur et les 3 clients ont reçu la courbe signée.</div></div></div>'
+        : '<button class="btn btn-primary btn-lg" data-a="dispatch">' + ic('share', 'ic-s') + 'Partager le suivi avec les clients</button>'); }
+};
+const qr = () => { let s = '<svg viewBox="0 0 21 21" width="56" height="56"><rect width="21" height="21" fill="#fff"/>'; const r = (x, y, w, h) => { s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#142950"/>'; };
+  [[0, 0], [14, 0], [0, 14]].forEach(([x, y]) => { r(x, y, 7, 7); s += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/>'; r(x + 2, y + 2, 3, 3); });
+  for (let i = 0; i < 90; i++) { const x = (i * 7 + 3) % 21, y = (i * 11 + 5) % 21; if ((x > 7 || y > 7) && (x < 14 || y > 7) && (x > 7 || y < 14)) r(x, y, 1, 1); }
+  return s + '<rect x="15" y="15" width="3" height="3" fill="#E63C0D"/></svg>'; };
+V.mod = () => { const k = MODS[S.mod] ? S.mod : 'alerte'; return '<div class="stack">' + modHead(k) + MV[k]() + '</div>'; };
+const solAct = (k, v, w) => {
+  if (k === 'go' && v === 'mod') { stopSpeak(); set({ g: 'mod', mod: w, gen: false }); window.scrollTo(0, 0); return true; }
+  if (k === 'tryinc') { startInc(v); set({ g: 'alert' }); window.scrollTo(0, 0); return true; }
+  if (k === 'en') { const i = +v; set({ en: S.en.includes(i) ? S.en.filter((x) => x !== i) : S.en.concat(i) }); return true; }
+  if (k === 'proc') { const i = +v; set({ proc: S.proc.includes(i) ? S.proc.filter((x) => x !== i) : S.proc.concat(i) }); return true; }
+  if (k === 'visit') { if (+v < 0) { set({ visit: null }); toast('Visite annulée.'); } else { set({ visit: +v }); toast('Visite réservée : ' + SLOTS2[+v] + '. Hamid est prévenu.'); } return true; }
+  if (k === 'per') { set({ per: +v, gen: false }); return true; }
+  if (k === 'gen') { set({ gen: true }); toast('Rapport généré et signé.'); return true; }
+  if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi signé envoyé à l\'expéditeur et aux clients.'); return true; }
+  if (k === 'share') { const who = { rapport: 'Lien du rapport prêt à partager.', assureur: 'Dossier de preuve envoyé à l\'assureur.', client: 'Preuve envoyée au client.' }[v] || 'Partagé.';
+    if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Raqibe', text: 'Rapport de conformité Raqibe (prototype)' }).catch(() => {}); } toast(who); return true; }
+  if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Raqibe', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
+    Object.assign(S.profile, { company: DN[0], site: DN[1], cat: v, catLabel: c.label, th: c.th, hl: c.hl, hours: c.hp, equip: '1 × ' + c.eq[0], offer: v === 'lait' ? S.profile.offer : 'Prédiction' }); store.set('profile', S.profile); Object.assign(S, fresh(), { proc: [], en: [], visit: null, gen: false, dispatched: false }); set({ sheet: false, g: 'sol' }); toast('Démo : ' + c.label + '.'); return true; }
+  return false;
+};
+
+/* ===== v4 : l'IA visible + assistant ===== */
+Object.assign(P, {
+  ai: '<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  send: '<path d="M4 12 20 4l-6 16-3-7z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
+});
+NAVL.fr = ['Accueil', 'Alertes', 'IA', 'Assistant', 'Rapport']; NAVL.en = ['Home', 'Alerts', 'AI', 'Assistant', 'Report'];
+NAVL.lat = ['L-bdya', 'Tanbihat', 'IA', 'Mosa3id', 'Taqrir']; NAVL.ar = ['البداية', 'التنبيهات', 'الذكاء', 'المساعد', 'التقرير'];
+Object.assign(S, { chat: [], draft: '', busy: false, aiw: false, why: null, aiMode: null });
+let SAMPLE = null;
+try { if (window.claude && window.claude.use) window.claude.use('sample').then((s) => { SAMPLE = s; S.aiMode = s ? 'claude' : 'demo'; if (S.g === 'chat') render(); }).catch(() => { S.aiMode = 'demo'; }); else S.aiMode = 'demo'; } catch (e) { S.aiMode = 'demo'; }
+
+/* ce que l'IA a trouvé, par métier */
+const AI = {
+  lait: { fa: [['18:05', 'Lait tiède de la collecte : 9 °C pendant 20 min', 'La courbe de refroidissement est normale pour une collecte.'], ['03:00', 'Dégivrage automatique : 5 °C pendant 12 min', 'Cycle de dégivrage reconnu, il revient tout seul.'], ['Mardi 07:40', 'Couvercle ouvert pendant le versement', 'Ouverture habituelle du matin.']],
+    extra: ['Refroidissement après la collecte', 'Le lait de 18 h atteint 4 °C en 3 h 05 (objectif : moins de 3 h). L\'IA attribue le retard au compresseur fatigué.'], q: 'Le lait de la collecte de 18 h est-il bien refroidi ?' },
+  resto: { fa: [['12:30', 'Porte ouverte 4 min pendant le service', 'Ouvertures fréquentes normales aux heures de service.'], ['03:00', 'Dégivrage automatique : 6 °C pendant 10 min', 'Cycle de dégivrage reconnu.'], ['Mardi 09:15', 'Livraison du poissonnier : 7 °C pendant 15 min', 'Livraison reconnue, la chambre revient en 20 min.']],
+    extra: ['Prêt pour un contrôle d\'hygiène', '30 jours de relevés sans trou, 2 incidents fermés avec leur cause. Point faible : 2 ouvertures de plus de 5 min hier soir.'], q: 'Suis-je prêt pour un contrôle HACCP ?' },
+  pharma: { fa: [['10:15', 'Réassort du grossiste : porte ouverte 3 min', 'Ouverture de réassort habituelle, la température est restée sous 8 °C.'], ['03:00', 'Dégivrage : 7,2 °C pendant 6 min', 'Reste dans la plage 2 à 8 °C.'], ['Lundi 19:50', 'Coupure de 40 s', 'Trop courte pour réchauffer le frigo.']],
+    extra: ['Vaccins et insuline', 'Aucune sortie de la plage 2 à 8 °C depuis 30 jours. Le frigo est domestique : sa température varie 2 fois plus qu\'un frigo médical.'], q: 'Mes vaccins sont-ils restés entre 2 et 8 °C ?' },
+  commerce: { fa: [['06:30', 'Réapprovisionnement de la vitrine', 'Ouverture longue habituelle avant l\'ouverture du magasin.'], ['03:00', 'Dégivrage du congélateur : −12 °C pendant 15 min', 'Cycle reconnu.'], ['Samedi 18:10', 'Forte affluence : vitrine à 5 °C', 'Pic de clients habituel le samedi.']],
+    extra: ['Vitrine qui consomme trop', 'La vitrine n° 2 consomme 31 % de plus que la n° 1, à produits égaux. Cause probable : rideau de nuit pas baissé.'], q: 'Quelle vitrine consomme trop ?' },
+  entrepot: { fa: [['07:00', 'Chargement d\'un camion : porte du quai 9 min', 'Chargement reconnu, la chambre revient en 25 min.'], ['03:00', 'Dégivrage : 4 °C pendant 10 min', 'Cycle reconnu.'], ['Hier 15:20', 'Entrée d\'un lot chaud du champ', 'Pré-refroidissement normal d\'un nouveau lot.']],
+    extra: ['Conservation du lot L-1207', 'L\'éthylène monte depuis 2 jours : conservation estimée à 9 jours au lieu de 14. À sortir en premier.'], q: 'Quel lot sortir en premier ?' },
+  camion: { fa: [['06:40', 'Porte ouverte au client 1', 'Livraison prévue : alerte seulement au-delà de 10 min.'], ['08:05', 'Porte ouverte au client 2 : 4 min', 'Livraison normale.'], ['05:10', 'Chargement au dépôt', 'Chargement reconnu.']],
+    extra: ['Écart sur la tournée', 'L\'écart de 7,1 °C a eu lieu chez le client 1 (porte ouverte 14 min). Les clients 2 et 3 sont restés dans la plage.'], q: 'Où a eu lieu l\'écart de ce matin ?' }
+};
+const aiS = () => AI[SEC()];
+const FC = () => { const red = isOpen() && !S.fixed, g = RG[SEC()];
+  const past = red ? [3.3, 3.4, 3.6, 4.1, 5.0, 6.2, 7.4, 8.6] : [3.2, 3.3, 3.3, 3.4, 3.6, 3.7, 3.9, 4.0];
+  const fut = red ? [9.2, 9.6, 9.9, 10.1] : [4.2, 4.5, 4.9, 5.3];
+  return { past, fut, hi: g[1], lo: g[0], red, cross: red ? null : '21:40', conf: 82 }; };
+const fchart = () => { const f = FC(), W = 320, H = 130, mn = 0, mx = f.red ? 12 : 7, n = f.past.length + f.fut.length - 1, X = (i) => 8 + i / n * (W - 16), Y = (v) => H - 14 - (v - mn) / (mx - mn) * (H - 24);
+  const pd = f.past.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  const k = f.past.length - 1, fd = 'M' + X(k).toFixed(1) + ' ' + Y(f.past[k]).toFixed(1) + f.fut.map((v, i) => 'L' + X(k + 1 + i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  const band = 'M' + X(k) + ' ' + Y(f.past[k]) + f.fut.map((v, i) => 'L' + X(k + 1 + i).toFixed(1) + ' ' + Y(v + 0.5 + i * 0.35).toFixed(1)).join('') + f.fut.map((v, i) => i).reverse().map((i) => 'L' + X(k + 1 + i).toFixed(1) + ' ' + Y(f.fut[i] - 0.5 - i * 0.35).toFixed(1)).join('') + 'Z';
+  let s = '<svg class="fchart" viewBox="0 0 320 130" aria-hidden="true"><rect x="8" y="' + Y(f.hi).toFixed(1) + '" width="304" height="' + (Y(f.lo) - Y(f.hi)).toFixed(1) + '" fill="rgba(185,190,200,.22)" rx="4"/>'
+    + '<line x1="8" x2="312" y1="' + Y(f.hi).toFixed(1) + '" y2="' + Y(f.hi).toFixed(1) + '" stroke="#E63C0D" stroke-width="1.5" stroke-dasharray="3 3"/>'
+    + '<line x1="' + X(k) + '" x2="' + X(k) + '" y1="6" y2="' + (H - 14) + '" stroke="#B9BEC8" stroke-width="1"/>'
+    + '<path d="' + band + '" fill="rgba(230,60,13,.12)"/><path d="' + pd + '" fill="none" stroke="#142950" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<path d="' + fd + '" fill="none" stroke="#E63C0D" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>'
+    + '<circle cx="' + X(k) + '" cy="' + Y(f.past[k]).toFixed(1) + '" r="5" fill="#142950" stroke="#fff" stroke-width="2"/>';
+  if (!f.red) { const ci = f.fut.findIndex((v) => v > f.hi); if (ci >= 0) s += '<circle cx="' + X(k + 1 + ci).toFixed(1) + '" cy="' + Y(f.fut[ci]).toFixed(1) + '" r="6" fill="#E63C0D" stroke="#fff" stroke-width="2"/>'; }
+  s += '<text x="10" y="' + (H - 2) + '" font-size="10" fill="#6B7385">−90 min</text><text x="' + (X(k) - 18) + '" y="' + (H - 2) + '" font-size="10" fill="#142950" font-weight="600">maintenant</text><text x="282" y="' + (H - 2) + '" font-size="10" fill="#E63C0D">+60 min</text></svg>';
+  return s; };
+const contrib = (l, v, hot) => '<div class="ctb"><div class="row t-sm"><span class="grow">' + l + '</span><b' + (hot ? ' style="color:var(--verm-700)"' : '') + '>' + v + '</b></div><div class="cbar"><div class="' + (hot ? 'hot' : '') + '" style="width:' + parseInt(v.replace(/[^0-9]/g, ''), 10) * 3 + '%"></div></div></div>';
+const askBtn = (q) => '<button class="askai" data-a="ask:' + encodeURIComponent(q) + '">' + ic('chat', 'ic-s') + 'Demander à l\'assistant</button>';
+const aiCard = (icn, tag, title, body) => '<div class="aicard"><div class="row" style="gap:10px;margin-bottom:10px"><span class="mtile" style="width:36px;height:36px;border-radius:11px">' + ic(icn, 'ic-s') + '</span><div class="grow"><div class="aitag">' + esc(tag) + '</div><b>' + esc(title) + '</b></div></div>' + body + '</div>';
+
+/**
+ * Bandeau de maturite. Son texte vient de MATURITE_IA (src/config.js), pas
+ * d'une phrase recopiee : le brief interdit de laisser croire a un modele
+ * entraine, et un texte en dur finirait par mentir le jour ou le modele
+ * existera vraiment.
+ */
+const bandeauMaturite = () => '<div class="trl"><b>Honnêteté pour le pilote :</b> aujourd\'hui, '
+  + esc(MATURITE_IA.aujourdhui) + ' (TRL ' + esc(MATURITE_IA.trl) + '). '
+  + (MATURITE_IA.modeleEntraine
+    ? 'Un modèle appris est en service.'
+    : 'Aucun modèle n\'est encore entraîné : ' + esc(MATURITE_IA.plusTard) + '.')
+  + ' Données de démonstration.</div>';
+V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
+  let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Raqibe IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
+    + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>';
+  h += aiCard('pulse', 'Prévision · 60 prochaines minutes', f.red ? 'La température continue de monter' : 'Dépassement prévu vers ' + f.cross, fchart()
+    + '<p class="t-sm" style="margin:8px 0 0">' + (f.red ? 'Sans action, l\'IA prévoit plus de 10 °C dans 45 min. L\'alerte est déjà envoyée.' : 'La courbe monte plus vite que d\'habitude à cette heure. Raqibe peut prévenir <b>25 min avant</b> que la température sorte de la plage. Confiance : ' + f.conf + ' %.') + '</p>'
+    + (f.red ? '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="go:alert">Voir l\'alerte</button>' : S.aiw ? '<div class="badge b-ok" style="margin-top:10px">Ahmed prévenu à 21:15, 25 min avant</div>' : '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="aiwarn">Prévenir avant le dépassement</button>') + askBtn('Comment l\'IA sait que la température va dépasser ?'));
+  h += aiCard('wrench', 'Détection d\'anomalies · compresseur', 'Santé 62 / 100 : à surveiller', '<div class="health" style="margin-top:22px"><span style="left:62%">62</span></div><div class="t-xs faint" style="margin:6px 0 10px">Ce qui fait baisser le score :</div>'
+    + contrib('Démarrages par heure', '+12 %', true) + contrib('Temps pour refroidir', '+18 %', true) + contrib('Courant au démarrage', '+9 %', false)
+    + '<p class="t-sm" style="margin:8px 0 0">Panne probable sous 3 à 6 semaines si rien n\'est fait. Une visite préventive coûte environ 400 DH.</p>'
+    + (S.visit !== null ? '<div class="badge b-ok" style="margin-top:10px">Visite réservée : ' + SLOTS2[S.visit] + '</div>' : '<button class="btn btn-primary btn-block" style="margin-top:10px" data-a="visit:0">Réserver une visite préventive</button>') + askBtn('Pourquoi mon compresseur est à 62 sur 100 ?'));
+  h += aiCard('shield', 'Moins de fausses alertes', fa + ' alertes évitées cette semaine', '<p class="t-sm muted" style="margin:0 0 8px">Une règle fixe aurait sonné. L\'IA a reconnu un moment normal de votre activité :</p><ul class="tl">'
+    + a.fa.map((x) => '<li><span class="tm">' + x[0] + '</span><span class="grow"><b class="t-sm">' + x[1] + '</b><br><span class="t-xs muted">' + x[2] + '</span></span></li>').join('') + '</ul>' + askBtn('Quelles fausses alertes l\'IA a évitées cette semaine ?'));
+  h += aiCard('bolt', 'Comparaison avec 12 équipements semblables', 'Consommation +23 % : ' + enLeft() + ' DH / mois', '<div class="t-xs faint" style="margin-bottom:6px">Cause probable selon l\'IA :</div>'
+    + contrib('Joint de porte usé', '64 %', true) + contrib('Dégivrage en retard', '22 %', false) + contrib('Trop d\'ouvertures', '14 %', false) + askBtn('Combien je perds en électricité, et pourquoi ?'));
+  h += aiCard('ai', 'Analyse de votre métier', a.extra[0], '<p class="t-sm" style="margin:0">' + a.extra[1] + '</p>' + askBtn(a.q));
+  h += bandeauMaturite() + '</div>';
+  return h; };
+
+/* ----- assistant ----- */
+const QS = () => [aiS().q, 'Pourquoi mon compresseur est à 62 sur 100 ?', 'Qui est prévenu si ça chauffe la nuit ?', 'Combien coûte Raqibe pour moi ?', 'Qu\'est-ce que l\'IA a évité cette semaine ?'];
+const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+V.chat = () => { const k = SEC();
+  let h = '<div class="chatwrap"><div class="chathead"><span class="mtile" style="width:40px;height:40px;border-radius:12px">' + ic('ai', 'ic-s') + '</span><div class="grow"><b>Assistant Raqibe</b><div class="t-xs muted">Connaît ' + esc(pf().company) + ' · ' + esc(CAT[k].label.toLowerCase()) + ' · 30 jours de relevés</div></div>'
+    + '<span class="badge ' + (S.aiMode === 'claude' ? 'b-ok' : 'b-warn') + '">' + (S.aiMode === 'claude' ? 'IA en direct' : 'démo') + '</span></div><div class="chatlog" id="chatlog">';
+  if (!S.chat.length) h += '<div class="bub a">Bonjour ' + esc((S.profile && S.profile.first) || '') + '. Je connais vos équipements, vos alertes, votre consommation et vos rapports. Posez votre question en darija, en français ou en anglais.</div>'
+    + '<div class="sugg">' + QS().map((q) => '<button class="chipd" data-a="ask:' + encodeURIComponent(q) + '">' + esc(q) + '</button>').join('') + '</div>';
+  h += S.chat.map((m) => '<div class="bub ' + m.r + '"' + (m.r === 'a' && /[؀-ۿ]/.test(m.t) ? ' dir="auto"' : '') + '>' + (m.t ? md(m.t) : '<span class="dots"><i></i><i></i><i></i></span>') + '</div>').join('');
+  if (S.chat.length && !S.busy) h += '<div class="sugg">' + QS().filter((q) => !S.chat.some((m) => m.t === q)).slice(0, 3).map((q) => '<button class="chipd" data-a="ask:' + encodeURIComponent(q) + '">' + esc(q) + '</button>').join('') + '</div>';
+  h += '</div><form class="chatbar" id="chatform"><input id="chatin" class="inp" placeholder="Votre question…" autocomplete="off" value="' + esc(S.draft) + '"' + (S.busy ? ' disabled' : '') + '><button class="sendbtn" type="submit" aria-label="Envoyer"' + (S.busy ? ' disabled' : '') + '>' + ic('send', 'ic-s') + '</button></form></div>';
+  return h; };
+const ctxData = () => { const k = SEC(), f = FC(), a = aiS();
+  return { client: { entreprise: pf().company, site: pf().site, ville: pf().city || '', metier: CAT[k].label, equipements: pf().equip, plage: RG[k][0] + ' à ' + RG[k][1] + ' °C', horaires: pf().hl + ' : ' + pf().hours, offre: pf().offer },
+    contacts_dans_l_ordre: CHAIN.map((p) => NAME[p]), escalade: 'appel vocal + SMS ; sans réponse en 10 min, la personne suivante ; réponse 1 = j\'y vais, 2 = je ne peux pas ; relance après 30 min si pas réglé',
+    temperature_actuelle: f.red ? VALS[S.inc] + ' °C, incident ouvert : ' + cur().title : '3,4 °C, normal',
+    ia: { prevision: f.red ? 'plus de 10 °C dans 45 min sans action' : 'dépassement prévu vers 21:40, confiance 82 %, prévenir 25 min avant',
+      sante_compresseur: '62/100 ; démarrages par heure +12 %, temps pour refroidir +18 %, courant au démarrage +9 % ; panne probable sous 3 à 6 semaines ; visite préventive ≈ 400 DH contre ≈ 6 000 DH pour une panne avec pertes' + (S.visit !== null ? ' ; visite réservée ' + SLOTS2[S.visit] : ''),
+      fausses_alertes_evitees: a.fa.map((x) => x[0] + ' ' + x[1] + ' (' + x[2] + ')'), energie: '+23 % par rapport à 12 équipements semblables, ' + enLeft() + ' DH/mois en trop ; causes probables : joint usé 64 %, dégivrage en retard 22 %, ouvertures 14 %',
+      analyse_metier: a.extra[0] + ' : ' + a.extra[1], maturite: 'règles + détection d\'anomalies aujourd\'hui (TRL 4-5), prédiction fine après 6 à 12 mois de données' },
+    historique: { incidents_ce_mois: 2 + S.done.inc, reaction_mediane: '7 min', conformite: '99,6 % du temps dans la plage', rapport: 'rapport signé avec QR code dans l\'onglet Rapport' },
+    service_raqibe: { promesse: 'surveiller, prévenir, agir, prouver', boitier: 'sondes + capteur de porte + courant, batterie 48 h, GSM et SMS de secours', prix_hypotheses_pilote: 'Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, pose 300 DH, engagement 24 mois ; pour le lait la laiterie peut payer (offre Réseau)', langues: 'darija, français, anglais' } }; };
+/**
+ * Reponses hors ligne, quand aucun modele n'est joignable.
+ *
+ * Elles se construisent a partir du contexte reel (DataService + src/ai/),
+ * jamais de chiffres recopies : avant, ce repli repondait « 23 %, 184 DH »
+ * alors que le calcul donnait tout autre chose, et le client n'avait aucun
+ * moyen de savoir lequel croire.
+ *
+ * @param {string} q
+ * @param {object} d - contexte, tel que contexteAssistant() le rend
+ */
+const faq = (q, d) => {
+  const t = (q || '').toLowerCase();
+  const a = aiS();
+  if (a.q.toLowerCase() === t) return a.extra[1];
+  const ia = d.ia || {}, hist = d.historique || {}, cli = d.client || {};
+
+  if (/compress|panne|sant/.test(t)) {
+    const f = (ia.facteursSante || []).join(', ');
+    return 'Santé du compresseur : **' + (ia.santeCompresseur || INCONNU_UI) + '**.'
+      + (f ? ' Ce qui a bougé par rapport à ses premières semaines : ' + f + '.' : '')
+      + ' Une visite préventive coûte moins cher qu\'une panne avec pertes.';
+  }
+  if (/consomm|énergie|energie|électric|electric|facture|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) {
+    const c = (ia.causesEnergie || []).join(', ');
+    return 'Électricité : **' + (ia.energie || INCONNU_UI) + '**.'
+      + (c ? ' Causes probables : ' + c + '.' : '');
+  }
+  if (/fausse|évit|evit|alarme/.test(t)) {
+    const m = (ia.motifsEvitees || []).join(', ');
+    return 'Fausses alertes évitées : **' + (ia.faussesAlertesEvitees ?? INCONNU_UI) + '**.'
+      + (m ? ' Motifs reconnus : ' + m + '.' : '');
+  }
+  if (/prévi|previ|dépass|depass|futur/.test(t)) {
+    return 'Prévision : **' + (ia.prevision || INCONNU_UI) + '**. '
+      + 'La confiance vient de l\'erreur mesurée sur les sept derniers jours.';
+  }
+  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) {
+    const o = (d.equipe && d.equipe.ordreDAppel) || [];
+    return o.length
+      ? 'Dans l\'ordre : ' + o.join(', puis ') + '. Relance après '
+        + d.equipe.relanceMin + ' min sans réponse.'
+      : INCONNU_UI + ' pour la chaîne d\'appel.';
+  }
+  if (/prix|coût|cout|offre|abonnement|payer/.test(t)) {
+    const o = d.offre || {};
+    return 'Prix **en hypothèse** pour le pilote : ' + (o.plans || []).join(', ')
+      + ', pose ' + (o.poseUnique || INCONNU_UI) + ', engagement ' + (o.engagement || INCONNU_UI) + '.';
+  }
+  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|conformit/.test(t)) {
+    return 'Sur la période : **' + (hist.conformiteBrutePct ?? INCONNU_UI) + ' %** du temps dans la plage, '
+      + '**' + (hist.conformiteHorsEvenementsPct ?? INCONNU_UI) + ' %** hors évènements reconnus '
+      + '(collecte, dégivrage, livraison). ' + (hist.incidentsSurLaPeriode ?? INCONNU_UI)
+      + ' incidents. Le rapport signé est dans l\'onglet Rapport.';
+  }
+  if (/durée de vie|duree de vie|fraîch|fraich|périm|perim/.test(t)) {
+    return ia.dureeDeVie || INCONNU_UI;
+  }
+  if (/ia|intelligence/.test(t)) {
+    return 'L\'IA de Raqibe fait quatre choses : prévoir la température de l\'heure qui vient, '
+      + 'noter la santé du compresseur, écarter les fausses alertes, et chiffrer l\'électricité en trop. '
+      + (ia.maturite || '');
+  }
+  return 'Je peux répondre sur votre site (' + (cli.equipements || []).join(', ')
+    + ', plage ' + (cli.plageSurveillee || INCONNU_UI) + ') : alertes, prévision, '
+    + 'santé du compresseur, électricité, rapport.';
+};
+/* Ce que l'assistant dit quand il ne sait pas, plutot qu'un chiffre plausible. */
+const INCONNU_UI = 'donnée non disponible';
+const LNAME = { fr: 'français', en: 'English', lat: 'darija marocaine en lettres latines', ar: 'darija marocaine en écriture arabe' };
+/** Identifiant du client de demonstration, par metier. */
+const CLIENT_DEMO = { lait: 'cli-lait-demo', resto: 'cli-resto-demo', pharma: 'cli-pharma-demo',
+  commerce: 'cli-commerce-demo', entrepot: 'cli-entrepot-demo', camion: 'cli-camion-demo' };
+
+/**
+ * Contexte envoye a l'assistant.
+ *
+ * Il vient de DataService, pour le client connecte uniquement. Si les
+ * donnees ne sont pas joignables, on retombe sur l'ancien contexte plutot
+ * que d'envoyer un prompt vide — mais on le signale, pour qu'une reponse
+ * fondee sur des valeurs de demonstration soit reconnaissable.
+ */
+const contexteReel = async () => {
+  const metier = SEC();
+  // Un client inscrit lit ses propres donnees ; les autres lisent le client
+  // de demonstration de leur metier.
+  const clientId = (S.profile && S.profile.clientId) || CLIENT_DEMO[metier];
+  try {
+    const c = await contexteAssistant(ds, clientId, { metier });
+    if (c) return c;
+  } catch (e) {
+    // Mode api injoignable, fixtures absentes : on ne bloque pas le chat.
+  }
+  return Object.assign({ _source: 'contexte de secours, chiffres de démonstration' }, ctxData());
+};
+const askAI = async (q) => {
+  q = (q || '').trim(); if (!q || S.busy) return;
+  S.chat.push({ r: 'u', t: q }, { r: 'a', t: '' }); S.draft = ''; S.busy = true; render(); scrollChat();
+  const last = S.chat[S.chat.length - 1];
+  const done = (t) => { last.t = t; S.busy = false; render(); scrollChat(); };
+  // Le contexte est charge une seule fois par question : les reponses hors
+  // ligne et le prompt du modele parlent ainsi des memes chiffres.
+  const ctx = await contexteReel();
+  if (!SAMPLE) { setTimeout(() => done(faq(q, ctx)), 700); return; }
+  const hist = S.chat.slice(0, -2).slice(-8).map((m) => (m.r === 'u' ? 'Client : ' : 'Assistant : ') + m.t).join('\n');
+  const prompt = 'Tu es l\'assistant de l\'application Raqibe (surveillance de la chaîne du froid au Maroc). Tu parles au client ci-dessous, gérant de son site.\n'
+    + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce que Raqibe peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
+    + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctx) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
+  try {
+    const r = await SAMPLE(prompt, { cache: false, modelTier: 'quick', onText: ({ text }) => { last.t = text; const el = document.querySelectorAll('.bub.a'); const b = el[el.length - 1]; if (b) b.innerHTML = md(text); scrollChat(); } });
+    done(r.text || faq(q, ctx));
+  } catch (e) {
+    if (e && e.code === 'not_granted') { SAMPLE = null; S.aiMode = 'demo'; }
+    done(faq(q, ctx) + (e && e.code === 'rate_limited' ? '\n(Réponse de démonstration : trop de questions d\'un coup, réessayez dans un instant.)' : ''));
+  }
+};
+const scrollChat = () => { const l = document.getElementById('chatlog'); if (l) l.scrollTop = l.scrollHeight; window.scrollTo(0, document.body.scrollHeight); };
+document.addEventListener('submit', (e) => { if (e.target.id !== 'chatform') return; e.preventDefault(); const i = document.getElementById('chatin'); askAI(i ? i.value : ''); });
+document.addEventListener('input', (e) => { if (e.target.id === 'chatin') S.draft = e.target.value; });
+const iaAct = (k, v) => {
+  if (k === 'ask') { const q = decodeURIComponent(a_rest(v)); stopSpeak(); S.g = 'chat'; askAI(q); return true; }
+  if (k === 'aiwarn') { set({ aiw: true }); toast('Ahmed est prévenu 25 min avant le dépassement prévu.'); return true; }
+  return false;
+};
+let a_full = ''; const a_rest = (v) => a_full.slice(a_full.indexOf(':') + 1);
+
+/* ===== v4 : écrans minimaux des autres rôles + règle porte ===== */
+INC.door = { b: 'Porte ouverte', title: 'Porte restée ouverte', val: 'Ouverte depuis 7 min', start: 0,
+  fr: 'La porte du tank n° 2 est ouverte depuis 7 min (alerte au-delà de 5 min). Température : 6,1 °C et elle monte. Fermez-la maintenant.', en: 'The door of tank 2 has been open for 7 min (alert after 5 min). Temperature 6.1 °C and rising. Close it now.',
+  lat: 'Salam, l-bab dyal t-tank 2 m7loul mn 7 dqayq. L-7arara 6,1 w kat tl3. Sedha daba.', ar: 'السلام، الباب ديال التانك 2 محلول من 7 دقايق. الحرارة 6,1 وكتطلع. سدو دابا.' };
+VALS.door = 6.1;
+Object.assign(S, { pose: { s: 0, id: '', photo: false, test: false, ok: false } });
+const backTo = (g, l) => '<button class="btn btn-ghost" style="margin-left:-10px" data-a="go:' + g + '">' + ic('back', 'ic-s') + l + '</button>';
+V.net = () => { const lait = SEC() === 'lait', me = isOpen() && !S.fixed;
+  const rows = [[pf().site + (pf().city ? ' · ' + pf().city : ''), me ? cur().val : '3,4 °C', me ? 'alert' : 'ok', me ? 'Alerte · ' + (S.owner ? FIRST[S.owner] + ' s\'en occupe' : 'en attente') : 'Normal'],
+    [lait ? 'Centre Ouled Ayad' : 'Site 2 · Casablanca', '3,2 °C', 'ok', 'Normal'], [lait ? 'Centre Fkih Ben Salah' : 'Site 3 · Rabat', '3,6 °C', 'warn', 'IA : compresseur à surveiller'],
+    [lait ? 'Centre Beni Amir' : 'Site 4 · Marrakech', '3,1 °C', 'ok', 'Normal'], [lait ? 'Centre Kasba Tadla' : 'Site 5 · Agadir', '—', 'warn', 'Installation demain']];
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">' + (lait ? 'Laiterie · réseau de centres' : 'Siège · tous les sites') + '</h1><p class="t-sm muted" style="margin:0">Écran web du payeur : il suit tous ses sites et reçoit le 4e appel.</p>'
+    + '<div class="grid-3">' + kpi('Sites', '5') + '<div class="kpi' + (me ? ' hotk' : '') + '"><div class="t-xs">En alerte</div><b>' + (me ? 1 : 0) + '</b></div>' + kpi('Conformité', '99,4 %') + '</div>'
+    + '<div class="card" style="padding:4px 14px">' + rows.map((r) => '<div class="lrow"><span class="dotst ' + r[2] + '"></span><div class="grow"><div class="strong t-sm">' + esc(r[0]) + '</div><div class="t-xs ' + (r[2] === 'alert' ? '' : 'faint') + '" style="' + (r[2] === 'alert' ? 'color:var(--verm-700)' : '') + '">' + r[3] + '</div></div><b class="t-sm">' + r[1] + '</b></div>').join('') + '</div>'
+    + '<div class="callout"><b style="color:var(--ink)">IA :</b> 1 site à risque de panne ce mois-ci. Les seuils ne changent qu\'avec la double validation site + ' + sx().who + '.</div></div>'; };
+V.pose = () => { const p = S.pose, done = (i) => p.s > i;
+  const step = (i, t, body) => '<div class="pstep' + (p.s === i ? ' cur' : done(i) ? ' ok' : '') + '"><div class="row"><span class="avatar ' + (done(i) ? 'own' : p.s === i ? 'cur' : 'off') + '">' + (done(i) ? '✓' : i + 1) + '</span><b class="grow">' + t + '</b></div>' + (p.s === i ? '<div class="stack-s" style="margin-top:10px">' + body + '</div>' : '') + '</div>';
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Installateur · pose du boîtier</h1><p class="t-sm muted" style="margin:0">Chaque étape est signée et horodatée : la pose sert de preuve.</p>'
+    + step(0, 'Scanner le boîtier', '<button class="btn btn-primary" data-a="pscan">Scanner le QR code</button>')
+    + step(1, 'Photo du scellé et de la sonde', '<label class="btn btn-primary" for="sealin">Prendre la photo</label><input id="sealin" type="file" accept="image/*" capture="environment" style="display:none"><button class="btn btn-ghost" data-a="pphoto">Pas de caméra : simuler</button>')
+    + step(2, 'Appel de test au gérant', '<button class="btn btn-primary" data-a="ptest">Lancer l\'appel de test</button><div class="t-xs faint">Le gérant reçoit l\'appel et tape 1.</div>')
+    + step(3, 'Valider la pose', '<div class="card">' + kv('Boîtier', p.id || '—') + kv('Scellé', p.photo ? 'photo enregistrée' : '—') + kv('Appel de test', p.test ? 'reçu, touche 1' : '—') + kv('Seuils', RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C') + '</div><button class="btn btn-accent" data-a="pvalid">Valider et signer la pose</button>')
+    + (p.ok ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Pose validée</b><div class="t-sm muted">' + p.id + ' · signée à ' + hh(0) + '. Le site est surveillé.</div></div></div><button class="btn btn-ghost btn-block" data-a="preset">Nouvelle pose</button>' : '') + '</div>'; };
+V.parc = () => { const L = [['ATL-0141', pf().site, '100 %', '4/5', 'v1.3', ''], ['ATL-0142', 'Centre Ouled Ayad', '18 %', '3/5', 'v1.3', 'Batterie faible'], ['ATL-0150', 'Centre Beni Amir', '—', '0/5', 'v1.2', 'Muet depuis 2 h'], ['ATL-0153', 'Centre Fkih Ben Salah', '96 %', '5/5', 'v1.2', 'Mise à jour dispo'], ['ATL-0160', 'En stock', '100 %', '—', 'v1.3', '']];
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Admin · parc de boîtiers</h1>'
+    + '<div class="grid-3">' + kpi('Boîtiers', '128') + '<div class="kpi hotk"><div class="t-xs">À traiter</div><b>2</b></div>' + kpi('En ligne', '98 %') + '</div>'
+    + '<div class="card" style="padding:4px 14px">' + L.map((r) => '<div class="lrow"><span class="dotst ' + (/Batterie|Muet/.test(r[5]) ? 'alert' : r[5] ? 'warn' : 'ok') + '"></span><div class="grow"><div class="strong t-sm">' + r[0] + ' <span class="faint" style="font-weight:400">· ' + esc(r[1]) + '</span></div><div class="t-xs faint">Batterie ' + r[2] + ' · réseau ' + r[3] + ' · ' + r[4] + (r[5] ? ' · <b style="color:' + (/Batterie|Muet/.test(r[5]) ? 'var(--verm-700)' : 'var(--ink-2)') + '">' + r[5] + '</b>' : '') + '</div></div>'
+      + (/Batterie|Muet/.test(r[5]) ? '<button class="btn btn-tonal btn-sm" data-a="toast:Technicien envoyé pour ' + r[0] + '.">Technicien</button>' : r[5] ? '<button class="btn btn-ghost btn-sm" data-a="toast:Mise à jour envoyée à ' + r[0] + '.">Mettre à jour</button>' : '') + '</div>').join('') + '</div></div>'; };
+const roleAct = (k) => { const p = S.pose;
+  if (k === 'pscan') { p.id = 'ATL-0' + (161 + Math.floor(Math.random() * 30)); p.s = 1; render(); toast('Boîtier ' + p.id + ' reconnu, clé vérifiée.'); return true; }
+  if (k === 'pphoto') { p.photo = true; p.s = 2; render(); return true; }
+  if (k === 'ptest') { p.test = true; p.s = 3; render(); toast('Appel de test reçu : le gérant a tapé 1.'); return true; }
+  if (k === 'pvalid') { p.ok = true; p.s = 4; render(); toast('Pose validée et signée.'); return true; }
+  if (k === 'preset') { S.pose = { s: 0, id: '', photo: false, test: false, ok: false }; render(); return true; }
+  return false; };
+document.addEventListener('change', (e) => { if (e.target.id === 'sealin' && e.target.files && e.target.files.length) { S.pose.photo = true; S.pose.s = 2; render(); toast('Photo du scellé enregistrée.'); } });
+
+const LOGGED = ['home', 'alert', 'close', 'report', 'settings', 'done', 'sol', 'mod', 'ia', 'chat', 'net', 'pose', 'parc'];
+const NAVK = ['home', 'alert', 'ia', 'chat', 'report'], NAVI = ['home', 'bell', 'ai', 'chat', 'doc'];
+function render() {
+  applySector();
+  const logged = LOGGED.includes(S.g), t = T[S.lang];
+  const gPend = pendingFor('gerant');
+  let h = S.g === 'welcome' ? '' : '<header class="appbar">' + (S.g === 'ob' ? '<button class="btn btn-ghost" style="padding:0 6px;min-height:40px" data-a="obback" aria-label="Retour">' + ic('back') + '</button>' : '') + '<button class="logo" id="logo" aria-label="Raqibe">' + emblem(true, '') .replace('class="emb ', 'style="width:30px;height:30px" class="emb ') + wordmark() + '</button><span class="grow"></span>'
+    + (logged && isOpen() && !S.fixed ? '<span class="chip-alert">Alerte</span>' : '') + (logged ? '<button class="chip-lang" data-a="go:settings" aria-label="Réglages">' + ic('gear', 'ic-s') + SHORT[S.lang] + '</button>' : '') + '</header>';
+  h += '<main>' + V[S.g]() + '</main>';
+  if (logged) h += '<nav class="tabs" dir="' + dir() + '">' + NAVK.map((k, i) => '<button class="tab' + (S.g === k || (k === 'alert' && S.g === 'close') || (k === 'home' && S.g === 'done') || (k === 'report' && (S.g === 'mod' || S.g === 'sol')) ? ' on' : '') + '" data-a="go:' + k + '"><span class="pb">' + ic(NAVI[i]) + '</span>' + NAVL[S.lang][i] + (k === 'alert' && gPend ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
+  $app.innerHTML = h;
+  let L = '';
+  const lastIdx = S.ev.length - 1;
+  if (logged && gPend && S.g !== 'alert' && S.g !== 'close') L += '<button class="push" data-a="go:alert"><span class="pd"></span><span><b>Raqibe · alerte</b><br><span style="opacity:.85">' + esc(cur().title) + ' · ' + esc(cur().val) + '</span></span></button>';
+  if (S.sheet && logged) L += sheet();
+  if (S.toast) L += '<div class="toast" role="status">' + esc(S.toast) + '</div>';
+  $layer.innerHTML = L;
+  bindLogo();
+  if (S.g === 'chat') setTimeout(scrollChat, 0);
+}
+let lp, taps = [];
+function bindLogo() {
+  const el = document.getElementById('logo'); if (!el) return;
+  const startLp = () => { clearTimeout(lp); lp = setTimeout(() => { lp = null; if (LOGGED.includes(S.g)) set({ sheet: true }); else toast('Connectez-vous d\'abord.'); }, 600); };
+  const endLp = () => clearTimeout(lp);
+  el.addEventListener('pointerdown', startLp); el.addEventListener('pointerup', endLp); el.addEventListener('pointerleave', endLp); el.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+function act(a) {
+  const [k, v, w] = a.split(':');
+  if (obAct(k, v, w)) return;
+  a_full = a; if (iaAct(k, v)) return; if (roleAct(k)) return;
+  if (solAct(k, v, w)) return;
+  if (k === 'go') { stopSpeak(); if (LOGGED.includes(v) && !LOGGED.includes(S.g)) { set({ g: 'welcome' }); return; } set({ g: v }); window.scrollTo(0, 0); }
+  
+  else if (k === 'lang') { store.set('lang', v); stopSpeak(); set({ lang: v }); }
+  else if (k === 'p1') press('gerant', 1);
+  else if (k === 'p2') press('gerant', 2);
+  else if (k === 'cause') set({ cause: +v });
+  else if (k === 'step') set({ [v]: Math.max(0, S[v] + +w) });
+  else if (k === 'close') doClose();
+  else if (k === 'speak') { const last = [...S.ev].reverse().find((e) => e.to === 'gerant' && (e.kind === 'alert' || e.kind === 'relance' || e.kind === 'fixed')); if (last) speak(msgText(last, S.lang)); }
+  else if (k === 'sheet') set({ sheet: true });
+  else if (k === 'unsheet') set({ sheet: false });
+  else if (k === 'inc') { startInc(v); }
+  else if (k === 'plus10') plus10();
+  else if (k === 'fix') fixTemp();
+  else if (k === 'k1') { if (!pendingFor('gardien')) toast('Karim n\'est pas appelé en ce moment.'); else press('gardien', 1); }
+  else if (k === 'k2') { if (!pendingFor('gardien')) toast('Karim n\'est pas appelé en ce moment.'); else press('gardien', 2); }
+  else if (k === 'h1') { if (!pendingFor('frigoriste')) toast('Hamid n\'est pas appelé en ce moment.'); else press('frigoriste', 1); }
+  else if (k === 'reset') { stopSpeak(); Object.assign(S, fresh()); set({ sheet: false, g: 'home' }); }
+  else if (k === 'logout') { store.set('logged', false); Object.assign(S, fresh()); set({ g: 'welcome' }); }
+  else if (k === 'wipe') { store.set('logged', false); store.set('profile', null); store.set('ob', {}); S.profile = null; S.ob = blankOb(); Object.assign(S, fresh()); set({ g: 'welcome' }); }
+  else if (k === 'toast') toast(a.slice(6));
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  if (el.dataset.a === 'unsheet' && e.target.closest('[data-stop]')) return;
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  act(el.dataset.a);
+});
+const splash = document.createElement('div'); splash.className = 'splash'; splash.innerHTML = emblem(true) + wordmark() + '<div class="tagline">PRESERVING MORE. <b>WASTING LESS.</b></div>'; document.body.appendChild(splash);
+setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 500); }, 1300);
+// Le service worker : l'app doit s'ouvrir meme sans reseau ni courant.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+/* Points d'observation pour les tests de bout en bout. Ils n'exposent que
+   de la lecture et la navigation : rien ici ne contourne une regle metier. */
+window.__raqibeTest = {
+  snap: () => JSON.stringify(S),
+  load: (j) => { S = JSON.parse(j); render(); },
+  skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); },
+  act: (a) => act(a),
+  CAT: Object.keys(CAT),
+  vue: () => S.g
+};
+render();
+</script>
+</body>
+</html>

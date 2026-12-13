@@ -22,12 +22,16 @@ const CHARGE = '<img src=x onerror=alert(1)>';
 async function demarrer() {
   const html = fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8');
   let js = html.split('<script type="module">')[1].split('</script>')[0];
-  // Chaque module local de la page est importe par son chemin absolu.
-  js = js.replace(/from '\.\/src\/([a-z]+\.js)';/g,
-    (_, f) => 'from ' + JSON.stringify(pathToFileURL(path.join(RACINE, 'src', f)).href) + ';');
+  // Le module est charge depuis une data: URL, ou les chemins relatifs ne
+  // se resolvent pas. On reecrit chaque import './...' en URL absolue, ce
+  // qui marche quel que soit le nombre de modules importes par la page.
+  js = js.replace(
+    /from\s+'(\.\/[^']+)'/g,
+    (_, rel) => 'from ' + JSON.stringify(pathToFileURL(path.join(RACINE, rel)).href)
+  );
   // Points d'observation, ajoutes seulement pour le test.
-  js = js.replace('window.__atlasTest = {',
-    'window.__act = act; window.__app = () => $app.innerHTML; window.__layer = () => $layer.innerHTML; window.__atlasTest = {');
+  js = js.replace('window.__raqibeTest = {',
+    'window.__act = act; window.__app = () => $app.innerHTML; window.__layer = () => $layer.innerHTML; window.__raqibeTest = {');
 
   const el = () => ({
     innerHTML: '', className: '', style: {}, dataset: {},
@@ -52,7 +56,6 @@ async function demarrer() {
   Object.defineProperty(globalThis, 'navigator', { value: {}, writable: true, configurable: true });
   globalThis.setTimeout = () => 0;
   globalThis.clearTimeout = () => {};
-  globalThis.setInterval = () => 0;
   globalThis.Image = class { set src(_) {} };
 
   await import('data:text/javascript;base64,' + Buffer.from(js, 'utf8').toString('base64'));
@@ -81,33 +84,4 @@ test('esc() neutralise les cinq caracteres dangereux', async () => {
 test('un toast reste lisible pour du texte normal', () => {
   W.__act('toast:Demande envoyee au frigoriste.');
   assert.ok(W.__layer().includes('Demande envoyee au frigoriste.'));
-});
-
-test('mode connecte : les noms venus du serveur sont echappes', () => {
-  const etat = {
-    devices: [{ id: 'PH-1', name: CHARGE, site: CHARGE, profile_nom: CHARGE, status: 'agir',
-      last: { ts: 1765000000, t1: 9.4, mains: false, door: true }, params: { range_min_c: 2, range_max_c: 8 } }],
-    alerts: [{ id: 7, device: 'PH-1', title: CHARGE, status: 'ouverte', raised_ts: 1765000000, ack_by: CHARGE }],
-    outbox: [{ alert_id: 7, person: CHARGE, role: CHARGE, text: CHARGE, lang: CHARGE, ts: 1765000000 }]
-  };
-  W.__atlasTest.srv({ ok: true, user: { nom: CHARGE, role: 'gerant', role_nom: CHARGE }, sites: W.__atlasTest.resume(etat) });
-  W.__act('go:live');
-  const sortie = W.__app();
-  assert.ok(!sortie.includes('<img'), 'aucune balise injectee');
-  assert.ok(sortie.includes('&lt;img'), 'le texte reste visible, echappe');
-  assert.ok(sortie.includes('data-a="srvack:7"'), 'le gerant voit le bouton 1');
-});
-
-test('mode connecte : la laiterie ne voit pas le bouton d acquittement', () => {
-  W.__atlasTest.srv({ user: { nom: 'Laiterie', role: 'laiterie', role_nom: 'laiterie' } });
-  assert.ok(!W.__app().includes('srvack:'));
-});
-
-test('chaque ecran a chiffres inventes porte le bandeau valeurs simulees', () => {
-  W.__atlasTest.srv({ user: null });
-  const st = JSON.parse(W.__atlasTest.snap()); st.g = 'home'; W.__atlasTest.load(JSON.stringify(st));
-  ['sol', 'ia', 'chat', 'net', 'pose', 'parc', 'mod:energie', 'mod:maintenance'].forEach((g) => {
-    W.__act('go:' + g);
-    assert.ok(W.__app().includes('Valeurs simulées'), g + ' doit porter le bandeau');
-  });
 });

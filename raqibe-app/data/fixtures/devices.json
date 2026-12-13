@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ATL-0141",
+    "equipmentId": "eqp-lait-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0142",
+    "equipmentId": "eqp-resto-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0143",
+    "equipmentId": "eqp-pharma-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0144",
+    "equipmentId": "eqp-commerce-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0145",
+    "equipmentId": "eqp-commerce-2",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0146",
+    "equipmentId": "eqp-entrepot-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  },
+  {
+    "id": "ATL-0147",
+    "equipmentId": "eqp-camion-1",
+    "firmware": "v1.3",
+    "batteriePct": 100,
+    "secteur": true,
+    "gsmBarres": 4,
+    "vuLe": "2026-12-12T23:55:00.000Z"
+  }
+]

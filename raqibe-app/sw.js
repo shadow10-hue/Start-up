@@ -14,14 +14,12 @@
  *
  * Changer VERSION a chaque livraison : les anciens caches sont effaces.
  */
-const VERSION = 'raqibe-v4.2.0';
+const VERSION = 'raqibe-v4.1.0';
 
 const SHELL = [
   './',
   './index.html',
   './src/escalade.js',
-  './src/regles.js',
-  './src/serveur.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -53,8 +51,6 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // On ne gere que notre propre origine : les polices Google passent au reseau.
   if (url.origin !== self.location.origin) return;
-  // L'API du serveur Bared n'est JAMAIS mise en cache : donnees privees et toujours fraiches.
-  if (url.pathname.startsWith('/api/')) return;
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {

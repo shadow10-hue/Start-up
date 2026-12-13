@@ -1,0 +1,80 @@
+[
+  {
+    "id": "esc-lait",
+    "clientId": "cli-lait-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  },
+  {
+    "id": "esc-resto",
+    "clientId": "cli-resto-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  },
+  {
+    "id": "esc-pharma",
+    "clientId": "cli-pharma-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  },
+  {
+    "id": "esc-commerce",
+    "clientId": "cli-commerce-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  },
+  {
+    "id": "esc-entrepot",
+    "clientId": "cli-entrepot-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  },
+  {
+    "id": "esc-camion",
+    "clientId": "cli-camion-demo",
+    "chaine": [
+      "gerant",
+      "gardien",
+      "frigoriste",
+      "laiterie"
+    ],
+    "relanceMin": 10,
+    "suiviMin": 30,
+    "porteOuverteMin": 5
+  }
+]

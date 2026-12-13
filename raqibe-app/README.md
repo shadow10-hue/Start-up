@@ -15,20 +15,19 @@ python -m http.server 8000
 
 Ou la publier sur GitHub Pages.
 
-**Mode connecté.** Le serveur Raqibe (`../MVP`) sert aussi Raqibe, sur la même
-origine que son API :
+**Servie par le serveur MVP.** Le serveur Raqibe (`../MVP`) sert aussi l'app,
+avec une CSP stricte :
 
 ```bash
 cd ../MVP
-python simulator.py enroll
 python server.py --demo        # puis http://127.0.0.1:8765/raqibe/
-python simulator.py soir --centre CF-1 --jusqua 21:25 --sans-reaction
 ```
 
-Raqibe détecte la session au démarrage (`/api/session`). Écran « Se connecter
-au serveur Raqibe » : code SMS (affiché en mode `--demo`), état réel des
-sites, alertes et messages réellement émis, bouton « 1 · J'y vais »
-(gérant et admin seulement). Rafraîchi toutes les 5 s.
+L'écran principal fonctionne aujourd'hui sur la couche de données simulées
+(`src/data/`). Il n'est **pas encore branché** sur l'API du serveur : les
+modules `src/serveur.js` (lecture de `/api/state`) et `src/regles.js` (règles
+par métier) sont prêts et testés, le branchement est à refaire sur
+`DataService` / `ApiAdapter`.
 
 Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil ».
 
@@ -56,12 +55,12 @@ npm test     # node --test, 40 tests, aucune dépendance (Node 18+)
 | `index.html` | Interface complète (HTML, CSS, vues) |
 | `src/escalade.js` | Machine d'escalade : fonctions pures, testables |
 | `src/regles.js` | Seuils et règles par métier (porte, hors plage) |
-| `src/serveur.js` | Lecture de l'état du serveur Raqibe (mode connecté) |
+| `src/serveur.js` | Lecture de l'état du serveur Raqibe (prêt, pas encore branché sur l'écran) |
 | `tests/*.test.js` | Tests (escalade, règles, serveur, échappement) |
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
 | `icons/` | Icônes générées depuis l'emblème vectoriel (indigo et vermillon) |
-| `logo/`, `captures/` | Logo source et anciennes captures d'écran |
+| `logo/`, `captures/` | Logos source et captures d'écran |
 
 ## Contenu
 
@@ -99,7 +98,7 @@ Toute valeur venant de l'extérieur (saisie du client, réponse de
 l'assistant, demain réponse du serveur) **doit** passer par `esc()` avant
 d'être insérée. C'est vérifié par `tests/echappement.test.js`.
 
-En mode connecté : servie par le serveur avec une CSP stricte (le script inline
+Servie par le serveur MVP : CSP stricte (le script inline
 n'est autorisé que par son empreinte SHA-256), cookie de session HttpOnly,
 jeton anti-CSRF gardé en mémoire seulement, et le service worker ne met
 jamais en cache les réponses de `/api/`. Le serveur recalcule l'empreinte du
@@ -119,6 +118,12 @@ restent sur le téléphone. Rapport signé en PDF : prévu. Prix en hypothèse. 
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
 
-Le logo Raqibe est disponible dans `logo/`. Les icônes de l'application
-utilisent l'emblème vectoriel d'`index.html`. Les images de `captures/`
-documentent les versions précédentes du prototype.
+Les fichiers de `logo/` ne sont utilisés nulle part dans l'application :
+les icônes et le logotype affichés sont rendus à partir de
+`src/ui/brand.js`. Ils ont été remis aux lettres RAQIBE (branche de
+rebranding fusionnée dans `main`), mais restent des fichiers
+d'illustration séparés du rendu réel de l'app.
+
+Le logotype de l'application, lui, est du vrai texte en Reem Kufi
+(`wordmark()` dans `src/ui/brand.js`) : ce qu'un lecteur d'écran annonce ne
+peut plus diverger de ce qui est dessiné.
