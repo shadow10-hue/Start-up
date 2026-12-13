@@ -7,6 +7,7 @@ import { REPLAY } from '../../config.js';
 import { systemClock, minutes as msMinutes } from '../../clock.js';
 import { depack } from '../pack.js';
 import { SCENARIOS, appliqueScenario } from './scenarios.js';
+import { creeClientComplet } from '../inscription.js';
 
 /** Fichiers d'entités à charger au démarrage. */
 const ENTITES = Object.freeze([
@@ -227,6 +228,51 @@ export const creeMockAdapter = (o = {}) => {
 
     /** Scénario actuellement injecté. */
     scenarioCourant: () => ({ ...injecte }),
+
+    /**
+     * Cree un client a l'inscription et l'ajoute aux donnees en memoire.
+     *
+     * Le client ainsi cree est lu par les memes methodes que les clients de
+     * demonstration : les ecrans, les calculs de src/ai/ et les tests ne
+     * font aucune difference entre les deux. Il arrive avec trente jours
+     * d'historique « depuis la pose », produits par le simulateur.
+     *
+     * @param {object} formulaire
+     * @returns {Promise<{clientId: string, siteId: string, equipmentIds: string[]}>}
+     */
+    creeClient: async (formulaire) => {
+      const jeu = creeClientComplet(formulaire, { maintenant: clock.now() });
+
+      // On remplace une inscription precedente du meme etablissement au
+      // lieu d'empiler des copies : l'identifiant est derive du nom.
+      const sansLui = (liste, champ) => (liste ?? []).filter((x) => x[champ] !== jeu.client.id);
+      T.clients = sansLui(T.clients, 'id').concat(jeu.client);
+      T.sites = (T.sites ?? []).filter((x) => x.clientId !== jeu.client.id).concat(jeu.sites);
+      T.users = sansLui(T.users, 'clientId').concat(jeu.users);
+      T.policies = sansLui(T.policies, 'clientId').concat(jeu.policies);
+
+      const eqIds = new Set(jeu.equipments.map((e) => e.id));
+      const horsLui = (liste, champ) => (liste ?? []).filter((x) => !eqIds.has(x[champ]));
+      T.equipments = (T.equipments ?? []).filter((e) => !eqIds.has(e.id)).concat(jeu.equipments);
+      T.devices = horsLui(T.devices, 'equipmentId').concat(jeu.devices);
+      T.incidents = horsLui(T.incidents, 'equipmentId').concat(jeu.incidents);
+      T.energy = horsLui(T.energy, 'equipmentId').concat(jeu.energy);
+      T.reports = (T.reports ?? []).filter((r) => r.siteId !== jeu.sites[0].id).concat(jeu.reports);
+
+      // Les cohortes du nouveau client completent la table sans ecraser
+      // celles des clients de demonstration.
+      T.cohortes = Object.freeze({ ...(T.cohortes ?? {}), ...jeu.cohortes });
+
+      for (const eq of jeu.equipments) {
+        series.set(eq.id, jeu.readings.filter((r) => r.equipmentId === eq.id));
+      }
+
+      return Object.freeze({
+        clientId: jeu.client.id,
+        siteId: jeu.sites[0].id,
+        equipmentIds: jeu.equipments.map((e) => e.id)
+      });
+    },
 
     /** Réservé aux tests et au démontage : arrête le flux. */
     arrete: arreteFlux

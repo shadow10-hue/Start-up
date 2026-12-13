@@ -185,7 +185,7 @@ const CRENEAUX = Object.freeze({
 });
 
 /** Document attendu par chaque métier. */
-const DOCUMENTS = Object.freeze({
+export const DOCUMENTS = Object.freeze({
   lait: 'Rapport laiterie / ONSSA',
   resto: 'Registre HACCP des températures',
   pharma: 'Relevé 2–8 °C pour l\'inspection',
@@ -294,7 +294,7 @@ const ajouteVitrineTemoin = (out, d, siteId, profil, debut, nbJours, pasMin, rc,
  * journalière de TAILLE_COHORTE équipements semblables du pilote. C'est la
  * base de la médiane qui sert à chiffrer l'excès d'énergie.
  */
-const construitCohortes = (out, r) => {
+export const construitCohortes = (out, r) => {
   const parType = new Map();
   for (const eq of out.equipments) {
     const jours = out.energy.filter((e) => e.equipmentId === eq.id);

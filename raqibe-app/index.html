@@ -307,6 +307,37 @@ const obNext = () => {
     pending: o.box === 'install' ? o.slot : '' };
   store.set('profile', S.profile); store.set('logged', true); obSave();
   set({ g: 'home' }); toast(o.box === 'install' ? 'Compte créé. Installation prévue : ' + o.slot + '.' : 'Compte créé. Votre site est surveillé.');
+  inscritDansLesDonnees(o);
+};
+
+/**
+ * Cree le client dans la couche de donnees, avec son historique « depuis la
+ * pose ». A partir de la, les ecrans et l'assistant lisent SES chiffres et
+ * non plus ceux d'un client de demonstration.
+ *
+ * L'appel est volontairement apres le passage a l'accueil : l'inscription ne
+ * doit pas attendre la fabrication de trente jours de releves. Si elle
+ * echoue, le compte reste utilisable sur les donnees de demonstration, et on
+ * le dit au lieu de faire croire a des mesures reelles.
+ */
+const inscritDansLesDonnees = async (o) => {
+  try {
+    const cree = await ds.creeClient({
+      metier: o.cat, company: o.company, site: o.site, city: o.city,
+      plan: o.net ? 'reseau' : o.plan,
+      equip: o.equip.map((q) => ({ type: q.type, n: q.n, vol: q.vol })),
+      contacts: o.contacts
+    });
+    S.profile = Object.assign({}, S.profile, {
+      clientId: cree.clientId, siteId: cree.siteId, equipmentIds: cree.equipmentIds
+    });
+    store.set('profile', S.profile);
+    render();
+  } catch (e) {
+    S.profile = Object.assign({}, S.profile, { donneesReelles: false });
+    store.set('profile', S.profile);
+    toast('Compte créé, mais les mesures de votre site ne sont pas encore disponibles.');
+  }
 };
 function obAct(k, v, w) {
   const o = ob();
@@ -755,8 +786,11 @@ const CLIENT_DEMO = { lait: 'cli-lait-demo', resto: 'cli-resto-demo', pharma: 'c
  */
 const contexteReel = async () => {
   const metier = SEC();
+  // Un client inscrit lit ses propres donnees ; les autres lisent le client
+  // de demonstration de leur metier.
+  const clientId = (S.profile && S.profile.clientId) || CLIENT_DEMO[metier];
   try {
-    const c = await contexteAssistant(ds, CLIENT_DEMO[metier], { metier });
+    const c = await contexteAssistant(ds, clientId, { metier });
     if (c) return c;
   } catch (e) {
     // Mode api injoignable, fixtures absentes : on ne bloque pas le chat.
