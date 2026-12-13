@@ -37,15 +37,28 @@ npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 | `tests/echappement.test.js` | Tests d'échappement HTML (anti-XSS) |
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
-| `icons/` | Icônes générées (192, 512, maskable, Apple) |
+| `icons/` | Icônes générées depuis l'emblème vectoriel (indigo et vermillon) |
 | `logo/`, `captures/` | Logos source et captures d'écran |
 
 ## Contenu
 
+Cinq onglets : **Accueil, Alertes, IA, Assistant, Rapport**.
+
 - Inscription en 7 étapes (téléphone ou email + code).
 - Accueil avec jauge, alertes en darija, en français ou en anglais.
+- **IA** : prévision à 60 min (courbe en pointillés, alerte anticipée),
+  santé du compresseur expliquée, fausses alertes évitées, excès
+  d'électricité et sa cause, analyse selon le métier.
+- **Assistant** : répond avec les données du client. Sur claude.ai, les
+  réponses sont générées par Claude ; ouvert en local, ce sont des
+  réponses de démonstration (badge « démo »).
+- Alertes et plages propres à chaque métier, règle « porte ouverte
+  plus de 5 min ».
+- Métiers : collecte de lait, restaurant, pharmacie, entrepôt, transport
+  frigorifique, supermarché / boucherie / poissonnerie.
 - Escalade : gérant → gardien → frigoriste → laiterie.
-- Fermeture de l'incident avec sa cause, rapport, réglages.
+- Réglages → Autres espaces : laiterie (réseau), installateur (pose),
+  admin (parc).
 - Mode démo : appui long sur le logo, ou Réglages → Mode démo.
 
 ## Couleurs
@@ -55,9 +68,13 @@ Deep Indigo `#142950` · Stone Grey `#B9BEC8` · Vermilion `#E63C0D`
 ## Sécurité
 
 L'interface est construite par concaténation de chaînes puis `innerHTML`.
-Toute valeur venant de l'extérieur (saisie du client, demain réponse du
-serveur) **doit** passer par `esc()` avant d'être insérée. C'est vérifié
-par `tests/echappement.test.js`.
+Toute valeur venant de l'extérieur (saisie du client, réponse de
+l'assistant, demain réponse du serveur) **doit** passer par `esc()` avant
+d'être insérée. C'est vérifié par `tests/echappement.test.js`.
+
+L'assistant n'embarque **aucune clé d'API** : il détecte `window.claude`,
+disponible seulement sur claude.ai, et retombe sinon sur des réponses de
+démonstration locales. Aucun appel réseau sortant.
 
 ## Limites
 
@@ -67,6 +84,6 @@ sur le téléphone. Prix en hypothèse. La darija est à faire relire.
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
 
-Les icônes de `icons/` sont générées depuis `logo/atlas_emblem_transparent.png`,
-dont le traitement (bleu glacier) diffère de l'emblème vectoriel dessiné dans
-`index.html` (vermillon). À harmoniser avant la mise en production.
+Les PNG de `logo/` sont encore la variante bleu glacier et ne sont utilisés
+nulle part : les icônes sont rendues à partir de l'emblème vectoriel
+d'`index.html`. À nettoyer ou à remplacer par une version indigo.
