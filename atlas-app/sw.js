@@ -14,7 +14,7 @@
  *
  * Changer VERSION a chaque livraison : les anciens caches sont effaces.
  */
-const VERSION = 'atlas-v0.2.0';
+const VERSION = 'atlas-v4.0.0';
 
 const SHELL = [
   './',
