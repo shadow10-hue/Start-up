@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bared – Présentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +87,52 @@
   .dark .foot .logo .ar{ color:var(--safran); }
   .foot .logo .ar{ font-size:19px; }
   h1,h2,h3,h4,.big,.logo,.stat b,.cover .brand{ word-spacing:.16em; }
+
+  .deck-toolbar{ display:none; }
+  @media screen {
+    body.deck-ready{ min-height:100vh; min-height:100dvh; display:grid; grid-template-rows:minmax(0,1fr) auto; height:100dvh; overflow:hidden; background:#15142a; }
+    .deck-stage{ display:grid; place-items:center; min-width:0; min-height:0; padding:clamp(8px,2.5vw,36px); touch-action:pan-y pinch-zoom; }
+    .deck-frame{ position:relative; width:calc(1280px * var(--deck-scale, 1)); height:calc(720px * var(--deck-scale, 1)); overflow:hidden; border-radius:clamp(4px,1vw,14px); box-shadow:0 22px 65px #090817a6, 0 0 0 1px #ffffff20; }
+    .deck-frame .slide{ display:none; transform:scale(var(--deck-scale, 1)); transform-origin:top left; }
+    .deck-frame .slide.is-current{ display:block; }
+    .deck-toolbar{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 24px; padding:16px clamp(12px,3vw,40px); border-top:1px solid #ffffff1f; background:#1c1a34; color:#f6f1e7; }
+    .deck-progress{ grid-column:1 / -1; width:100%; height:3px; display:block; border:0; appearance:none; background:#ffffff26; color:#e5a823; }
+    .deck-progress::-webkit-progress-bar{ background:#ffffff26; }
+    .deck-progress::-webkit-progress-value{ background:#e5a823; transition:width .28s ease; }
+    .deck-progress::-moz-progress-bar{ background:#e5a823; }
+    .deck-navigation, .deck-actions{ display:flex; align-items:center; gap:8px; min-width:0; }
+    .deck-navigation select, .deck-toolbar button{ min-height:44px; border:1px solid #ffffff36; border-radius:8px; padding:0 12px; background:#29264a; color:inherit; font:500 14px var(--body); }
+    .deck-navigation select{ max-width:100%; width:300px; text-overflow:ellipsis; }
+    .deck-toolbar button{ min-width:44px; cursor:pointer; font-size:21px; }
+    .deck-toolbar button:hover:enabled{ background:#3b3665; }
+    .deck-toolbar button:disabled{ opacity:.35; cursor:default; }
+    .deck-toolbar :focus-visible{ outline:2px solid #e5a823; outline-offset:3px; }
+    html:fullscreen body.deck-ready{ height:100%; grid-template-rows:minmax(0,1fr); background:#000; }
+    html:fullscreen .deck-stage{ padding:0; outline:none; }
+    html:fullscreen .deck-frame{ border-radius:0; box-shadow:none; }
+    html:fullscreen .deck-toolbar{ display:none; }
+    .deck-count{ min-width:48px; text-align:center; font-size:13px; font-variant-numeric:tabular-nums; color:#d4d0e8; white-space:nowrap; }
+    .deck-frame .is-current > :not(.foot){ animation:deck-enter .42s cubic-bezier(.2,.7,.25,1) both; }
+    .deck-frame .is-current > h2{ animation-delay:.05s; }
+    .deck-frame .is-current > .row, .deck-frame .is-current > .card{ animation-delay:.12s; }
+    .deck-frame .is-current .reveal > *{ animation:deck-enter .5s cubic-bezier(.2,.7,.25,1) both; animation-delay:calc(.18s + var(--reveal-order, 0) * .09s); }
+    .deck-frame .reveal > .tl{ position:relative; }
+    .deck-frame .reveal > .tl .dot{ left:-30px; }
+    .deck-frame[data-direction="back"]{ --deck-travel:-22px; }
+    @keyframes deck-enter{ from{ opacity:0; translate:var(--deck-travel,22px) 0; } to{ opacity:1; translate:0 0; } }
+  }
+  @media screen and (max-width:560px){
+    .deck-toolbar{ grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:12px; }
+    .deck-count{ display:none; }
+    .deck-toolbar button{ padding:0 6px; }
+  }
+  @media screen and (prefers-reduced-motion:reduce){
+    .deck-frame .is-current > :not(.foot), .deck-frame .is-current .reveal > *{ animation:none; }
+    .deck-progress::-webkit-progress-value{ transition:none; }
+  }
+  @media print {
+    .deck-stage, .deck-frame{ display:block; }
+  }
 </style>
 </head>
 <body>
@@ -118,7 +165,7 @@
 <section class="slide">
   <div class="kick">Problème</div>
   <h2 class="t">Au Maroc, une grande partie de la nourriture se perd avant d'arriver à table</h2>
-  <div class="row" style="gap:20px;">
+  <div class="row reveal" style="gap:20px;">
     <div class="card col"><div class="big" style="font-size:54px;">4,2 Mt</div><div class="lbl">de nourriture gaspillée en 2022</div></div>
     <div class="card col"><div class="big" style="font-size:54px;">113 kg</div><div class="lbl">par habitant et par an, contre 91 kg en 2021</div></div>
     <div class="card col"><div class="big" style="font-size:54px;">20–40 %</div><div class="lbl">de pertes sur fruits, légumes et céréales entre récolte et vente</div></div>
@@ -139,7 +186,7 @@
   <div class="row" style="gap:36px;">
     <div style="flex:1.45;">
       <div style="font-size:16px; color:var(--muted); margin-bottom:14px;">Scénario illustratif : Ahmed, gérant d'un centre de collecte près de Béni Mellal</div>
-      <div style="position:relative; padding-left:34px;">
+      <div class="reveal" style="position:relative; padding-left:34px;">
         <div style="position:absolute; left:11px; top:8px; bottom:8px; width:3px; background:var(--ice2);"></div>
         <div class="tl"><div class="dot" style="background:var(--teal);"></div><b style="color:var(--teal);">19 h</b><p>Le lait du soir arrive des fermes à près de 28 °C. Le tank doit descendre 2 000 L sous 4 °C.</p></div>
         <div class="tl"><div class="dot" style="background:var(--alert);"></div><b style="color:var(--alert);">21 h</b><p>Coupure de courant. Le compresseur s'arrête. Personne n'est prévenu.</p></div>
@@ -236,7 +283,7 @@
   <div class="kick">Construire · Lean Startup</div>
   <h2 class="t">Cinq vrais témoignages valent mieux que cinquante chiffres inventés</h2>
   <div class="card" style="background:var(--alertbg); padding:12px 20px; margin-bottom:18px; font-size:16px;"><b style="color:var(--alert);">Statut :</b> MVP logiciel <b>réalisé et testé</b> (boîtier simulé). Hypothèses terrain non encore validées : pilote prévu, avec des seuils pour continuer ou changer de segment.</div>
-  <div class="row" style="gap:16px;">
+  <div class="row reveal" style="gap:16px;">
     <div class="card col" style="padding:16px 18px;"><div class="pill" style="margin-bottom:8px;">Tout de suite</div><div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:6px;">3 à 5 appels</div><p style="font-size:15px; margin:0;">Coopérative, laiterie, pharmacie, frigoriste. Trois questions sur des faits passés.</p></div>
     <div class="card col" style="padding:16px 18px;"><div class="pill" style="margin-bottom:8px;">Semaine 1–2</div><div style="font-family:var(--head); font-size:20px; color:var(--night); margin-bottom:6px;">10 entretiens + faux MVP</div><p style="font-size:15px; margin:0;">L'équipe envoie <b>à la main</b> l'alerte vocale dans 3 centres. Quelqu'un agit-il ? Qui paierait ?</p></div>
     <div class="card col" style="padding:16px 18px; background:var(--night); color:#fff;"><div class="pill" style="margin-bottom:8px;">8 semaines</div><div style="font-family:var(--head); font-size:20px; margin-bottom:6px;">MVP sur 5 sites</div><p style="font-size:15px; color:#E4E1F3; margin:0;">Boîtier sur batterie, règles, escalade, frigoriste partenaire, journal signé.</p></div>
@@ -270,7 +317,7 @@
   <div class="row" style="gap:28px;">
     <div style="width:420px; flex:none;">
       <div style="font-family:var(--head); font-size:19px; color:var(--night); margin-bottom:10px;">Un boîtier, des modules, quatre phases</div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="reveal" style="display:flex; flex-direction:column; gap:8px;">
         <div class="card" style="padding:10px 16px; background:var(--night); color:#fff;"><b>1 · Lait du Tadla</b> <span style="color:#CFCBE6; font-size:14px;">· 2 sondes, courant · année 1</span></div>
         <div class="card" style="padding:10px 16px;"><b>2 · Pharmacies, vaccins</b> <span style="color:var(--muted); font-size:14px;">· 2–8 °C, porte · année 2</span></div>
         <div class="card" style="padding:10px 16px;"><b>3 · Export de fruits</b> <span style="color:var(--muted); font-size:14px;">· humidité, éthylène · année 3</span></div>
@@ -450,5 +497,137 @@
   <div class="foot"><b class="logo"><span class="ar" lang="ar" dir="rtl">بارد</span>BARED · le gardien du froid</b><span>Youssef AIT KARROUM · CEO</span><b>12 / 12</b></div>
 </section>
 
+<nav class="deck-toolbar" aria-label="Navigation de la présentation">
+  <progress class="deck-progress" aria-label="Progression"></progress>
+  <div class="deck-navigation">
+    <select aria-label="Aller à une diapositive"></select>
+  </div>
+  <div class="deck-actions">
+    <button type="button" data-action="previous" aria-label="Diapositive précédente" title="Précédente (←)">←</button>
+    <span class="deck-count" aria-hidden="true"></span>
+    <button type="button" data-action="next" aria-label="Diapositive suivante" title="Suivante (→)">→</button>
+    <button type="button" data-action="fullscreen" aria-label="Plein écran" title="Plein écran (F)">⛶</button>
+  </div>
+</nav>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const toolbar = document.querySelector('.deck-toolbar');
+  const picker = toolbar.querySelector('select');
+  const progress = toolbar.querySelector('progress');
+  const count = toolbar.querySelector('.deck-count');
+  const previous = toolbar.querySelector('[data-action="previous"]');
+  const next = toolbar.querySelector('[data-action="next"]');
+  const fullscreen = toolbar.querySelector('[data-action="fullscreen"]');
+  const stage = document.createElement('main');
+  const frame = document.createElement('div');
+  stage.className = 'deck-stage';
+  stage.tabIndex = -1;
+  frame.className = 'deck-frame';
+  frame.setAttribute('aria-live', 'polite');
+  stage.append(frame);
+  toolbar.before(stage);
+  frame.append(...slides);
+  progress.max = slides.length;
+  fullscreen.hidden = !document.fullscreenEnabled;
+
+  slides.forEach((slide, index) => {
+    slide.id = `diapo-${index + 1}`;
+    const title = slide.querySelector('h1, h2').textContent;
+    picker.add(new Option(`${index + 1} · ${title}`, index));
+  });
+  document.querySelectorAll('.reveal').forEach((group) => {
+    Array.from(group.children).forEach((item, index) => {
+      item.style.setProperty('--reveal-order', index);
+    });
+  });
+
+  let current = -1;
+  function show(index) {
+    if (index < 0 || index >= slides.length || index === current) return;
+    frame.dataset.direction = index < current ? 'back' : 'forward';
+    slides[current]?.classList.remove('is-current');
+    slides[index].classList.add('is-current');
+    current = index;
+    picker.value = index;
+    count.textContent = `${index + 1} / ${slides.length}`;
+    progress.value = index + 1;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+  }
+
+  function goTo(index) {
+    show(index);
+    // Replace the fragment without scrolling the stage or adding a history entry.
+    history.replaceState(null, '', `#${slides[current].id}`);
+  }
+
+  function showFromUrl() {
+    const index = slides.findIndex((slide) => `#${slide.id}` === location.hash);
+    show(Math.max(0, index));
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.warn('Le navigateur a refusé le plein écran.', error);
+    }
+  }
+
+  previous.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  picker.addEventListener('change', () => goTo(Number(picker.value)));
+  fullscreen.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran';
+    fullscreen.setAttribute('aria-label', label);
+    fullscreen.title = `${label} (F)`;
+    if (document.fullscreenElement) stage.focus({ preventScroll: true });
+    else fullscreen.focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', showFromUrl);
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest('select, input, textarea, [contenteditable]')) return;
+    if (event.code === 'Space' && event.target.closest('button, a')) return;
+    const destinations = { ArrowLeft: current - 1, PageUp: current - 1, ArrowRight: current + 1,
+      PageDown: current + 1, Space: current + 1, Home: 0, End: slides.length - 1 };
+    if (Object.hasOwn(destinations, event.code)) {
+      event.preventDefault();
+      goTo(destinations[event.code]);
+    } else if (event.code === 'KeyF' && !event.repeat) {
+      toggleFullscreen();
+    }
+  });
+
+  let swipeStart;
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      swipeStart = { x: event.clientX, y: event.clientY };
+      stage.setPointerCapture(event.pointerId);
+    }
+  });
+  stage.addEventListener('pointercancel', () => { swipeStart = undefined; });
+  stage.addEventListener('pointerup', (event) => {
+    if (!swipeStart || !event.isPrimary || event.pointerType !== 'touch') return;
+    const x = event.clientX - swipeStart.x;
+    const y = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) goTo(current + Math.sign(-x));
+  });
+  stage.addEventListener('click', (event) => {
+    if (!document.fullscreenElement || event.pointerType !== 'mouse' || event.target.closest('a, button')) return;
+    const { left, width } = stage.getBoundingClientRect();
+    goTo(current + (event.clientX < left + width / 4 ? -1 : 1));
+  });
+
+  showFromUrl();
+  document.body.classList.add('deck-ready');
+  const stageSize = new ResizeObserver(([{ contentRect }]) => {
+    const scale = Math.min(contentRect.width / 1280, contentRect.height / 720);
+    frame.style.setProperty('--deck-scale', scale);
+  });
+  stageSize.observe(stage);
+</script>
 </body>
 </html>
