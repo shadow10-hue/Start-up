@@ -13,19 +13,49 @@
 <body>
 <div class="pattern" aria-hidden="true"></div>
 
+<!-- ================================================================ 1. Connexion -->
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="brand big"><span class="ar" lang="ar" dir="rtl">بارد</span><span class="lat">BARED</span></div>
+    <p class="muted">On surveille, on prédit, on agit, et on le prouve.</p>
+    <form id="f-phone" class="stack" novalidate>
+      <label for="in-phone">Numéro de téléphone</label>
+      <input id="in-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required>
+      <button type="submit">Recevoir un code</button>
+    </form>
+    <form id="f-code" class="stack" novalidate hidden>
+      <label for="in-code">Code reçu par SMS (6 chiffres)</label>
+      <input id="in-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+      <div class="btns"><button type="submit">Se connecter</button><button id="btn-back" type="button" class="light">Changer de numéro</button></div>
+    </form>
+    <p id="login-msg" class="note" role="status"></p>
+    <p class="muted small">Pas de mot de passe : un code à usage unique, valable 5 minutes. Après 5 erreurs, le numéro est bloqué 15 minutes.</p>
+  </div>
+  <div id="demo-box" class="login-card demo" hidden>
+    <h2>Mode démonstration</h2>
+    <p class="muted small">Numéros fictifs. Le « SMS » s'affiche ici au lieu d'être envoyé.</p>
+    <div id="demo-sms" class="sms" hidden></div>
+    <ul id="demo-accounts" class="accounts"></ul>
+  </div>
+</section>
+
+<!-- ================================================================ application -->
+<div id="app" hidden>
 <header class="top">
   <div class="brand"><span class="ar" lang="ar" dir="rtl">بارد</span><span class="lat">BARED</span></div>
-  <span class="pill dark">Coopérative du Tadla · démo MVP</span>
+  <span id="who" class="pill dark">—</span>
   <span class="spacer"></span>
   <span id="clock" class="clock">—</span>
   <span id="conn" class="pill">connexion…</span>
+  <button id="btn-logout" type="button" class="light small-btn">Se déconnecter</button>
 </header>
+<nav id="tabs" class="tabs" aria-label="Écrans"></nav>
 
-<main class="grid">
-  <!-- colonne gauche -->
+<!-- 2-3. Mes sites + fiche site -->
+<main id="v-sites" class="grid view">
   <section class="col">
     <div class="card">
-      <div class="card-h"><h2>Mosaïque des centres</h2><span class="muted">1 étoile = 1 tank</span></div>
+      <div class="card-h"><h2>Mes sites</h2><span class="muted">1 étoile = 1 site</span></div>
       <div id="mosaic" class="mosaic"></div>
       <div class="legend">
         <span><i class="d frais"></i>Frais</span>
@@ -33,7 +63,6 @@
         <span><i class="d agir"></i>Agir (fissurée)</span>
       </div>
     </div>
-
     <div class="hero">
       <svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true">
         <g class="ring"><rect x="6" y="6" width="88" height="88"/><rect x="6" y="6" width="88" height="88" transform="rotate(45 50 50)"/></g>
@@ -48,49 +77,199 @@
     <p id="hero-ar" class="hero-ar"></p>
   </section>
 
-  <!-- colonne centrale -->
   <section class="col wide">
     <div class="card">
-      <div class="card-h"><h2 id="chart-title">Température du tank</h2>
-        <span class="keys"><span><i class="k1"></i>sonde A</span><span><i class="k2"></i>sonde B</span><span><i class="kc"></i>coupure</span></span></div>
+      <div class="card-h"><h2 id="chart-title">Température</h2>
+        <span class="keys"><span><i class="k1"></i>sonde A</span><span id="key-b"><i class="k2"></i>sonde B</span><span><i class="kc"></i>coupure</span></span></div>
+      <p id="profile-line" class="profile-line"></p>
       <svg id="chart" class="chart" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="Courbe de température"></svg>
     </div>
-
     <div class="stats">
-      <div class="stat"><span class="lbl">Temps avant refus</span><b id="m-remaining">—</b><span id="m-remaining-sub" class="sub">modèle de croissance</span></div>
-      <div class="stat"><span class="lbl">Croissance du lot</span><b id="m-growth">—</b><span class="sub">du budget toléré</span></div>
+      <div class="stat"><span id="l-s1" class="lbl">Temps avant refus</span><b id="m-remaining">—</b><span id="m-remaining-sub" class="sub">—</span></div>
+      <div class="stat"><span id="l-s2" class="lbl">Croissance du lot</span><b id="m-growth">—</b><span id="m-growth-sub" class="sub">du budget toléré</span></div>
       <div class="stat"><span class="lbl">Compresseur</span><b id="m-comp">—</b><span id="m-comp-sub" class="sub">—</span></div>
       <div class="stat"><span class="lbl">Batterie · secteur</span><b id="m-batt">—</b><span id="m-mains" class="sub">—</span></div>
     </div>
-
     <div class="card">
-      <div class="card-h"><h2>Alertes</h2><span class="muted">escalade : gérant → 10 min → gardien → frigoriste</span></div>
+      <div class="card-h"><h2>Alertes du site</h2><span id="esc-line" class="muted">—</span></div>
       <ul id="alerts" class="alerts"></ul>
     </div>
   </section>
 
-  <!-- colonne droite -->
   <section class="col">
     <div class="phone">
       <div class="phone-h"><span class="star-s"></span><div><b>Bared</b><small id="phone-to">messages envoyés</small></div></div>
-      <div id="outbox" class="outbox"></div>
+      <div id="outbox" class="outbox" aria-live="polite"></div>
+      <form id="f-reply" class="reply" novalidate>
+        <label for="reply-from" class="sr">Répondre en tant que</label>
+        <select id="reply-from"></select>
+        <label for="reply-text" class="sr">Réponse</label>
+        <input id="reply-text" maxlength="40" placeholder="1" value="1">
+        <button type="submit">Envoyer</button>
+      </form>
+      <p id="reply-res" class="reply-res" role="status"></p>
     </div>
-
+    <div id="langs" class="card langs">
+      <div class="card-h"><h2>Langue des messages</h2><span class="muted">par destinataire</span></div>
+      <div id="lang-list" class="lang-list"></div>
+    </div>
     <div class="card dark">
       <div class="card-h"><h2>Preuve</h2><span id="proof-count" class="muted">—</span></div>
-      <p class="proof-txt">Chaque relevé est signé par la puce du boîtier et chaîné au précédent : toute modification se voit.</p>
+      <p class="proof-txt">Chaque relevé est signé par la puce du boîtier et chaîné au précédent ; chaque changement de réglage est signé et chaîné aussi : toute modification se voit.</p>
       <div class="btns">
         <button id="btn-verify" type="button">Vérifier la chaîne</button>
         <a id="btn-export" class="btn ghost" href="#">Exporter le journal</a>
       </div>
-      <p id="proof-res" class="proof-res"></p>
+      <p id="proof-res" class="proof-res" role="status"></p>
     </div>
-
     <div class="card">
       <div class="card-h"><h2>Relevés refusés</h2><span class="muted">sécurité</span></div>
       <ul id="rejects" class="rejects"></ul>
     </div>
   </section>
 </main>
+
+<!-- 4. Alertes -->
+<main id="v-alertes" class="page view" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Alertes et historique</h2><span class="muted">qui a été prévenu, dans quelle langue, qui a répondu</span></div>
+    <ul id="alert-history" class="history"></ul>
+  </div>
+</main>
+
+<!-- 5. Réglages du site -->
+<main id="v-reglages" class="page view" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Réglages du site</h2>
+      <label class="inline">Site <select id="set-site"></select></label></div>
+    <p id="set-profile" class="profile-line"></p>
+    <div class="two">
+      <div>
+        <h3>Contacts et langues</h3>
+        <form id="f-contacts" class="stack" novalidate></form>
+      </div>
+      <div>
+        <h3>Seuils</h3>
+        <p id="lock-note" class="lock">Verrouillé pour garantir la preuve : seuls l'installateur et Bared peuvent modifier les seuils, et chaque changement est signé dans le journal.</p>
+        <form id="f-seuils" class="stack" novalidate></form>
+        <p id="seuils-note" class="muted small"></p>
+      </div>
+    </div>
+    <h3>Journal des réglages</h3>
+    <ul id="audit" class="audit"></ul>
+  </div>
+</main>
+
+<!-- 6. Rapports et preuve -->
+<main id="v-rapports" class="page view" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Rapports et preuve</h2></div>
+    <form id="f-report" class="row" novalidate>
+      <label>Site <select id="rep-site"></select></label>
+      <label>Mois <input id="rep-month" type="month"></label>
+      <button type="submit">Ouvrir le rapport imprimable</button>
+      <a id="rep-export" class="btn light" href="#">Exporter le journal signé</a>
+      <button id="rep-verify" type="button" class="light">Vérifier la chaîne</button>
+    </form>
+    <p id="rep-res" class="note" role="status"></p>
+    <p class="muted small">Le journal exporté se vérifie sans faire confiance à Bared : <code>python verify.py journal.json</code>.</p>
+  </div>
+</main>
+
+<!-- 7. Assistant de pose -->
+<main id="v-pose" class="page view" hidden>
+  <div class="wizard">
+    <h2>Assistant de pose</h2>
+    <form id="f-pose" class="stack" novalidate>
+      <fieldset><legend>1. Boîtier</legend>
+        <label for="p-device">Identifiant du boîtier (liste des boîtiers enrôlés non posés)</label>
+        <select id="p-device" required></select>
+      </fieldset>
+      <fieldset><legend>2. Profil métier</legend>
+        <label for="p-profile">Profil</label>
+        <select id="p-profile" required></select>
+        <p id="p-profile-note" class="muted small"></p>
+      </fieldset>
+      <fieldset><legend>3. Placement des sondes</legend>
+        <div class="placement" aria-hidden="true"><div class="tank"><span class="probe a">A</span><span class="probe b">B</span></div><div class="boxi">boîtier</div></div>
+        <p id="p-placement" class="small"></p>
+      </fieldset>
+      <fieldset><legend>4. Site et contacts</legend>
+        <label for="p-org">Organisation</label><select id="p-org" required></select>
+        <label for="p-nom">Nom du site</label><input id="p-nom" maxlength="60" required>
+        <label for="p-lieu">Lieu</label><input id="p-lieu" maxlength="80" required>
+        <label for="p-volume">Volume du tank ou du frigo (litres)</label><input id="p-volume" type="number" min="1" max="50000" required>
+        <div id="p-contacts" class="stack"></div>
+      </fieldset>
+      <fieldset><legend>5. Procédure d'urgence</legend>
+        <label class="check"><input id="p-groupe" type="checkbox"> Groupe électrogène sur place</label>
+        <label class="check"><input id="p-secours" type="checkbox"> Tank ou frigo de secours</label>
+        <label for="p-tel-l">Numéro de la laiterie (facultatif)</label><input id="p-tel-l" type="tel" inputmode="tel">
+        <label for="p-cert">N° du certificat d'étalonnage (obligatoire pour l'offre Preuve)</label><input id="p-cert" maxlength="40">
+      </fieldset>
+      <fieldset><legend>8. Accord du gérant (loi 09-08)</legend>
+        <p id="p-consent-text" class="small"></p>
+        <label class="check"><input id="p-accord" type="checkbox"> Le gérant a lu et accepte</label>
+      </fieldset>
+      <button type="submit">Enregistrer la pose (en attente)</button>
+    </form>
+    <div id="p-after" class="stack" hidden>
+      <fieldset><legend>6. Test réel obligatoire</legend>
+        <p class="small">Lancez le test, puis coupez le secteur du boîtier (simulateur : <code id="p-cmd">python simulator.py test NEW-1</code>). L'alerte doit arriver au premier contact, dans sa langue, en moins de 2 minutes.</p>
+        <button id="p-test" type="button">Lancer le test</button>
+      </fieldset>
+      <fieldset><legend>7. Photo du scellé</legend>
+        <label for="p-photo">Photo JPEG ou PNG, 2 Mo maximum</label>
+        <input id="p-photo" type="file" accept="image/jpeg,image/png">
+      </fieldset>
+      <div class="status-box"><b>État de la pose</b><span id="p-status">—</span></div>
+      <button id="p-validate" type="button">Valider la pose</button>
+    </div>
+    <p id="p-msg" class="note" role="status"></p>
+  </div>
+</main>
+
+<!-- 8. Vue réseau -->
+<main id="v-reseau" class="page view" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Vue réseau</h2><span class="muted">tous vos centres, mois du dernier relevé</span></div>
+    <div class="table-wrap"><table id="net-table"><thead><tr><th>Site</th><th>État</th><th>Incidents du mois</th><th>Alertes</th><th>Délai moyen de réponse</th><th>Refroidissement moyen d'un lot</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</main>
+
+<!-- 9. Parc -->
+<main id="v-parc" class="page view" hidden>
+  <div class="card">
+    <div class="card-h"><h2>Parc de boîtiers</h2><span class="muted">muet = aucun relevé reçu depuis 30 min</span></div>
+    <div class="table-wrap"><table id="fleet-table"><thead><tr><th>Boîtier</th><th>Site</th><th>État de pose</th><th>Profil</th><th>Batterie</th><th>Dernier relevé reçu</th><th>Version</th><th>Relevés</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h2>Nouvelle organisation</h2>
+      <form id="f-org" class="stack" novalidate>
+        <label for="o-id">Identifiant (a-z, 0-9, tiret)</label><input id="o-id" maxlength="32" required>
+        <label for="o-nom">Nom</label><input id="o-nom" maxlength="60" required>
+        <label for="o-type">Type</label><select id="o-type"><option>laiterie</option><option>cooperative</option><option>pharmacie</option><option>exportateur</option><option>transporteur</option></select>
+        <label for="o-offre">Offre</label><select id="o-offre"><option>alerte</option><option>prediction</option><option>preuve</option><option>reseau</option></select>
+        <label for="o-payeur">Qui paie</label><input id="o-payeur" maxlength="60" required>
+        <button type="submit">Créer</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Nouvel utilisateur</h2>
+      <form id="f-user" class="stack" novalidate>
+        <label for="u-phone">Téléphone</label><input id="u-phone" type="tel" required>
+        <label for="u-nom">Nom</label><input id="u-nom" maxlength="60" required>
+        <label for="u-role">Rôle</label><select id="u-role"><option value="gerant">gérant</option><option value="laiterie">laiterie</option><option value="installateur">installateur</option><option value="admin">admin</option></select>
+        <label for="u-org">Organisation</label><select id="u-org"></select>
+        <label for="u-sites">Sites (identifiants séparés par des virgules)</label><input id="u-sites" placeholder="CF-1, CF-2">
+        <label for="u-langue">Langue</label><select id="u-langue"><option value="fr">français</option><option value="darija">darija</option><option value="en">anglais</option></select>
+        <button type="submit">Créer</button>
+      </form>
+    </div>
+  </div>
+  <p id="adm-msg" class="note page-note" role="status"></p>
+</main>
+</div>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+  "a_verifier": "Configuration seulement : plage selon la cargaison, à définir avec le transporteur.",
+  "id": "camion",
+  "nom": "Camion frigorifique",
+  "disponible": false,
+  "capteurs": ["sonde_air_avant", "sonde_air_arriere", "porte", "gps", "vibration"],
+  "sondes": 2,
+  "modele": "plage",
+  "consigne_c": 4.0,
+  "plage_c": [0.0, 6.0],
+  "delai_refroidissement_h": 2,
+  "hors_plage_max_min": 20,
+  "porte_max_min": 5,
+  "regles": ["HORS_PLAGE_CUMULEE", "PORTE_OUVERTE", "TROU"],
+  "escalade": ["chauffeur", "transporteur"],
+  "escalade_delai_min": 10,
+  "actions": ["vérifier le groupe froid"],
+  "placement": "À définir.",
+  "rapport": "courbe par livraison"
+}

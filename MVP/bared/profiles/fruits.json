@@ -1,0 +1,20 @@
+{
+  "a_verifier": "Configuration seulement : plages par produit à définir avec l'entrepôt (exemple : 0–2 °C pour la pomme, 10–13 °C pour l'agrume).",
+  "id": "fruits",
+  "nom": "Entrepôt de fruits et légumes",
+  "disponible": false,
+  "capteurs": ["temperature", "humidite", "ethylene_co2_option", "porte"],
+  "sondes": 1,
+  "modele": "plage",
+  "consigne_c": 2.0,
+  "plage_c": [0.0, 4.0],
+  "delai_refroidissement_h": 12,
+  "hors_plage_max_min": 60,
+  "porte_max_min": 10,
+  "regles": ["HORS_PLAGE_CUMULEE", "PORTE_OUVERTE", "COUPURE", "TROU"],
+  "escalade": ["chef_entrepot", "frigoriste"],
+  "escalade_delai_min": 15,
+  "actions": ["vendre d'abord les lots qui vieillissent"],
+  "placement": "À définir.",
+  "rapport": "durée hors plage par chambre froide"
+}

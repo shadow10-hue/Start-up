@@ -3,12 +3,15 @@
 La clé privée de chaque boîtier (data/keys/<id>.pem) joue le rôle de la puce sécurisée ATECC608
 du vrai boîtier : le serveur ne la connaît pas, il n'a que la clé publique (data/devices.json).
 
-    python simulator.py enroll                  # crée 3 boîtiers (CF-1, CF-2, CF-3)
+    python simulator.py enroll                  # boîtiers, organisations, sites et comptes de démonstration
     python simulator.py soir                    # Ahmed : coupure à 21 h, groupe démarré à 21 h 40
     python simulator.py soir --sans-reaction    # personne ne réagit : lot perdu
+    python simulator.py soir --centre CF-1      # la même soirée chez Hassan (CF-1)
     python simulator.py fraude                  # boîtier ouvert, sonde mise dans la glace
     python simulator.py compresseur             # 4 jours : le compresseur se fatigue
-    python simulator.py demo                    # les trois en même temps
+    python simulator.py pharmacie               # PH-1 : porte restée ouverte, puis panne le week-end
+    python simulator.py demo                    # lait : les trois scénarios en même temps
+    python simulator.py test NEW-1              # test réel de la pose : coupure du secteur
     python simulator.py reset                   # efface le journal et l'état des boîtiers
 """
 from __future__ import annotations
@@ -32,14 +35,53 @@ DATA = ROOT / "data"
 KEYS = DATA / "keys"
 MAROC = timezone(timedelta(hours=1))
 
-SITES = {
-    "CF-1": {"name": "Centre de collecte n° 1", "site": "Ouled Ayad", "gerant": "Hassan",
-             "gardien": "Driss", "frigoriste": "Froid Tadla"},
-    "CF-2": {"name": "Centre de collecte n° 2", "site": "Souk Sebt", "gerant": "Ahmed",
-             "gardien": "Brahim", "frigoriste": "Froid Tadla"},
-    "CF-3": {"name": "Centre de collecte n° 3", "site": "Kasba Tadla", "gerant": "Fatima",
-             "gardien": "Mustapha", "frigoriste": "Atlas Froid"},
-}
+# Données de démonstration : personnes et numéros FICTIFS (aucun message n'est réellement envoyé).
+BOXES = ["CF-1", "CF-2", "CF-3", "PH-1", "NEW-1", "NEW-2"]   # NEW-x : enrôlés, pas encore posés
+INSTALLER = "+212600000021"
+ORGS = [
+    {"id": "laiterie-tadla", "nom": "Laiterie du Tadla (démo)", "type": "laiterie", "offre": "reseau",
+     "payeur": "la laiterie"},
+    {"id": "pharmacie-amal", "nom": "Pharmacie Al Amal (démo)", "type": "pharmacie", "offre": "preuve",
+     "payeur": "la pharmacie"},
+    {"id": "bared", "nom": "Bared", "type": "cooperative", "offre": "alerte", "payeur": "—"},
+]
+
+
+def _c(role, nom, tel, langue):
+    return {"role": role, "nom": nom, "tel": tel, "langue": langue}
+
+
+DEMO_SITES = [
+    {"device": "CF-1", "org": "laiterie-tadla", "nom": "Centre de collecte n° 1", "lieu": "Ouled Ayad",
+     "profile": "lait", "volume_l": 2000, "installer": INSTALLER,
+     "contacts": [_c("gerant", "Hassan", "+212600000011", "fr"), _c("gardien", "Driss", "+212600000031", "darija"),
+                  _c("frigoriste", "Froid Tadla", "+212600000041", "fr")]},
+    {"device": "CF-2", "org": "laiterie-tadla", "nom": "Centre de collecte n° 2", "lieu": "Souk Sebt",
+     "profile": "lait", "volume_l": 2000, "installer": INSTALLER,
+     "contacts": [_c("gerant", "Ahmed", "+212600000012", "darija"), _c("gardien", "Brahim", "+212600000032", "darija"),
+                  _c("frigoriste", "Froid Tadla", "+212600000041", "fr")]},
+    {"device": "CF-3", "org": "laiterie-tadla", "nom": "Centre de collecte n° 3", "lieu": "Kasba Tadla",
+     "profile": "lait", "volume_l": 3000, "installer": INSTALLER,
+     "contacts": [_c("gerant", "Fatima", "+212600000013", "darija"), _c("gardien", "Mustapha", "+212600000033", "darija"),
+                  _c("frigoriste", "Atlas Froid", "+212600000042", "fr")]},
+    {"device": "PH-1", "org": "pharmacie-amal", "nom": "Pharmacie Al Amal", "lieu": "Fquih Ben Salah",
+     "profile": "pharmacie", "volume_l": 150, "installer": INSTALLER,
+     "contacts": [_c("pharmacien", "Dr Salma", "+212600000014", "fr"), _c("adjoint", "Youssra", "+212600000034", "fr"),
+                  _c("frigoriste", "Froid Tadla", "+212600000041", "fr")]},
+]
+DEMO_USERS = [
+    {"phone": "+212600000001", "nom": "Admin Bared", "role": "admin", "org": "bared", "langue": "fr"},
+    {"phone": "+212600000002", "nom": "Laiterie du Tadla", "role": "laiterie", "org": "laiterie-tadla", "langue": "fr"},
+    {"phone": "+212600000011", "nom": "Hassan", "role": "gerant", "org": "laiterie-tadla", "sites": ["CF-1"],
+     "langue": "fr"},
+    {"phone": "+212600000012", "nom": "Ahmed", "role": "gerant", "org": "laiterie-tadla", "sites": ["CF-2"],
+     "langue": "darija"},
+    {"phone": "+212600000013", "nom": "Fatima", "role": "gerant", "org": "laiterie-tadla", "sites": ["CF-3"],
+     "langue": "darija"},
+    {"phone": "+212600000014", "nom": "Dr Salma", "role": "gerant", "org": "pharmacie-amal", "sites": ["PH-1"],
+     "langue": "fr"},
+    {"phone": INSTALLER, "nom": "Karim", "role": "installateur", "org": "bared", "langue": "fr"},
+]
 print_lock = threading.Lock()
 
 
@@ -52,6 +94,7 @@ def say(*a):
 class Box:
     def __init__(self, dev: str, url: str):
         self.dev, self.url = dev, url.rstrip("/")
+        self.version = 1 if dev.startswith("CF-") else 2     # v2 : capteur de porte (frigo)
         self.key = protocol.load_private((KEYS / f"{dev}.pem").read_bytes())
         self.state_path = KEYS / f"{dev}.state.json"
         st = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
@@ -60,11 +103,13 @@ class Box:
         self.last_ts = st.get("last_ts", 0)
         self.last_rec = st.get("last_rec")
 
-    def send(self, ts, t1, t2, amps, mains, lid, batt) -> dict:
-        rec = protocol.sign({"v": protocol.VERSION, "device": self.dev, "seq": self.seq + 1, "ts": int(ts),
-                             "t1": int(round(t1 * 10)), "t2": int(round(t2 * 10)), "amps": int(amps),
-                             "mains": bool(mains), "lid": bool(lid), "batt": int(batt), "prev": self.prev},
-                            self.key)
+    def send(self, ts, t1, t2, amps, mains, lid, batt, door=False) -> dict:
+        r = {"v": self.version, "device": self.dev, "seq": self.seq + 1, "ts": int(ts),
+             "t1": int(round(t1 * 10)), "t2": int(round(t2 * 10)), "amps": int(amps),
+             "mains": bool(mains), "lid": bool(lid), "batt": int(batt), "prev": self.prev}
+        if self.version >= 2:
+            r["door"] = bool(door)
+        rec = protocol.sign(r, self.key)
         status, body = post(self.url + "/api/readings", rec)
         if status != 201:
             say(f"[{self.dev}] relevé n° {rec['seq']} refusé ({status}) : {body.get('error')}")
@@ -207,19 +252,89 @@ def scenario_compresseur(url, pause, days=4, dev="CF-1"):
     say(f"[{dev}] fin du scénario « compresseur »")
 
 
+class Fridge:
+    """Réfrigérateur de pharmacie : thermostat 4–6 °C ; porte ouverte = réchauffement rapide."""
+
+    def __init__(self, temp: float = 5.0, ambient: float = 24.0):
+        self.temp, self.ambient, self.comp = temp, ambient, False
+
+    def step(self, minutes: float, powered: bool, door: bool) -> bool:
+        if powered:
+            if self.temp > 6.0:
+                self.comp = True
+            elif self.temp < 4.0:
+                self.comp = False
+        else:
+            self.comp = False
+        h = minutes / 60
+        k_warm = 0.9 if door else 0.12
+        if self.comp:
+            self.temp -= 0.8 * (self.temp + 2.0) * h
+        self.temp += k_warm * (self.ambient - self.temp) * h
+        return self.comp
+
+
+def scenario_pharmacie(url, pause, dev="PH-1"):
+    """Samedi : porte restée ouverte 9 min à 10 h. Panne de 20 h au dimanche 10 h, personne sur place."""
+    box, rng = Box(dev, url), random.Random(4)
+    t0 = start_ts(box, datetime(2026, 12, 19, 8, 0, tzinfo=MAROC))
+    fr = Fridge()
+    say(f"[{dev}] scénario « pharmacie » à partir du {fmt(t0)}")
+    for i in range(0, 26 * 60 + 3, 3):               # samedi 08:00 → dimanche 10:00, un relevé toutes les 3 min
+        ts = t0 + i * 60
+        minute = 8 * 60 + i
+        door = 10 * 60 <= minute < 10 * 60 + 9
+        cut = 20 * 60 <= minute < 34 * 60
+        if minute == 10 * 60:
+            say(f"[{dev}] {fmt(ts)} la porte du réfrigérateur reste ouverte")
+        if minute == 20 * 60:
+            say(f"[{dev}] {fmt(ts)} panne de courant, pharmacie fermée")
+        if minute == 34 * 60:
+            say(f"[{dev}] {fmt(ts)} le courant revient")
+        fr.step(3, powered=not cut, door=door)
+        t = fr.temp + noise(rng, .05)
+        box.send(ts, t, t, 0, not cut, False, 100 if not cut else max(20, 100 - i // 20), door)
+        time.sleep(pause)
+    say(f"[{dev}] fin du scénario « pharmacie »")
+
+
+def scenario_test(url, dev):
+    """Test réel de la pose : le boîtier envoie un relevé normal, puis secteur coupé, puis secteur revenu."""
+    box = Box(dev, url)
+    now = max(int(time.time()), box.last_ts + 60)
+    say(f"[{dev}] test de pose : relevé normal")
+    box.send(now, 5.0, 5.0, 0, True, False, 100)
+    time.sleep(1)
+    say(f"[{dev}] test de pose : l'installateur coupe le secteur")
+    r = box.send(now + 60, 5.1, 5.1, 0, False, False, 99)
+    say(f"[{dev}] état côté serveur : {r.get('status')}")
+    time.sleep(2)
+    box.send(now + 120, 5.1, 5.1, 0, True, False, 99)
+    say(f"[{dev}] secteur rebranché. Regardez l'écran « Pose » : le test doit être « réussi ».")
+
+
 # ---------------------------------------------------------------- commandes
 def enroll():
     KEYS.mkdir(parents=True, exist_ok=True)
     reg_path = DATA / "devices.json"
     reg = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else {}
-    for dev, info in SITES.items():
+    for dev in BOXES:
         kp = KEYS / f"{dev}.pem"
         if not kp.exists():
             kp.write_bytes(protocol.private_pem(protocol.new_private_key()))
         key = protocol.load_private(kp.read_bytes())
-        reg[dev] = info | {"pubkey": protocol.public_pem(key)}
-        say(f"{dev} enrôlé : {info['name']} · {info['site']}")
+        reg[dev] = {"pubkey": protocol.public_pem(key)}
     reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    from bared.service import Bared
+    app = Bared(DATA / "bared.db", reg_path)
+    app.seed_demo(ORGS, DEMO_SITES, DEMO_USERS)
+    app.db.close()
+    for s in DEMO_SITES:
+        say(f"{s['device']} enrôlé et posé : {s['nom']} · {s['lieu']} (profil {s['profile']})")
+    say("NEW-1, NEW-2 enrôlés, pas encore posés (pour l'assistant de pose).")
+    say("Comptes de démonstration (numéros fictifs) :")
+    for u in DEMO_USERS:
+        say(f"   {u['phone']}  {u['nom']:<18} {u['role']}")
     say("Clés privées : data/keys/ (côté boîtier). Clés publiques : data/devices.json (côté serveur).")
 
 
@@ -232,11 +347,13 @@ def reset():
 
 def main():
     ap = argparse.ArgumentParser(description="Simulateur de boîtiers Bared")
-    ap.add_argument("cmd", choices=["enroll", "reset", "soir", "fraude", "compresseur", "demo"])
+    ap.add_argument("cmd", choices=["enroll", "reset", "soir", "fraude", "compresseur", "pharmacie", "demo", "test"])
+    ap.add_argument("device", nargs="?", help="test : boîtier à tester (ex. NEW-1)")
     ap.add_argument("--url", default="http://127.0.0.1:8765")
     ap.add_argument("--pause", type=float, default=None, help="secondes réelles entre deux relevés")
     ap.add_argument("--sans-reaction", action="store_true")
     ap.add_argument("--jusqua", help="soir : s'arrêter à cette heure (ex. 21:20), pour commenter en direct")
+    ap.add_argument("--centre", default="CF-2", help="soir : centre concerné (CF-1, CF-2 ou CF-3)")
     a = ap.parse_args()
 
     if a.cmd == "enroll":
@@ -251,9 +368,16 @@ def main():
         if a.jusqua:
             h, m = (int(x) for x in a.jusqua.split(":"))
             stop = h * 60 + m + (24 * 60 if h < 12 else 0)
-        scenario_soir(a.url, 0.3 if a.pause is None else a.pause, react=not a.sans_reaction, stop=stop)
+        scenario_soir(a.url, 0.3 if a.pause is None else a.pause, react=not a.sans_reaction, dev=a.centre, stop=stop)
     elif a.cmd == "fraude":
         scenario_fraude(a.url, 0.3 if a.pause is None else a.pause)
+    elif a.cmd == "pharmacie":
+        scenario_pharmacie(a.url, 0.05 if a.pause is None else a.pause)
+    elif a.cmd == "test":
+        if not a.device or not (KEYS / f"{a.device}.pem").exists():
+            say("Indiquez un boîtier enrôlé, ex. : python simulator.py test NEW-1")
+            sys.exit(1)
+        scenario_test(a.url, a.device)
     elif a.cmd == "compresseur":
         scenario_compresseur(a.url, 0.01 if a.pause is None else a.pause)
     else:

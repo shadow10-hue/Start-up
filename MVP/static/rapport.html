@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bared · rapport mensuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&amp;family=Readex+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/rapport.js" defer></script>
+</head>
+<body class="report">
+<main class="rep">
+  <header class="rep-h">
+    <div class="brand"><span class="ar" lang="ar" dir="rtl">بارد</span><span class="lat">BARED</span></div>
+    <div><h1 id="r-title">Rapport mensuel</h1><p id="r-sub" class="muted">—</p></div>
+    <button id="r-print" type="button" class="noprint">Imprimer</button>
+  </header>
+  <p id="r-err" class="note bad"></p>
+  <section class="rep-kpis">
+    <div class="stat"><span class="lbl">Alertes</span><b id="k-alertes">—</b><span id="k-alertes-sub" class="sub">—</span></div>
+    <div class="stat"><span class="lbl">Délai moyen de réponse</span><b id="k-delai">—</b><span class="sub">de l'alerte à « J'agis » ou « 1 »</span></div>
+    <div class="stat"><span class="lbl">Litres concernés</span><b id="k-litres">—</b><span class="sub">estimation : volume du tank × incidents</span></div>
+    <div class="stat"><span class="lbl">Chaîne signée</span><b id="k-preuve">—</b><span id="k-preuve-sub" class="sub">—</span></div>
+  </section>
+  <section class="two">
+    <div class="card"><h2>Alertes par type</h2><table id="t-types"><tbody></tbody></table></div>
+    <div class="card"><h2>Qui a répondu</h2><table id="t-resp"><tbody></tbody></table></div>
+  </section>
+  <section class="two">
+    <div class="card"><h2>Santé du compresseur</h2><p id="r-comp" class="small">—</p></div>
+    <div class="card"><h2>Températures du mois</h2><p id="r-temp" class="small">—</p></div>
+  </section>
+  <p class="muted small">Chiffres calculés à partir du journal signé du boîtier. Les litres concernés sont une estimation
+    (volume déclaré à la pose × nombre d'incidents critiques), pas une perte constatée. Le modèle de « temps avant refus » est illustratif
+    et doit être calibré avec la laiterie.</p>
+</main>
+</body>
+</html>

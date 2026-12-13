@@ -1,0 +1,20 @@
+{
+  "a_verifier": "Seuils repères (bonnes pratiques et modèle de Ratkowsky illustratif) : à calibrer avec la laiterie avant tout usage réel.",
+  "id": "lait",
+  "nom": "Centre de collecte de lait",
+  "disponible": true,
+  "capteurs": ["sonde_a", "sonde_b", "courant_compresseur", "secteur", "ouverture"],
+  "sondes": 2,
+  "modele": "ratkowsky",
+  "consigne_c": 4.0,
+  "plage_c": [0.0, 4.0],
+  "delai_refroidissement_h": 4,
+  "hors_plage_max_min": 30,
+  "porte_max_min": 2,
+  "regles": ["COUPURE", "COMPRESSEUR_ARRET", "REFUS_PROBABLE", "SONDES_DESACCORD", "OUVERTURE", "REFROIDISSEMENT_LENT", "COMPRESSEUR_FATIGUE", "TROU"],
+  "escalade": ["gerant", "gardien", "frigoriste"],
+  "escalade_delai_min": 10,
+  "actions": ["démarrer le groupe électrogène", "transférer le lait vers un tank de secours", "demander une collecte anticipée à la laiterie"],
+  "placement": "Sonde A au fond du tank près de la vanne de sortie, sonde B à mi-hauteur près de l'agitateur. Pince ampèremétrique sur la phase du compresseur. Contact d'ouverture sur le couvercle du boîtier.",
+  "rapport": "courbe de chaque lot pour la laiterie"
+}

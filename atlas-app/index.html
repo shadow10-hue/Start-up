@@ -268,6 +268,301 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 .pstep .avatar.cur{background:var(--verm);color:#fff}.pstep .avatar.own{background:var(--indigo);color:#fff}.pstep .avatar.off{background:var(--stone-100);color:var(--ink-3)}
 label.btn{display:flex;align-items:center;justify-content:center}
 .lnk{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;cursor:pointer;text-align:left}.lnk:last-child{border-bottom:0}
+
+/* ===== style v0.3 : plus raffiné (verre dépoli, courbes de niveau de l'Atlas, ombres douces) ===== */
+:root{--r-md:14px;--r-lg:20px;--r-xl:28px;--topo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath stroke-opacity='.07' d='M-10 240C50 200 100 225 150 175S250 100 300 130 380 190 430 150'/%3E%3Cpath stroke-opacity='.06' d='M-10 260C55 222 105 245 155 198S255 125 305 155 385 212 430 175'/%3E%3Cpath stroke-opacity='.05' d='M-10 280C60 245 110 265 160 222S260 150 310 180 390 235 430 200'/%3E%3Cpath stroke-opacity='.07' d='M-10 120C40 95 90 120 140 80S230 20 280 50 360 100 430 60'/%3E%3Cpath stroke-opacity='.05' d='M-10 142C45 118 95 142 145 104S235 46 285 76 365 124 430 86'/%3E%3C/g%3E%3C/svg%3E");
+  --shadow-1:0 1px 1px rgba(11,24,48,.04),0 10px 28px -14px rgba(11,24,48,.18);
+  --shadow-2:0 2px 6px rgba(11,24,48,.06),0 30px 60px -26px rgba(11,24,48,.45)}
+body{background:radial-gradient(130% 55% at 50% -8%,#E6EBF4 0%,var(--stone-50) 60%) fixed;letter-spacing:-.003em}
+#app{background:transparent}
+h1,.t-xl{letter-spacing:-.005em}
+main{padding:16px 16px 20px}
+.appbar{background:rgba(16,33,66,.82);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.chip-lang{border-color:rgba(255,255,255,.22);color:#E3E8F2;background:rgba(255,255,255,.06);padding:4px 11px}
+/* surfaces */
+.card,.mcard,.kpi,.group{border-radius:var(--r-lg);background:linear-gradient(180deg,#FFFFFF,#FBFCFE);box-shadow:var(--shadow-1),inset 0 0 0 1px rgba(20,41,80,.07)}
+.mcard{padding:16px;gap:12px}
+.mcard .mi{width:38px;height:38px;border-radius:12px;background:linear-gradient(180deg,var(--indigo-50),var(--indigo-100));color:var(--indigo)}
+.mcard.bad .mi{background:linear-gradient(180deg,var(--verm-50),var(--verm-100))}
+.mcard .ml{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}.mcard .mv{font-size:16px}
+.kpi{padding:16px}.kpi b{font-size:34px;letter-spacing:-.03em}
+.kpi.acc{background:var(--topo) center/360px auto,linear-gradient(140deg,var(--indigo-800),var(--indigo-950));box-shadow:var(--shadow-2)}
+.callout{background:linear-gradient(90deg,var(--indigo-50),rgba(241,244,249,.35));border:1px solid rgba(20,41,80,.08);box-shadow:none;border-radius:var(--r-md)}
+.tint{background:linear-gradient(180deg,var(--indigo-50),#F7F9FC);border:1px solid rgba(20,41,80,.07)}
+.eyebrow{letter-spacing:.16em;font-size:11px}
+.sec{margin:26px 4px 12px}
+.sec h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+/* boutons */
+.btn{transition:transform .12s,box-shadow .2s,background .2s;letter-spacing:.005em}
+.btn-primary{background:linear-gradient(180deg,#22407A,var(--indigo));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -14px rgba(20,41,80,.8)}
+.btn-accent{background:linear-gradient(180deg,#F25A26,var(--verm));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 30px -14px rgba(230,60,13,.8)}
+.btn-secondary{background:#fff;box-shadow:inset 0 0 0 1px rgba(20,41,80,.14),0 1px 2px rgba(11,24,48,.05)}
+.btn-tonal{background:var(--indigo-100)}
+.btn-lg{font-size:18px;border-radius:18px}
+.seg,.catrow,.tile,.chipd{transition:box-shadow .15s,background .15s,transform .1s}
+.seg{border-radius:var(--r-md)}
+.seg.on,.chipd.sel,.checkrow .box.on{background:linear-gradient(180deg,#22407A,var(--indigo))}
+.catrow{border-radius:18px}
+.catrow.on,.tile.on{background:#fff;box-shadow:inset 0 0 0 2px var(--indigo),0 10px 24px -14px rgba(20,41,80,.5)}
+.inp{transition:box-shadow .15s;box-shadow:inset 0 0 0 1px rgba(20,41,80,.14)}
+.inp:focus{outline:0;box-shadow:inset 0 0 0 2px var(--indigo),0 0 0 4px rgba(20,41,80,.08)}
+.digit{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--indigo),0 6px 14px -10px rgba(20,41,80,.6);background:#fff}
+/* héros de l'accueil */
+.hero{background:var(--topo) center 30%/440px auto,radial-gradient(120% 95% at 85% -5%,#2B4C8A 0%,var(--indigo) 42%,var(--indigo-950) 100%);border-radius:0 0 36px 36px;padding:8px 22px 40px;box-shadow:0 24px 40px -30px rgba(11,24,48,.8)}
+.hero::after{background:radial-gradient(circle,rgba(230,60,13,.16),transparent 68%);right:-80px;top:-90px;width:260px;height:260px}
+.hero .company{font-size:26px;letter-spacing:0;margin-top:2px}
+.demo-tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#C9D2E3;border:1px solid rgba(201,210,227,.28);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.04)}
+.gval{font-size:60px;letter-spacing:-.04em}
+.pill-ok{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.okcard{background:rgba(255,255,255,.78);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-radius:22px;box-shadow:var(--shadow-2),inset 0 0 0 1px rgba(255,255,255,.7)}
+.okcard .ring{background:linear-gradient(180deg,var(--indigo-50),var(--indigo-100))}
+.alertcard{background:linear-gradient(135deg,#F35C28 0%,var(--verm) 50%,var(--verm-700) 100%);border-radius:22px}
+.predict{background:var(--topo) center/400px auto,linear-gradient(140deg,var(--indigo-800),var(--indigo-950));border-radius:22px;padding:18px;box-shadow:var(--shadow-2)}
+/* alerte */
+.status{border-radius:var(--r-xl);box-shadow:var(--shadow-2);padding:22px}
+.st-ok{background:var(--topo) center/360px auto,linear-gradient(140deg,var(--indigo-800),var(--indigo-950))}
+.st-alert{background:linear-gradient(135deg,#F35C28,var(--verm) 55%,var(--verm-700))}
+.msg{border-radius:22px 22px 22px 8px;background:#fff;box-shadow:var(--shadow-1),inset 0 0 0 1px rgba(20,41,80,.07)}
+.msg[dir=rtl]{border-radius:22px 22px 8px 22px}
+.avatar{background:linear-gradient(180deg,var(--indigo-50),var(--indigo-100))}
+.empty{text-align:center;padding:30px 22px}
+.empty .ring{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,var(--indigo-50),var(--indigo-100));color:var(--indigo);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.empty b{display:block;font-size:17px;margin-bottom:4px}
+/* barre d'onglets flottante */
+nav.tabs{bottom:calc(10px + env(safe-area-inset-bottom));margin:0 12px 10px;border-radius:26px;padding:6px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 20px 44px -20px rgba(11,24,48,.5),inset 0 0 0 1px rgba(20,41,80,.08)}
+.tab{min-height:56px;font-size:11.5px;border-radius:20px}
+.tab .pb{width:54px;height:30px;transition:background .2s,color .2s}
+.tab.on::before{display:none}
+.tab.on .pb{background:linear-gradient(180deg,#22407A,var(--indigo));color:#fff;box-shadow:0 8px 16px -8px rgba(20,41,80,.7)}
+.toast{background:rgba(11,24,48,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);bottom:calc(104px + env(safe-area-inset-bottom))}
+.sheet{border-radius:30px 30px 0 0}
+.push{border-radius:20px;background:rgba(16,33,66,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+/* accueil (sans compte) : plein écran, plus de bande blanche en bas */
+.welcome{margin:-16px -16px -20px;min-height:100vh;min-height:100dvh;background:var(--topo) center 62%/560px auto,radial-gradient(120% 70% at 50% 0%,#2B4C8A 0%,var(--indigo) 38%,var(--indigo-950) 100%)}
+.welcome h1{font-size:33px;letter-spacing:0;word-spacing:.04em}
+.welcome .feat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 14px;margin-top:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.splash{background:var(--topo) center/520px auto,radial-gradient(120% 80% at 50% 30%,#2B4C8A,var(--indigo-950))}
+
+/* ===== v0.4 : plus vif — couleurs d'accent, animations, profondeur ===== */
+:root{--ice:#3D9BFF;--ice-100:#E3F0FF;--amber:#F6A623;--amber-100:#FFF2DB;--mint:#12B89A;--mint-100:#DCF7F1;--violet:#7B61FF;--violet-100:#ECE8FF;--flame:#FF7A45;
+  --ease:cubic-bezier(.2,.85,.25,1.15);--ease-out:cubic-bezier(.16,1,.3,1)}
+/* fond vivant */
+body{background:radial-gradient(60% 40% at 0% 0%,rgba(61,155,255,.13),transparent 70%),radial-gradient(55% 35% at 100% 12%,rgba(123,97,255,.10),transparent 70%),radial-gradient(70% 40% at 50% 100%,rgba(255,122,69,.07),transparent 70%),var(--stone-50) fixed}
+/* entrée des écrans : les blocs montent en cascade */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+main.enter>*,main.enter>.stack>*,main.enter>.stack-l>*,main.enter .mgrid>*,main.enter .grid-2>*,main.enter .chain li,main.enter .lrow{animation:fadeUp .6s var(--ease-out) both}
+main.enter>*:nth-child(2),main.enter>.stack>*:nth-child(2),main.enter>.stack-l>*:nth-child(2),main.enter .mgrid>*:nth-child(2),main.enter .grid-2>*:nth-child(2),main.enter .chain li:nth-child(2),main.enter .lrow:nth-child(2){animation-delay:.07s}
+main.enter>*:nth-child(3),main.enter>.stack>*:nth-child(3),main.enter>.stack-l>*:nth-child(3),main.enter .mgrid>*:nth-child(3),main.enter .grid-2>*:nth-child(3),main.enter .chain li:nth-child(3),main.enter .lrow:nth-child(3){animation-delay:.14s}
+main.enter>*:nth-child(4),main.enter>.stack>*:nth-child(4),main.enter>.stack-l>*:nth-child(4),main.enter .mgrid>*:nth-child(4),main.enter .grid-2>*:nth-child(4),main.enter .chain li:nth-child(4),main.enter .lrow:nth-child(4){animation-delay:.21s}
+main.enter>*:nth-child(n+5),main.enter>.stack>*:nth-child(n+5),main.enter>.stack-l>*:nth-child(n+5),main.enter .grid-2>*:nth-child(n+5){animation-delay:.28s}
+main.enter.v-home>.hero{animation:fadeIn .5s ease both}
+/* héros : aurore qui bouge lentement */
+.hero>*{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;width:340px;height:340px;left:-120px;top:40px;border-radius:50%;background:radial-gradient(circle,rgba(61,155,255,.35),transparent 65%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero::after{animation:drift2 11s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,-40px) scale(1.15)}100%{transform:translate(220px,30px) scale(.95)}}
+@keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-70px,60px) scale(1.2)}}
+/* jauge : l'arc se dessine, le curseur respire */
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.garc{stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+main.enter .garc{animation:draw 1.3s var(--ease-out) .15s both}
+.gknob{filter:drop-shadow(0 0 8px rgba(255,255,255,.8));animation:knob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gknob.hot{filter:drop-shadow(0 0 10px rgba(255,90,40,.95))}
+@keyframes knob{50%{transform:scale(1.18)}}
+.gval{background:linear-gradient(180deg,#fff 30%,#BFD9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+main.enter .gcenter{animation:pop .7s var(--ease) .35s both}
+.sdraw{stroke-dasharray:1;stroke-dashoffset:0}
+main.enter .sdraw{animation:draw 1.6s ease-out .3s both}
+/* cartes : couleur par capteur, relief au survol */
+.mcard,.kpi,.card,.catrow,.tile{transition:transform .25s var(--ease),box-shadow .25s}
+.mcard:hover,.kpi:hover,.catrow:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(11,24,48,.35),inset 0 0 0 1px rgba(20,41,80,.08)}
+.mcard.i-bolt .mi{background:linear-gradient(135deg,var(--amber-100),#FFE3AE);color:#B86E00}
+.mcard.i-thermo .mi{background:linear-gradient(135deg,var(--ice-100),#C9E1FF);color:#1667C7}
+.mcard.i-cal .mi{background:linear-gradient(135deg,var(--violet-100),#D9D1FF);color:#5A40E0}
+.mcard.i-signal .mi{background:linear-gradient(135deg,var(--mint-100),#BDEFE3);color:#0B8A73}
+.mcard.bad .mi{background:linear-gradient(135deg,#FFD9C9,var(--verm-100));color:var(--verm-700);animation:shake 2.2s ease-in-out infinite}
+.mcard.bad{box-shadow:0 0 0 2px rgba(230,60,13,.35),0 18px 34px -18px rgba(230,60,13,.5)}
+@keyframes shake{0%,84%,100%{transform:none}88%{transform:rotate(-10deg)}92%{transform:rotate(9deg)}96%{transform:rotate(-5deg)}}
+.kpi b{background:linear-gradient(120deg,var(--indigo),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi.acc b{background:linear-gradient(180deg,#fff,#BFD9FF);-webkit-background-clip:text;background-clip:text}
+/* boutons : reflet qui passe, onde au toucher */
+.btn,.seg,.catrow,.tile,.chipd,.tab,.alertcard{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.btn-accent::after,.btn-primary.btn-lg::after,.alertcard::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sheen 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.btn-accent{background:linear-gradient(120deg,#FF7A45,var(--verm) 55%,#D9300A);background-size:200% 100%;animation:gshift 6s ease-in-out infinite}
+@keyframes gshift{50%{background-position:100% 0}}
+.btn:hover{filter:brightness(1.06)}
+/* alerte : lueur qui bat, en-tête vivant */
+.alertcard{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(230,60,13,.18),0 22px 40px -14px rgba(230,60,13,.85)}}
+.alertcard .ring{animation:wiggle 1.8s ease-in-out infinite}
+@keyframes wiggle{0%,70%,100%{transform:none}75%{transform:rotate(-12deg)}85%{transform:rotate(10deg)}}
+.st-alert{background:linear-gradient(120deg,#FF7A45,var(--verm) 45%,#B92E07,var(--verm));background-size:250% 100%;animation:gshift 5s ease-in-out infinite}
+.status .title{font-size:40px;letter-spacing:-.02em}
+.chain .avatar.cur{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(230,60,13,.55)}100%{box-shadow:0 0 0 12px rgba(230,60,13,0)}}
+.chain .avatar.own{background:linear-gradient(135deg,var(--mint),#0B8A73)}
+.badge.b-ok{background:var(--mint-100);color:#0B7A66}
+.msg{position:relative}
+main.enter .msg{animation:bubble .55s var(--ease) .1s both}
+@keyframes bubble{from{opacity:0;transform:translateY(14px) scale(.92);transform-origin:bottom left}to{opacity:1;transform:none}}
+.okcard .ring{background:linear-gradient(135deg,var(--mint-100),#BDEFE3);color:#0B8A73}
+/* écran « incident fermé » : coche qui éclate */
+main.enter.v-done .status .ic-xl{animation:pop .7s var(--ease) .15s both}
+main.enter.v-done .status{position:relative;overflow:hidden}
+main.enter.v-done .status::after{content:"";position:absolute;left:50%;top:62px;width:60px;height:60px;margin-left:-30px;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:burst .9s ease-out .25s both;pointer-events:none}
+@keyframes burst{from{transform:scale(.5);opacity:1}to{transform:scale(4);opacity:0}}
+/* onglets : pastille qui rebondit */
+main.enter+nav .tab.on .pb{animation:pop .5s var(--ease)}
+.tab.on{color:var(--indigo)}
+.tab .dot{animation:ring 1.4s ease-out infinite}
+/* sélection dans les formulaires */
+.catrow.on,.tile.on,.seg.on,.chipd.sel{animation:pop .35s var(--ease)}
+.catrow.on{box-shadow:inset 0 0 0 2px var(--indigo),0 0 0 5px rgba(61,155,255,.18),0 14px 28px -16px rgba(20,41,80,.55)}
+.obstep span.c{background:linear-gradient(90deg,var(--verm),var(--flame));transform-origin:left;animation:grow .6s var(--ease-out)}
+.obstep span.d{background:linear-gradient(90deg,var(--indigo),var(--ice))}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+/* bienvenue : aurores, emblème qui flotte */
+.welcome{position:relative;overflow:hidden}
+.welcome>*{position:relative;z-index:1}
+.welcome::before,.welcome::after{content:"";position:absolute;border-radius:50%;filter:blur(30px);pointer-events:none;z-index:0}
+.welcome::before{width:360px;height:360px;left:-140px;top:-80px;background:radial-gradient(circle,rgba(61,155,255,.45),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.welcome::after{width:320px;height:320px;right:-150px;top:260px;background:radial-gradient(circle,rgba(255,122,69,.38),transparent 65%);animation:drift2 12s ease-in-out infinite alternate}
+.welcome .emb{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+.welcome h1{background:linear-gradient(120deg,#fff 40%,#BFD9FF 70%,#FFB899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome .feat{animation:fadeUp .7s var(--ease-out) both}
+.welcome .feat:nth-of-type(1){animation-delay:.15s}.welcome .feat:nth-of-type(2){animation-delay:.28s}.welcome .feat:nth-of-type(3){animation-delay:.41s}
+.welcome .feat .fi{background:linear-gradient(135deg,rgba(61,155,255,.28),rgba(61,155,255,.08));color:#A9D0FF}
+.welcome .feat .fi.v{background:linear-gradient(135deg,rgba(255,122,69,.35),rgba(255,122,69,.1));color:#FFB899}
+.welcome h1,.welcome .tagline,.welcome .wm{animation:fadeUp .7s var(--ease-out) both}
+/* prédiction : barre de chargement qui scintille */
+.predict::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--ice),var(--violet),transparent);background-size:200% 100%;animation:scan 2.6s linear infinite}
+@keyframes scan{from{background-position:200% 0}to{background-position:-200% 0}}
+.predict .chip-lang{background:rgba(123,97,255,.25);border-color:rgba(171,155,255,.5)}
+/* toasts, feuille, notification */
+.toast{animation:toastIn .4s var(--ease)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}
+.scrim{animation:fadeIn .25s ease}
+.sheet{animation:up .4s var(--ease-out)}
+.chipd.on{background:linear-gradient(135deg,var(--verm-100),#FFD9C9)}
+.empty .ring{animation:float 4s ease-in-out infinite}
+.demo-tag{background:linear-gradient(90deg,rgba(61,155,255,.18),rgba(123,97,255,.18))}
+
+/* ===== v0.5 : accent bleu glacier #A5F2F3 = rgb(165, 242, 243) ; le rouge reste réservé aux alertes ===== */
+:root{--cyan:#A5F2F3;--cyan-rgb:165,242,243;--cyan-300:#7FE3E6;--cyan-600:#2BB5BB;--cyan-ink:#0B6B70;--cyan-100:#E4FBFB;--cyan-50:#F2FDFD;
+  --ice:var(--cyan-600);--ice-100:var(--cyan-100);--violet:var(--cyan-300);--violet-100:var(--cyan-100);--mint:var(--cyan-600);--mint-100:var(--cyan-100)}
+body{background:radial-gradient(60% 40% at 0% 0%,rgba(var(--cyan-rgb),.30),transparent 70%),radial-gradient(55% 35% at 100% 15%,rgba(var(--cyan-rgb),.18),transparent 70%),radial-gradient(70% 40% at 50% 100%,rgba(20,41,80,.06),transparent 70%),var(--stone-50) fixed}
+/* bouton principal d'action : glacier sur texte indigo (contraste élevé) */
+.btn-accent{background:linear-gradient(120deg,#C8F8F8,var(--cyan) 50%,var(--cyan-300));background-size:200% 100%;color:var(--indigo);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 30px -14px rgba(var(--cyan-rgb),.85)}
+.btn-accent::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent)}
+.tagline b{color:var(--cyan)}
+.welcome h1{background:linear-gradient(120deg,#fff 35%,var(--cyan) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome::before{background:radial-gradient(circle,rgba(var(--cyan-rgb),.40),transparent 65%)}
+.welcome::after{background:radial-gradient(circle,rgba(var(--cyan-rgb),.22),transparent 65%)}
+.welcome .feat .fi,.welcome .feat .fi.v{background:linear-gradient(135deg,rgba(var(--cyan-rgb),.30),rgba(var(--cyan-rgb),.08));color:var(--cyan)}
+.hero::before{background:radial-gradient(circle,rgba(var(--cyan-rgb),.32),transparent 65%)}
+.hero::after{background:radial-gradient(circle,rgba(var(--cyan-rgb),.20),transparent 68%)}
+/* jauge et courbe : glacier quand tout va bien, rouge en alerte */
+.garc[stroke="#fff"]{stroke:var(--cyan);filter:drop-shadow(0 0 7px rgba(var(--cyan-rgb),.8))}
+.gknob:not(.hot){fill:var(--cyan);filter:drop-shadow(0 0 9px rgba(var(--cyan-rgb),.95))}
+.gval{background:linear-gradient(180deg,#fff 25%,var(--cyan));-webkit-background-clip:text;background-clip:text}
+.sdraw{stroke:var(--cyan)}
+.pill-ok::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.demo-tag{background:rgba(var(--cyan-rgb),.12);border-color:rgba(var(--cyan-rgb),.35);color:var(--cyan)}
+/* cartes : toute la famille glacier */
+.mcard.i-bolt .mi,.mcard.i-door .mi,.mcard.i-thermo .mi,.mcard.i-cal .mi,.mcard.i-signal .mi,.okcard .ring,.empty .ring,.avatar{background:linear-gradient(135deg,var(--cyan-100),var(--cyan));color:var(--cyan-ink)}
+.kpi b{background:linear-gradient(120deg,var(--indigo),var(--cyan-600));-webkit-background-clip:text;background-clip:text}
+.kpi.acc b{background:linear-gradient(180deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text}
+.badge.b-ok{background:var(--cyan-100);color:var(--cyan-ink)}
+.chain .avatar.own{background:linear-gradient(135deg,var(--cyan),var(--cyan-600));color:var(--indigo)}
+.predict::after{background:linear-gradient(90deg,transparent,var(--cyan),transparent);background-size:200% 100%}
+.predict .chip-lang{background:rgba(var(--cyan-rgb),.16);border-color:rgba(var(--cyan-rgb),.5);color:var(--cyan)!important}
+.chip-lang{border-color:rgba(var(--cyan-rgb),.4);color:var(--cyan)}
+.obstep span.c{background:linear-gradient(90deg,var(--cyan-600),var(--cyan))}
+.obstep span.d{background:linear-gradient(90deg,var(--indigo),var(--cyan-600))}
+.catrow.on{box-shadow:inset 0 0 0 2px var(--indigo),0 0 0 5px rgba(var(--cyan-rgb),.55),0 14px 28px -16px rgba(20,41,80,.55)}
+.chipd.on{background:linear-gradient(135deg,var(--cyan-100),var(--cyan));color:var(--indigo)}
+.tab.on .pb{background:linear-gradient(135deg,var(--indigo),#1E3B70);color:var(--cyan)}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--cyan-600),0 0 0 4px rgba(var(--cyan-rgb),.45)}
+button:focus-visible{outline-color:var(--cyan-600)}
+.callout{background:linear-gradient(90deg,var(--cyan-50),rgba(242,253,253,.4));border-color:rgba(43,181,187,.25)}
+.tint{background:linear-gradient(180deg,var(--cyan-50),#F7FDFD);border-color:rgba(43,181,187,.2)}
+.sec a,.sec button{color:var(--cyan-ink)}
+.toast{background:rgba(11,24,48,.92);box-shadow:0 0 0 1px rgba(var(--cyan-rgb),.25),var(--shadow-2)}
+.splash{background:var(--topo) center/520px auto,radial-gradient(120% 80% at 50% 30%,#1E3B70,var(--indigo-950))}
+
+/* ===== mise en page adaptative : téléphone (défaut), tablette, PC ===== */
+@media (min-width:640px){
+  #app{max-width:760px}
+  main{padding:20px 24px 28px}
+  .hero{margin:-20px -24px 0;padding:10px 32px 44px}
+  .welcome{margin:-20px -24px -28px}
+  .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .v-report .grid-2{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  #app{max-width:1320px;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"bar bar" "side main";column-gap:28px;padding:0 28px 28px}
+  #app>.appbar{grid-area:bar;margin:0 -28px 24px;padding:14px 32px;border-radius:0 0 24px 24px}
+  #app>main{grid-area:main;padding:0;min-width:0}
+  #app:not(:has(nav.tabs)){display:block;padding:0;max-width:none}
+  #app>main.v-ob,#app>main.v-signin{margin-inline:auto;padding:36px 24px 28px;max-width:640px}
+  #app:not(:has(nav.tabs))>.appbar{margin:0;border-radius:0}
+  /* menu latéral à la place de la barre du bas */
+  nav.tabs{grid-area:side;position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:4px;margin:0;padding:10px;border-radius:24px}
+  .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:6px 10px;font-size:15px;border-radius:16px}
+  .tab .pb{width:42px;height:38px;border-radius:12px}
+  .tab:hover{background:rgba(var(--cyan-rgb),.18)}
+  .tab .dot{top:10px;left:40px;right:auto}
+  /* accueil : jauge à gauche, état du site à droite */
+  main.v-home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  main.v-home>*{grid-column:2}
+  main.v-home>.hero{grid-column:1;grid-row:1 / span 8;margin:0;border-radius:32px;padding:22px 30px 40px;position:sticky;top:96px}
+  main.v-home>.alertcard,main.v-home>.okcard{margin:0 0 4px;width:100%}
+  main.v-home>.sec:first-of-type{margin-top:22px}
+  .gauge{width:280px;height:250px}.gval{font-size:72px}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* alerte : message et réponses à gauche, chaîne d'appel à droite */
+  main.v-alert>.stack{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+  main.v-alert>.stack>*{grid-column:1;margin-top:0!important}
+  main.v-alert>.stack>.card:last-child{grid-column:2;grid-row:1 / span 6;position:sticky;top:96px}
+  main.v-alert>.stack>.stack-s:has(.btn-lg){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  main.v-alert>.stack>.stack-s:has(.btn-lg)>*{margin-top:0}
+  /* rapport, réglages, fermeture : contenu centré et aéré */
+  main.v-report>.stack,main.v-close>.stack,main.v-done>.stack{max-width:860px}
+  main.v-settings>.stack-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start}
+  main.v-settings>.stack-l>*{margin-top:0!important}
+  main.v-settings>.stack-l>.btn,main.v-settings>.stack-l>p{grid-column:1 / -1;max-width:420px}
+  main.v-close .grid-2{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* bienvenue et inscription : colonne centrée sur grand écran */
+  .welcome{margin:0;min-height:100vh;padding-inline:max(24px,calc(50% - 280px));justify-content:center}
+  .welcome>div[style*="margin-top:auto"]{margin-top:12px!important}
+  main.v-ob,main.v-signin{max-width:640px;margin:0 auto;width:100%;padding:28px 24px}
+  .obnav{background:linear-gradient(to top,var(--stone-50) 70%,rgba(246,247,249,0))}
+  /* feuille de démo : fenêtre centrée */
+  .scrim{align-items:center}
+  .sheet{border-radius:28px;max-width:520px}
+  .toast{bottom:32px}
+  .push{left:auto;right:28px;transform:none;width:380px;top:96px;animation:fadeUp .4s var(--ease-out)}
+}
+.simu{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--ink-2);background:var(--cyan-50);border:1px dashed var(--cyan-600);border-radius:14px;padding:10px 12px}
+.simu .ic{color:var(--cyan-ink);flex:none;margin-top:1px}.simu b{color:var(--cyan-ink)}
+.chatwrap .simu{margin-top:10px}
+/* mode connecté */
+.live-chip{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--cyan-100);color:var(--cyan-ink)}
+.live-alert.on .live-chip{background:rgba(230,60,13,.1);color:#B42E08}
+.live-tag{background:rgba(var(--cyan-rgb),.22);color:#fff}
+.live-alert.on{box-shadow:0 0 0 2px rgba(230,60,13,.55),var(--shadow,0 6px 20px rgba(20,41,80,.08))}
+.bubble-live{background:var(--cyan-50);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+main.v-live .hero{margin:0 0 12px;border-radius:32px;padding-top:18px}
+.live-site{min-width:0}
+.live-r{margin-top:12px}
+@media (min-width:1024px){main.v-live .live-site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}main.v-live .live-r{margin-top:0}main.v-live .live-r>.sec:first-child{margin-top:0}}
+@media (min-width:1024px){#app>main.v-srv{margin-inline:auto;padding:36px 24px 28px;max-width:640px}}
 </style>
 </head>
 <body>
@@ -276,6 +571,8 @@ label.btn{display:flex;align-items:center;justify-content:center}
 <script type="module">
 /* Un module a deja sa propre portee : pas de bloc englobant. */
 import * as E from './src/escalade.js';
+import * as R from './src/regles.js';
+import * as B from './src/serveur.js';
 const $app = document.getElementById('app'), $layer = document.getElementById('layer');
 const store = { get(k, d) { try { const v = localStorage.getItem('atlas-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('atlas-' + k, JSON.stringify(v)); } catch (e) {} } };
 /* Echappe toute valeur inseree dans du HTML. Defini tot : tout ce qui
@@ -297,25 +594,94 @@ const ic = (k, c) => '<svg class="ic ' + (c || '') + '" viewBox="0 0 24 24" aria
 const LANGS = { ar: 'Darija · العربية', lat: 'Darija · latin', fr: 'Français', en: 'English' };
 const SHORT = { ar: 'دارجة', lat: 'Darija', fr: 'FR', en: 'EN' };
 const CHAIN = E.CHAIN;
-const NAME = { gerant: 'Vous', gardien: 'Karim · gardien', frigoriste: 'Hamid · frigoriste', laiterie: 'Laiterie · qualité' };
-const FIRST = { gerant: 'Ahmed', gardien: 'Karim', frigoriste: 'Hamid', laiterie: 'La laiterie' };
-const INC = {
-  temp: { b: 'Température haute', title: 'Température trop haute', val: '8,6 °C', start: 0,
-    fr: 'Le tank n° 2 est à 8,6 °C depuis 25 min (plage 2 à 4 °C). Vérifiez le groupe froid maintenant.', en: 'Tank 2 has been at 8.6 °C for 25 min (range 2 to 4 °C). Check the cooling unit now.',
-    lat: 'Salam, t-tank 2 fih 8,6 daraja mn 25 dqiqa (khasso bin 2 w 4). Chouf l-frigo daba.', ar: 'السلام، التانك 2 فيه 8,6 درجة من 25 دقيقة (خاصو بين 2 و 4). شوف الفريكو دابا.' },
-  cool: { b: 'Collecte : refroidit mal', title: 'Refroidissement trop lent', val: '11 °C après 1 h', start: 0,
-    fr: 'Après la collecte de 18 h, le tank est encore à 11 °C au bout d\'1 h (attendu : 7 °C). Le compresseur ne suit pas.', en: 'After the 6 pm collection, the tank is still at 11 °C after 1 h (expected 7 °C). The compressor is not keeping up.',
-    lat: 'Salam, mn b3d jjem3 dyal 6, t-tank mazal fih 11 daraja mn b3d sa3a (khasso 7). L-compresseur ma tab3ch.', ar: 'السلام، من بعد الجمع ديال 6، التانك مازال فيه 11 درجة من بعد ساعة (خاصو 7). الكومبريسور ما تابعش.' },
-  power: { b: 'Coupure de courant', title: 'Coupure de courant', val: 'Secteur coupé', start: 2,
-    fr: 'Coupure de courant au centre depuis 21:02. Le boîtier tient sur batterie, mais le tank ne refroidit plus. Lancez le groupe électrogène ou appelez l\'ONEE.', en: 'Power cut at the centre since 21:02. The box is on battery, but the tank is no longer cooling. Start the generator or call ONEE.',
-    lat: 'Salam, d-dow ma9tou3 f l-markaz mn 21:02. T-tank ma b9ach kaybrd. Chghel l-groupe wla 3ayet l-ONEE.', ar: 'السلام، الضو مقطوع ف المركز من 21:02. التانك ما بقاش كيبرد. شغل الكروب ولا عيط للمكتب ديال الضو.' },
-  mute: { b: 'Boîtier muet', title: 'Boîtier muet', val: 'Aucun signal · 15 min', start: 15,
-    fr: 'Le boîtier n\'envoie plus rien depuis 15 min (courant ou réseau). Dernier relevé : 3,4 °C à 20:45. Passez vérifier le tank.', en: 'The box has sent nothing for 15 min (power or network). Last reading: 3.4 °C at 8:45 pm. Please go and check the tank.',
-    lat: 'Salam, l-jihaz ma b9ach kaysifet walou mn 15 dqiqa. Douz chouf t-tank.', ar: 'السلام، الجهاز ما بقاش كيصيفط والو من 15 دقيقة. دوز شوف التانك.' },
-  probe: { b: 'Sonde débranchée', title: 'Sonde débranchée', val: 'Sonde hors du lait', start: 0,
-    fr: 'La sonde du tank n° 2 est débranchée ou n\'est plus dans le lait. Les relevés ne sont plus valables : remettez-la en place.', en: 'The tank 2 probe is unplugged or out of the milk. Readings are no longer valid: put it back.',
-    lat: 'Salam, s-sonde dyal t-tank 2 m9lou3a wla kharja mn l-7lib. Rj3ha f blastha.', ar: 'السلام، السوند ديال التانك 2 مقلوعة ولا خارجة من الحليب. رجعها ف بلاصتها.' }
+/* ---------- vocabulaire par métier : l'alerte parle de VOTRE équipement ---------- */
+const VOC = {
+  lait: { EQ: { fr: 'Le tank', en: 'The tank', lat: 't-tank', ar: 'التانك' }, de: { fr: 'du tank', en: 'the tank', lat: 't-tank', ar: 'التانك' }, prod: { lat: 'l-7lib', ar: 'الحليب' }, r2: 'gardien', r4: 'Laiterie · qualité', f4: 'La laiterie' },
+  pharma: { EQ: { fr: 'Le réfrigérateur à médicaments', en: 'The medicine fridge', lat: 'l-frigo dyal d-dwa', ar: 'الفريكو ديال الدوا' }, de: { fr: 'du réfrigérateur à médicaments', en: 'the medicine fridge', lat: 'l-frigo dyal d-dwa', ar: 'الفريكو ديال الدوا' }, prod: { lat: 'd-dwa', ar: 'الدوا' }, r2: 'pharmacien adjoint', r4: 'Responsable qualité', f4: 'Le responsable qualité' },
+  resto: { EQ: { fr: 'La chambre froide', en: 'The cold room', lat: 'chambre froide', ar: 'الشومبر فروا' }, de: { fr: 'de la chambre froide', en: 'the cold room', lat: 'chambre froide', ar: 'الشومبر فروا' }, prod: { lat: 'l-makla', ar: 'الماكلة' }, r2: 'employé de nuit', r4: 'Propriétaire', f4: 'Le propriétaire' },
+  entrepot: { EQ: { fr: 'La chambre froide', en: 'The cold room', lat: 'chambre froide', ar: 'الشومبر فروا' }, de: { fr: 'de la chambre froide', en: 'the cold room', lat: 'chambre froide', ar: 'الشومبر فروا' }, prod: { lat: 'l-khodra w l-fakya', ar: 'الخضرة والفاكية' }, r2: 'gardien', r4: 'Responsable d\'entrepôt', f4: 'Le responsable' },
+  commerce: { EQ: { fr: 'La vitrine réfrigérée', en: 'The display fridge', lat: 'l-vitrine', ar: 'الفيترينة' }, de: { fr: 'de la vitrine réfrigérée', en: 'the display fridge', lat: 'l-vitrine', ar: 'الفيترينة' }, prod: { lat: 's-sl3a', ar: 'السلعة' }, r2: 'responsable de nuit', r4: 'Responsable magasin', f4: 'Le responsable' },
+  camion: { EQ: { fr: 'La caisse frigorifique', en: 'The refrigerated box', lat: 'l-caisse dyal l-camion', ar: 'الكيس ديال الكاميو' }, de: { fr: 'de la caisse frigorifique', en: 'the refrigerated box', lat: 'l-caisse dyal l-camion', ar: 'الكيس ديال الكاميو' }, prod: { lat: 's-sl3a', ar: 'السلعة' }, r2: 'chauffeur', r4: 'Transporteur', f4: 'Le transporteur' }
 };
+const catOf = () => (typeof S !== 'undefined' && S && S.profile && VOC[S.profile.cat]) ? S.profile.cat : 'lait';
+const SV = () => R.seuilsDe(catOf());
+const vo = () => VOC[catOf()];
+const num = (x, l) => (l === 'en' ? String(x) : String(x).replace('.', ','));
+const low1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+/* Noms de la chaîne d'appel : ceux saisis à l'inscription, sinon les noms de démo. */
+const people = () => {
+  const c = (typeof S !== 'undefined' && S && S.profile && S.profile.contacts) || [], v = vo();
+  const nm = (i, d) => (c[i] && c[i].name ? c[i].name.split(' · ')[0] : d);
+  // 4e maillon : la table SX de la v4 (un seul endroit pour ces libellés)
+  let top = [v.r4, v.f4]; try { if (SX[catOf()]) top = SX[catOf()].top; } catch (e) { /* SX pas encore défini */ }
+  return { first: { gerant: 'Ahmed', gardien: nm(1, 'Karim'), frigoriste: nm(2, 'Hamid'), laiterie: top[1] },
+    name: { gerant: 'Vous', gardien: nm(1, 'Karim') + ' · ' + v.r2, frigoriste: nm(2, 'Hamid') + ' · frigoriste', laiterie: top[0] } };
+};
+const NAME = new Proxy({}, { get: (o, k) => people().name[k] });
+const FIRST = new Proxy({}, { get: (o, k) => people().first[k] });
+/* Relevés de démo : la valeur affichée sort des règles de src/regles.js, pas d'un chiffre écrit à la main. */
+const demoSeries = (k) => {
+  const s = SV(), out = [];
+  if (k === 'door') for (let t = -20; t <= 0; t++) out.push({ t, temp: 3.4, door: t >= -6 });
+  if (k === 'oor') for (let t = -1440; t <= 0; t += 6) out.push({ t, temp: t >= -48 && t < -6 ? s.hi + 1.6 : 3.4 });
+  return out;
+};
+const ruleValue = (k) => { const hit = R.evaluer(catOf(), demoSeries(k), 0).find((x) => x.cle === k); return hit ? hit.valeur : 0; };
+const ACT = {
+  temp: { pharma: { fr: 'Vérifiez le réfrigérateur et ne délivrez pas les produits avant avis.', en: 'Check the fridge and do not dispense the products until advised.', lat: 'Chouf l-frigo w ma tbi3ch d-dwa 7ta ygoulou lik.', ar: 'شوف الفريكو وما تبيعش الدوا حتى يقولو ليك.' },
+    _: { fr: 'Vérifiez le groupe froid maintenant.', en: 'Check the cooling unit now.', lat: 'Chouf l-frigo daba.', ar: 'شوف الفريكو دابا.' } },
+  oor: { pharma: { fr: 'Ne délivrez pas ces produits avant avis du pharmacien responsable.', en: 'Do not dispense these products until the responsible pharmacist decides.', lat: 'Ma tbi3ch had d-dwa 7ta ygoul l-pharmacien.', ar: 'ما تبيعش هاد الدوا حتى يقول الفرمسيان.' },
+    _: { fr: 'Vérifiez les produits avant de les utiliser ou de les vendre.', en: 'Check the products before using or selling them.', lat: 'Chouf s-sl3a qbel ma tbi3ha.', ar: 'شوف السلعة قبل ما تبيعها.' } },
+  power: { pharma: { fr: 'Mettez les produits dans un autre réfrigérateur si possible.', en: 'Move the products to another fridge if you can.', lat: 'Dir d-dwa f frigo akhor ila 9derti.', ar: 'دير الدوا ف فريكو آخر إلا قدرتي.' },
+    _: { fr: 'Lancez le groupe électrogène ou appelez l\'ONEE.', en: 'Start the generator or call ONEE.', lat: 'Chghel l-groupe wla 3ayet l-ONEE.', ar: 'شغل الكروب ولا عيط للمكتب ديال الضو.' } }
+};
+const actOf = (k, l) => (ACT[k][catOf()] || ACT[k]._)[l];
+const INCDEF = {
+  temp: () => { const s = SV(), v = Math.round((s.hi + 4.6) * 10) / 10, V = vo();
+    return { b: 'Température haute', title: 'Température trop haute', val: num(v) + ' °C', g: v, start: 0,
+      fr: V.EQ.fr + ' est à ' + num(v) + ' °C depuis 25 min (plage ' + s.lo + ' à ' + s.hi + ' °C). ' + actOf('temp', 'fr'),
+      en: V.EQ.en + ' has been at ' + v + ' °C for 25 min (range ' + s.lo + ' to ' + s.hi + ' °C). ' + actOf('temp', 'en'),
+      lat: 'Salam, ' + V.EQ.lat + ' fih ' + num(v) + ' daraja mn 25 dqiqa (khasso bin ' + s.lo + ' w ' + s.hi + '). ' + actOf('temp', 'lat'),
+      ar: 'السلام، ' + V.EQ.ar + ' فيه ' + num(v) + ' درجة من 25 دقيقة (خاصو بين ' + s.lo + ' و ' + s.hi + '). ' + actOf('temp', 'ar') }; },
+  cool: () => ({ b: 'Collecte : refroidit mal', title: 'Refroidissement trop lent', val: '11 °C après 1 h', g: 11, start: 0,
+    fr: 'Après la collecte de 18 h, le tank est encore à 11 °C au bout d\'1 h (attendu : 7 °C). Le compresseur ne suit pas.', en: 'After the 6 pm collection, the tank is still at 11 °C after 1 h (expected 7 °C). The compressor is not keeping up.',
+    lat: 'Salam, mn b3d jjem3 dyal 6, t-tank mazal fih 11 daraja mn b3d sa3a (khasso 7). L-compresseur ma tab3ch.', ar: 'السلام، من بعد الجمع ديال 6، التانك مازال فيه 11 درجة من بعد ساعة (خاصو 7). الكومبريسور ما تابعش.' }),
+  door: () => { const s = SV(), n = ruleValue('door'), V = vo();
+    return { b: 'Porte ouverte', title: 'Porte restée ouverte', val: 'Ouverte · ' + n + ' min', g: Math.round((s.hi + 0.8) * 10) / 10, start: 0, n,
+      fr: 'La porte ' + V.de.fr + ' est ouverte depuis ' + n + ' min (limite : ' + s.porteMax + ' min). Fermez-la maintenant.',
+      en: 'The door of ' + V.de.en + ' has been open for ' + n + ' min (limit ' + s.porteMax + ' min). Close it now.',
+      lat: 'Salam, l-bab dyal ' + V.de.lat + ' m7loul mn ' + n + ' dqiqa. Sedo daba.',
+      ar: 'السلام، الباب ديال ' + V.de.ar + ' محلول من ' + n + ' دقيقة. سدو دابا.' }; },
+  oor: () => { const s = SV(), n = ruleValue('oor'), V = vo();
+    return { b: 'Hors plage sur 24 h', title: 'Trop longtemps hors plage', val: n + ' min hors plage / 24 h', g: Math.round((s.hi + 1.6) * 10) / 10, start: 0, n,
+      fr: 'Temps hors de la plage ' + s.lo + '–' + s.hi + ' °C sur les dernières 24 h : ' + n + ' min (limite : ' + s.horsPlageMax + ' min). ' + actOf('oor', 'fr'),
+      en: 'Time outside the ' + s.lo + '–' + s.hi + ' °C range over the last 24 h: ' + n + ' min (limit ' + s.horsPlageMax + ' min). ' + actOf('oor', 'en'),
+      lat: 'Salam, ' + V.prod.lat + ' bqa ' + n + ' dqiqa barra ' + s.lo + '–' + s.hi + ' daraja f 24 sa3a. ' + actOf('oor', 'lat'),
+      ar: 'السلام، ' + V.prod.ar + ' بقا ' + n + ' دقيقة برا ' + s.lo + '–' + s.hi + ' درجة ف 24 ساعة. ' + actOf('oor', 'ar') }; },
+  power: () => { const s = SV(), V = vo();
+    return { b: 'Coupure de courant', title: 'Coupure de courant', val: 'Secteur coupé', g: Math.round((s.hi + 2.2) * 10) / 10, start: 2,
+      fr: 'Coupure de courant depuis 21:02. Le boîtier tient sur batterie, mais ' + low1(V.EQ.fr) + ' ne refroidit plus. ' + actOf('power', 'fr'),
+      en: 'Power cut since 21:02. The box is on battery, but ' + V.de.en + ' is no longer cooling. ' + actOf('power', 'en'),
+      lat: 'Salam, d-dow ma9tou3 mn 21:02. ' + V.EQ.lat + ' ma b9ach kaybred. ' + actOf('power', 'lat'),
+      ar: 'السلام، الضو مقطوع من 21:02. ' + V.EQ.ar + ' ما بقاش كيبرد. ' + actOf('power', 'ar') }; },
+  mute: () => { const V = vo();
+    return { b: 'Boîtier muet', title: 'Boîtier muet', val: 'Aucun signal · 15 min', g: null, start: 15,
+      fr: 'Le boîtier n\'envoie plus rien depuis 15 min (courant ou réseau). Dernier relevé : 3,4 °C à 20:45. Passez vérifier ' + low1(V.EQ.fr) + '.',
+      en: 'The box has sent nothing for 15 min (power or network). Last reading: 3.4 °C at 8:45 pm. Please go and check ' + V.de.en + '.',
+      lat: 'Salam, l-jihaz ma b9ach kaysifet walou mn 15 dqiqa. Douz chouf ' + V.de.lat + '.',
+      ar: 'السلام، الجهاز ما بقاش كيصيفط والو من 15 دقيقة. دوز شوف ' + V.de.ar + '.' }; },
+  probe: () => { const V = vo(), lait = catOf() === 'lait';
+    return { b: 'Sonde débranchée', title: 'Sonde débranchée', val: lait ? 'Sonde hors du lait' : 'Sonde débranchée', g: null, start: 0,
+      fr: 'La sonde ' + V.de.fr + ' est débranchée ou ' + (lait ? 'n\'est plus dans le lait' : 'mal placée') + '. Les relevés ne sont plus valables : remettez-la en place.',
+      en: 'The probe of ' + V.de.en + ' is unplugged or ' + (lait ? 'out of the milk' : 'misplaced') + '. Readings are no longer valid: put it back.',
+      lat: 'Salam, s-sonde dyal ' + V.de.lat + ' m9lou3a wla machi f blastha. Rj3ha f blastha.',
+      ar: 'السلام، السوند ديال ' + V.de.ar + ' مقلوعة ولا ماشي ف بلاصتها. رجعها ف بلاصتها.' }; }
+};
+/* INC[k] fabrique l'incident pour le métier du profil ; seules les règles du métier sont proposées. */
+const INC = new Proxy({}, { get: (o, k) => (typeof k === 'string' && INCDEF[k] ? INCDEF[k]() : undefined) });
+const VALS = new Proxy({}, { get: (o, k) => (INC[k] ? INC[k].g : undefined) });
+const incKeys = () => SV().regles.filter((k) => INCDEF[k]);
+const okSub = (l) => { const s = SV(); return { fr: '3,4 °C · plage ' + s.lo + ' à ' + s.hi + ' °C', en: '3.4 °C · range ' + s.lo + ' to ' + s.hi + ' °C', lat: '3,4 daraja · bin ' + s.lo + ' w ' + s.hi, ar: '3,4 درجة · بين ' + s.lo + ' و ' + s.hi }[l]; };
 const KEYS = { fr: ' Tapez 1 si vous y allez, 2 si vous ne pouvez pas.', en: ' Press 1 if you are going, 2 if you cannot.', lat: ' Dghet 1 ila ghadi tmchi, 2 ila ma t9derch.', ar: ' ضغط 1 إلا غادي تمشي، 2 إلا ما تقدرش.' };
 const PRE = {
   noanswer: { fr: (n) => n + ' n\'a pas répondu. ', en: (n) => n + ' did not answer. ', lat: (n) => n + ' ma jawbch. ', ar: (n) => n + ' ما جاوبش. ' },
@@ -326,10 +692,10 @@ const PRE = {
 const RELANCE = { fr: (v) => 'Le problème continue (' + v + '). Êtes-vous toujours dessus ? 1 oui, 2 non.', en: (v) => 'The problem is still there (' + v + '). Are you still on it? 1 yes, 2 no.', lat: (v) => 'Mazal l-mochkil (' + v + '). Wach mazal nta 3lih? 1 ah, 2 la.', ar: (v) => 'مازال المشكل (' + v + '). واش مازال نتا عليه؟ 1 اه، 2 لا.' };
 const FIXED = { fr: 'Température revenue dans la plage (3,4 °C). Fermez l\'incident avec sa cause.', en: 'Temperature back in range (3.4 °C). Please close the incident with its cause.', lat: 'L-7arara rj3at mzyana (3,4). Sedd l-incident w goul s-sabab.', ar: 'الحرارة رجعات مزيانة (3,4). سد الحادث وقول السبب.' };
 const T = {
-  fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer et signer', recheck: 'Atlas revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
-  en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save and sign', recheck: 'Atlas checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
-  lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel w sena', recheck: 'Atlas ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
-  ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل وسني', recheck: 'أطلس غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
+  fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer', recheck: 'Atlas revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
+  en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save', recheck: 'Atlas checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
+  lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel', recheck: 'Atlas ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
+  ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل', recheck: 'أطلس غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
 };
 const CK = ['bolt', 'door', 'wrench', 'drop', 'thermo', 'x'];
 const fresh = E.fresh;
@@ -369,6 +735,8 @@ const doClose = () => {
   if (S.cause === null) { toast('Choisissez d\'abord la cause.'); return; }
   const done = { inc: S.done.inc + 1, saved: S.done.saved + S.saved, lost: S.done.lost + S.lost };
   store.set('done', done);
+  const r1 = S.ev.find((e) => e.kind === 'reply' && e.key === 1), d = new Date();
+  store.set('hist', [{ m: thisMonth(), d: String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'), h: hh(now()), title: cur().title, cause: S.cause, saved: S.saved, lost: S.lost, by: r1 ? r1.by : null, react: r1 ? Math.max(0, r1.at - cur().start) : null }].concat(store.get('hist', [])).slice(0, 100));
   const next = E.closeInc(S, now());
   set({ closed: next.closed, g: 'done', done, ev: next.ev });
 };
@@ -416,41 +784,51 @@ const chainRows = () => CHAIN.map((p, i) => {
   const badge = st[0] === 'own' ? 'b-ok' : st[0] === 'cur' ? 'b-alert' : 'b-warn b-plain';
   return '<li><span class="avatar ' + st[0] + '">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge ' + badge + '">' + st[1] + '</span></li>';
 }).join('');
-const history = () => '<h1 class="t-lg" style="margin:4px 0 12px">Alertes</h1><div class="card" style="padding:4px 16px">' + [
-  ...(S.closed && S.inc ? [['Aujourd\'hui · ' + hh(now()), esc(cur().title) + ' · fermé', 'Cause : ' + esc(T.fr.causes[S.cause]) + ' · ' + esc(S.saved) + ' L sauvés']] : []),
-  ['09/12 · 03:40', 'Sonde débranchée', 'Remise en place par Ahmed en 6 min · signé'],
-  ['02/12 · 18:55', 'Refroidissement trop lent', 'Karim a tapé 1 · compresseur relancé · 0 L jeté'],
-  ['27/11 · 14:00', 'Prédiction : usure du compresseur', 'Rendez-vous pris avec Froid Tadla']
-].map((r) => '<div class="lrow"><div class="grow stack-s"><div class="t-xs faint">' + r[0] + '</div><div class="strong">' + r[1] + '</div><div class="t-sm muted">' + r[2] + '</div></div></div>').join('') + '</div>';
+const history = () => {
+  const H = store.get('hist', []);
+  const qui = (r) => r.by ? (r.by === 'gerant' ? 'vous' : FIRST[r.by]) : null;
+  return '<h1 class="t-lg" style="margin:4px 0 12px">Alertes</h1>' + (H.length
+    ? '<div class="card" style="padding:4px 16px">' + H.map((r) => '<div class="lrow"><div class="grow stack-s"><div class="t-xs faint">' + esc(r.d) + ' · ' + esc(r.h) + '</div><div class="strong">' + esc(r.title) + ' · fermé</div><div class="t-sm muted">Cause : ' + esc(T.fr.causes[r.cause]) + (qui(r) ? ' · pris en charge par ' + esc(qui(r)) + (r.react !== null ? ' en ' + esc(r.react) + ' min' : '') : '') + ' · ' + esc(r.saved) + ' L sauvés, ' + esc(r.lost) + ' L jetés</div></div></div>').join('') + '</div>'
+    : '<div class="card empty"><div class="ring">' + ic('bell') + '</div><b>Aucun incident fermé</b><div class="t-sm muted">Les incidents fermés sur ce téléphone apparaîtront ici, avec leur cause et le temps de réaction.</div></div>');
+};
 V.close = () => {
   const t = T[S.lang];
   return '<div class="stack"><button class="btn btn-ghost" style="margin-left:-10px" data-a="go:alert">' + ic('back', 'ic-s') + 'Retour</button><h1 dir="' + dir() + '" class="t-lg">' + t.cause + '</h1><div dir="' + dir() + '" class="grid-2">'
     + t.causes.map((c, i) => '<button class="tile' + (S.cause === i ? ' on' : '') + '" data-a="cause:' + i + '">' + ic(CK[i], 'ic-l') + '<span>' + c + '</span></button>').join('') + '</div>'
     + '<div class="card stack">' + stepper(U().a, S.saved, 'saved', U().s1) + stepper(U().b, S.lost, 'lost', U().s2) + '</div>'
     + '<button class="btn btn-primary btn-lg" aria-disabled="' + (S.cause === null) + '" data-a="close">' + t.save + '</button>'
-    + '<p class="t-xs faint" style="margin:0;text-align:center">' + (S.cause === null ? 'Choisissez une cause pour fermer.' : 'Fermeture signée et inscrite au journal.') + '</p></div>';
+    + '<p class="t-xs faint" style="margin:0;text-align:center">' + (S.cause === null ? 'Choisissez une cause pour fermer.' : 'Fermeture inscrite au journal de ce téléphone.') + '</p></div>';
 };
 const stepper = (l, v, k, s) => '<div class="stepper"><span class="t-sm muted grow">' + l + '</span><button class="btn btn-secondary" data-a="step:' + k + ':-' + s + '" aria-label="moins">−</button><span class="val">' + v + '</span><button class="btn btn-secondary" data-a="step:' + k + ':' + s + '" aria-label="plus">+</button></div>';
 V.done = () => '<div class="stack" style="padding-top:16px"><div class="status st-ok" style="text-align:center;padding:30px 20px"><div style="display:flex;justify-content:center">' + ic('check', 'ic-xl') + '</div><div class="title">Incident fermé</div><div>Cause : ' + T.fr.causes[S.cause] + ' · ' + S.saved + ' ' + U().u + ' sauvés · ' + S.lost + ' ' + U().u + ' perdus · signé à ' + hh(now()) + '</div></div>'
-  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, ' + sx().who + ' voit l\'incident fermé, Atlas reste en surveillance.</div>'
+  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour et Atlas reste en surveillance.</div>'
   + '<button class="btn btn-primary btn-lg" data-a="go:report">Voir le rapport</button><button class="btn btn-ghost btn-block" data-a="go:home">Retour à l\'accueil</button></div>';
-V.report = () => '<div class="stack"><h1 class="t-lg" style="margin-top:4px">Décembre</h1><div class="grid-2">'
-  + '<div class="kpi acc"><div class="t-xs faint">Incidents</div><b>' + (2 + S.done.inc) + '</b></div>' + kpi('Réaction médiane', '7 min') + kpi(U().a, (U().base + S.done.saved) + ' ' + U().u) + kpi(U().b, S.done.lost + ' ' + U().u) + '</div>'
-  + '<button class="btn btn-primary btn-lg" data-a="go:mod:conformite">' + ic('download', 'ic-s') + 'Rapport signé (PDF)</button>'
-  + '<p class="t-xs faint" style="margin:0">Le QR code du rapport permet à ' + sx().who + ' ou à l\'assureur de vérifier que les relevés n\'ont pas été modifiés.</p></div>';
+const median = (a) => { if (!a.length) return null; const t = a.slice().sort((x, y) => x - y), m = t.length >> 1; return t.length % 2 ? t[m] : Math.round((t[m - 1] + t[m]) / 2); };
+const thisMonth = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+V.report = () => {
+  const H = store.get('hist', []).filter((r) => r.m === thisMonth());
+  const med = median(H.map((r) => r.react).filter((x) => typeof x === 'number'));
+  const sum = (k) => H.reduce((n, r) => n + (+r[k] || 0), 0);
+  const mois = new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  return '<div class="stack"><div><div class="eyebrow">Rapport du mois</div><h1 class="t-xl" style="margin-top:6px;text-transform:capitalize">' + esc(mois) + '</h1></div><div class="grid-2">'
+    + '<div class="kpi acc"><div class="t-xs faint">Incidents fermés</div><b>' + H.length + '</b></div>' + kpi('Réaction médiane', med === null ? '—' : med + ' min') + kpi(U().a, sum('saved') + ' ' + U().u) + kpi(U().b, sum('lost') + ' ' + U().u) + '</div>'
+    + '<p class="t-xs faint" style="margin:0">Calculé à partir des incidents fermés ce mois-ci sur ce téléphone. Les quantités sont celles déclarées à la fermeture.</p>'
+    + '<button class="btn btn-secondary btn-lg" data-a="toast:Prototype : le rapport PDF signé sera généré par le serveur.">' + ic('download', 'ic-s') + 'Rapport signé (PDF) · bientôt</button>'
+    + '<p class="t-xs faint" style="margin:0">Prévu : un QR code sur le rapport pour que ' + sx().who + ' ou l\'assureur vérifie que les relevés n\'ont pas été modifiés.</p></div>';
+};
 const kpi = (l, v) => '<div class="kpi"><div class="t-xs faint">' + l + '</div><b>' + v + '</b></div>';
 V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="eyebrow">Mon entreprise</div><b>' + esc(pf().company) + '</b><div class="t-sm muted">' + esc(pf().catLabel) + ' · ' + esc(pf().site) + (pf().city ? ', ' + esc(pf().city) : '') + '</div><div class="t-sm muted">Offre : ' + esc(pf().offer) + '</div><div class="t-sm muted">' + esc(pf().equip) + '</div></div>'
   + '<div class="stack-s"><div class="eyebrow">Ma langue</div>' + langGrid() + '</div>'
   + '<div class="stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><div class="card" style="padding:4px 14px">'
   + (S.profile ? S.profile.contacts.map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
   + (S.profile ? '' : CHAIN.map((p, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + (p === 'gerant' ? SHORT[S.lang] : p === 'gardien' ? 'دارجة' : 'FR') + '</span></div>').join('')) + '</div></div>'
-  + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à ' + sx().who + '.">Demander un changement</button></div>'
+  + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Prototype : la demande n\'est pas encore envoyée.">Demander un changement</button></div>'
   + '<div class="stack-s"><div class="eyebrow">Autres espaces (démo)</div><div class="card" style="padding:4px 14px">' + [['net', 'users', SEC() === 'lait' ? 'Laiterie · réseau de centres' : 'Siège · tous les sites'], ['pose', 'wrench', 'Installateur · pose du boîtier'], ['parc', 'box', 'Admin · parc de boîtiers']].map((r) => '<button class="lnk" data-a="go:' + r[0] + '">' + ic(r[1], 'ic-s') + '<span class="grow">' + r[2] + '</span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div></div>'
   + '<button class="btn btn-secondary btn-block" data-a="sheet">' + ic('flask', 'ic-s') + 'Mode démo</button>'
   + '<button class="btn btn-ghost btn-block" data-a="logout">Se déconnecter</button><button class="btn btn-ghost btn-block" style="color:var(--verm-700)" data-a="wipe">Effacer le compte de ce téléphone</button>'
   + '<p class="t-xs faint" style="margin:0;text-align:center">Prototype Atlas · données simulées · darija à faire relire</p></div>';
 const sheet = () => '<div class="scrim" data-a="unsheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="row" style="margin-bottom:12px"><h2 class="t-lg grow">Mode démo</h2><span class="t-sm faint">' + hh(now()) + '</span></div>'
-  + '<div class="eyebrow" style="margin-bottom:8px">Déclencher un incident</div><div class="row wrap">' + Object.keys(INC).map((k) => '<button class="chipd' + (S.inc === k ? ' on' : '') + '" data-a="inc:' + k + '">' + esc(INC[k].b) + '</button>').join('') + '</div>'
+  + '<div class="eyebrow" style="margin-bottom:8px">Déclencher un incident</div><div class="row wrap">' + incKeys().map((k) => '<button class="chipd' + (S.inc === k ? ' on' : '') + '" data-a="inc:' + k + '">' + esc(INC[k].b) + '</button>').join('') + '</div>'
   + '<div class="eyebrow" style="margin:16px 0 8px">Faire avancer</div><div class="grid-2">'
   + '<button class="btn btn-primary" data-a="plus10">+10 min</button><button class="btn btn-secondary" data-a="fix">Température revient</button>'
   + '<button class="btn btn-secondary" data-a="k1">Karim tape 1</button><button class="btn btn-secondary" data-a="k2">Karim tape 2</button>'
@@ -469,8 +847,8 @@ const CAT = {
   lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '2 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
   resto: { label: 'Restaurant ou traiteur', eq: ['Chambre froide', 'Réfrigérateur', 'Congélateur'], th: '0 à 4 °C · congélateur −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '11:00–23:00', c2: 'Chef ou employé de nuit', icon: 'home' },
   pharma: { label: 'Pharmacie', eq: ['Réfrigérateur à médicaments'], th: '2 à 8 °C', hl: 'Heures d\'ouverture', hp: '09:00–20:00, garde le vendredi', c2: 'Pharmacien adjoint', icon: 'thermo' },
-  entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: 'selon les produits (0 à 8 °C)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
-  camion: { label: 'Transport frigorifique', eq: ['Caisse frigorifique'], th: '0 à 4 °C · porte ouverte hors livraison', hl: 'Horaires des tournées', hp: '05:00–14:00', c2: 'Chauffeur', icon: 'truck' }
+  entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: '0 à 4 °C (selon les produits)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
+  camion: { label: 'Transport frigorifique', eq: ['Caisse frigorifique'], th: '0 à 6 °C (porte fermée hors livraison)', hl: 'Horaires des tournées', hp: '05:00–14:00', c2: 'Chauffeur', icon: 'truck' }
 };
 const ROLES = ['Propriétaire ou gérant', 'Responsable qualité', 'Employé'];
 const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Congélateur', 'Caisse frigorifique'];
@@ -534,8 +912,8 @@ const check = (k, txt) => '<button class="checkrow" data-a="ob:' + k + ':' + (ob
 OBV[7] = () => obHead('Votre boîtier', 'Dernière étape : le boîtier qui porte les sondes.') + '<div class="stack">'
   + '<div class="grid-2">' + choice('box', 'install', 'Faire installer', ob().box === 'install', 'un technicien vient') + choice('box', 'have', 'J\'ai le boîtier', ob().box === 'have', 'je l\'associe') + '</div>'
   + (ob().box === 'install' ? '<div><label>Créneau d\'installation</label><div class="stack-s">' + SLOTS.map((s) => choice('slot', s, s, ob().slot === s)).join('') + '</div><div class="t-xs faint" style="margin-top:4px">Le technicien pose les sondes, règle les seuils avec vous et fait l\'appel de test.</div></div>' : '')
-  + (ob().box === 'have' ? '<div class="card stack-s" style="padding:12px">' + field('boxId', 'Code du boîtier (étiquette QR)', 'ATL-0000') + (ob().paired ? '<span class="badge b-ok">Boîtier associé · clé vérifiée</span>' : '<button class="btn btn-secondary btn-block" data-a="pair">Associer le boîtier</button>')
-      + (ob().paired ? (ob().tested ? '<span class="badge b-ok">Appel de test reçu</span>' : '<button class="btn btn-tonal btn-block" data-a="testcall">' + ic('phone', 'ic-s') + 'Recevoir l\'appel de test</button>') : '') + '</div>' : '')
+  + (ob().box === 'have' ? '<div class="card stack-s" style="padding:12px">' + field('boxId', 'Code du boîtier (étiquette QR)', 'ATL-0000') + (ob().paired ? '<span class="badge b-ok">Boîtier associé (simulation)</span>' : '<button class="btn btn-secondary btn-block" data-a="pair">Associer le boîtier</button>')
+      + (ob().paired ? (ob().tested ? '<span class="badge b-ok">Appel de test reçu (simulation)</span>' : '<button class="btn btn-tonal btn-block" data-a="testcall">' + ic('phone', 'ic-s') + 'Recevoir l\'appel de test</button>') : '') + '</div>' : '')
   + (ob().err.box ? '<div class="errtxt">' + ob().err.box + '</div>' : '') + '</div>' + obNav('Terminer');
 V.ob = () => OBV[ob().step]();
 const req = (v) => String(v || '').trim().length > 0;
@@ -572,7 +950,7 @@ function obAct(k, v, w) {
   if (k === 'eqdel') { o.equip.splice(+v, 1); render(); return true; }
   if (k === 'ctl') { o.contacts[+v].lang = w; render(); return true; }
   if (k === 'pair') { if (!/^ATL-\d{4}$/.test(o.boxId)) { o.err = { boxId: 'Format attendu : ATL-0000.' }; render(); return true; } o.paired = true; o.err = {}; render(); return true; }
-  if (k === 'testcall') { toast('Appel de test reçu : vous avez tapé 1.'); o.tested = true; render(); return true; }
+  if (k === 'testcall') { toast('Appel de test simulé : vous avez tapé 1.'); o.tested = true; render(); return true; }
   if (k === 'obnext') { obNext(); return true; }
   if (k === 'obstart') { S.ob = blankOb(); set({ g: 'ob' }); return true; }
   if (k === 'obback') { if (o.step > 1) { o.step -= 1; o.err = {}; render(); } else set({ g: 'welcome' }); return true; }
@@ -586,49 +964,49 @@ document.addEventListener('input', (e) => { const f = e.target.dataset && e.targ
 let embN = 0;
 const emblem = (dark, cls) => { const id = 'ac' + (++embN);
   return '<svg class="emb ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="M17.5 57 32 24 46.5 57Z"/></clipPath></defs>'
-  + '<path d="M59 29C50 23 18 31 5 46" fill="none" stroke="#E63C0D" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>'
+  + '<path d="M59 29C50 23 18 31 5 46" fill="none" stroke="#A5F2F3" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>'
   + '<g clip-path="url(#' + id + ')"><rect x="10" y="20" width="44" height="40" fill="' + (dark ? 'rgba(255,255,255,.14)' : '#E3E8F2') + '"/><path d="M15 58 28 38 32 32 36 37 39.5 34 51 58Z" fill="' + (dark ? '#B9BEC8' : '#142950') + '"/><path d="M28 38 32 32 36 37 33.6 35.8 31 39 29.6 37Z" fill="#fff"/></g>'
   + '<path d="M11 57 29.6 16Q32 10.5 34.4 16L53 57" fill="none" stroke="' + (dark ? '#fff' : '#142950') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-  + '<path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#E63C0D" stroke-width="3.6" stroke-linecap="round"/>'
-  + '<g stroke="#E63C0D" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>'; };
-const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 4 182 46" aria-label="ATLAS"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 20 10 36 44"/><path d="M44 12h28M58 12v32"/><path d="M82 10v34h22"/><path d="M112 44 128 10 144 44"/><path d="M176 14h-16q-9 0-9 7 0 6 9 6h7q9 0 9 8 0 9-9 9h-16"/></g><path d="M20 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E63C0D"/></svg>';
+  + '<path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#A5F2F3" stroke-width="3.6" stroke-linecap="round"/>'
+  + '<g stroke="#A5F2F3" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>'; };
+const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 4 182 46" aria-label="ATLAS"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 20 10 36 44"/><path d="M44 12h28M58 12v32"/><path d="M82 10v34h22"/><path d="M112 44 128 10 144 44"/><path d="M176 14h-16q-9 0-9 7 0 6 9 6h7q9 0 9 8 0 9-9 9h-16"/></g><path d="M20 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#A5F2F3"/></svg>';
 /* ===== jauge et courbe ===== */
 const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
 const arc = (cx, cy, r, a0, a1) => { const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1); };
-const gauge = (v, bad) => { const A0 = Math.PI * .75, SW = Math.PI * 1.5, mn = -2, mx = 12, ang = (x) => A0 + SW * (Math.max(mn, Math.min(mx, x)) - mn) / (mx - mn);
+const gauge = (v, bad, rng) => { const R0 = rng || [SV().lo, SV().hi], A0 = Math.PI * .75, SW = Math.PI * 1.5, mn = -2, mx = 12, ang = (x) => A0 + SW * (Math.max(mn, Math.min(mx, x)) - mn) / (mx - mn);
   const cx = 110, cy = 108, r = 88;
   let g = '<svg class="gauge" viewBox="0 0 220 200" aria-hidden="true"><path d="' + arc(cx, cy, r, A0, A0 + SW) + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="round"/>'
-    + '<path d="' + arc(cx, cy, r, ang(2), ang(4)) + '" fill="none" stroke="#B9BEC8" stroke-width="14"/>';
-  if (v !== null) { g += '<path d="' + arc(cx, cy, r, A0, ang(v)) + '" fill="none" stroke="' + (bad ? '#E63C0D' : '#fff') + '" stroke-width="5" stroke-linecap="round"/>'; const k = polar(cx, cy, r, ang(v)); g += '<circle cx="' + k[0].toFixed(1) + '" cy="' + k[1].toFixed(1) + '" r="9" fill="' + (bad ? '#E63C0D' : '#fff') + '" stroke="#142950" stroke-width="3"/>'; }
-  [2, 4].forEach((t) => { const p = polar(cx, cy, r + 15, ang(t)); g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#B9BEC8">' + t + '°</text>'; });
+    + '<path d="' + arc(cx, cy, r, ang(R0[0]), ang(R0[1])) + '" fill="none" stroke="#B9BEC8" stroke-width="14"/>';
+  if (v !== null) { g += '<path d="' + arc(cx, cy, r, A0, ang(v)) + '" pathLength="1" class="garc" fill="none" stroke="' + (bad ? '#E63C0D' : '#fff') + '" stroke-width="5" stroke-linecap="round"/>'; const k = polar(cx, cy, r, ang(v)); g += '<circle cx="' + k[0].toFixed(1) + '" cy="' + k[1].toFixed(1) + '" r="9" class="gknob' + (bad ? ' hot' : '') + '" fill="' + (bad ? '#E63C0D' : '#fff') + '" stroke="#142950" stroke-width="3"/>'; }
+  R0.forEach((t) => { const p = polar(cx, cy, r + 15, ang(t)); g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#B9BEC8">' + t + '°</text>'; });
   return g + '</svg>'; };
 const SPARK = [3.1,3.0,3.2,3.4,3.3,3.1,3.0,2.9,3.0,3.3,3.6,3.5,3.4,3.2,3.1,3.0,3.2,3.5,3.4,3.3,3.2,3.3,3.4,3.4];
 const spark = (bad, last) => { const pts = SPARK.slice(); if (bad) { pts[21] = 4.6; pts[22] = 6.8; pts[23] = last; }
   const W = 320, H = 54, mn = 0, mx = 12, X = (i) => i / (pts.length - 1) * W, Y = (v) => H - (v - mn) / (mx - mn) * H;
   const d = pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
-  return '<svg class="spark" viewBox="0 0 320 54" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="' + Y(4).toFixed(1) + '" width="320" height="' + (Y(2) - Y(4)).toFixed(1) + '" fill="rgba(185,190,200,.18)"/>'
-    + '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
+  return '<svg class="spark" viewBox="0 0 320 54" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="' + Y(SV().hi).toFixed(1) + '" width="320" height="' + (Y(SV().lo) - Y(SV().hi)).toFixed(1) + '" fill="rgba(185,190,200,.18)"/>'
+    + '<path d="' + d + '" pathLength="1" class="sdraw" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
     + (bad ? '<path d="M' + X(20).toFixed(1) + ' ' + Y(pts[20]).toFixed(1) + d.split('L').slice(21).map((p) => 'L' + p).join('') + '" fill="none" stroke="#E63C0D" stroke-width="3" vector-effect="non-scaling-stroke"/>' : '')
     + '<circle cx="' + X(23).toFixed(1) + '" cy="' + Y(pts[23]).toFixed(1) + '" r="3.5" fill="' + (bad ? '#E63C0D' : '#fff') + '"/></svg>'; };
-const VALS = { temp: 8.6, cool: 11, power: 6.2, mute: null, probe: null };
-const mcard = (icn, l, v, bad) => '<div class="mcard' + (bad ? ' bad' : '') + '"><span class="mi">' + ic(icn, 'ic-s') + '</span><div><div class="ml">' + l + '</div><div class="mv">' + v + '</div></div></div>';
+const mcard = (icn, l, v, bad) => '<div class="mcard i-' + icn + (bad ? ' bad' : '') + '"><span class="mi">' + ic(icn, 'ic-s') + '</span><div><div class="ml">' + l + '</div><div class="mv">' + v + '</div></div></div>';
 V.home = () => {
-  const t = T[S.lang], inc = cur(), red = isOpen() && !S.fixed, v = red ? VALS[S.inc] : 3.4;
-  let h = '<section class="hero"><div class="site">' + esc(pf().site) + (pf().city ? ' · ' + esc(pf().city) : '') + '</div><div class="company">' + esc(pf().company) + '</div>'
+  const t = T[S.lang], inc = cur(), red = isOpen() && !S.fixed, v = red ? inc.g : 3.4;
+  let h = '<section class="hero"><div class="site">' + esc(pf().site) + (pf().city ? ' · ' + esc(pf().city) : '') + '</div><div class="company">' + esc(pf().company) + '</div><div class="demo-tag">Prototype · valeurs simulées</div>'
     + '<div class="gwrap">' + gauge(v, red) + '<div class="gcenter"><div class="gval">' + (v === null ? '—' : String(v).replace('.', ',')) + '<small>°C</small></div><div class="gsub">' + esc(pf().equip.split(',')[0]) + '</div>'
     + '<span class="pill-ok' + (red ? ' pill-bad' : '') + '">' + (red ? esc(inc.title) : isOpen() ? 'Revenu dans la plage' : t.ok) + '</span></div></div>'
     + spark(red && v !== null, v || 3.4) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C</span><span>maintenant</span></div></section>';
   if (red) h += '<button class="alertcard" data-a="go:alert"><span class="ring">' + ic('warn') + '</span><span class="grow"><b>' + t.act + '</b><span style="font-size:15px;font-weight:600">' + esc(inc.val) + ' · depuis ' + hh(inc.start) + '</span></span><span class="go">' + t.open + '</span></button>';
   else if (isOpen()) h += '<button class="okcard" style="border:0;width:calc(100% - 8px);font:inherit;text-align:left;cursor:pointer" data-a="go:close"><span class="ring">' + ic('check') + '</span><span class="grow"><b>Température revenue</b><br><span class="t-sm muted">Fermez l\'incident avec sa cause.</span></span>' + ic('chev', 'ic-s') + '</button>';
-  else h += '<div class="okcard"><span class="ring">' + ic('check') + '</span><div class="grow"><b>' + t.ok + '</b><div class="t-sm muted">Dernier relevé il y a 1 min · ' + t.okSub + '</div></div></div>';
+  else h += '<div class="okcard"><span class="ring">' + ic('check') + '</span><div class="grow"><b>' + t.ok + '</b><div class="t-sm muted">Dernier relevé il y a 1 min · ' + okSub(S.lang) + '</div></div></div>';
   h += '<div class="sec"><h2>État du site</h2><button data-a="go:report">Rapport</button></div><div class="mgrid">'
     + mcard('bolt', 'Courant', S.inc === 'power' && red ? 'Coupé · sur batterie' : 'Secteur OK', S.inc === 'power' && red)
-    + mcard('thermo', 'Refroidissement', S.inc === 'cool' && red ? '11 °C après 1 h' : '≤ 4 °C en 3 h 05', S.inc === 'cool' && red)
+    + (catOf() === 'lait' ? mcard('thermo', 'Refroidissement', S.inc === 'cool' && red ? '11 °C après 1 h' : 'Dans la norme', S.inc === 'cool' && red)
+      : mcard('door', 'Porte', S.inc === 'door' && red ? 'Ouverte · ' + inc.n + ' min' : 'Fermée', S.inc === 'door' && red))
     + mcard('cal', esc(pf().hl), esc(pf().hours), false)
     + mcard('signal', 'Boîtier', S.inc === 'mute' && red ? 'Muet depuis 15 min' : S.inc === 'probe' && red ? 'Sonde débranchée' : 'Signal il y a 1 min', (S.inc === 'mute' || S.inc === 'probe') && red) + '</div>';
   if (pf().pending) h += '<div class="callout" style="margin-top:12px"><b style="color:var(--ink)">Installation prévue : ' + esc(pf().pending) + '.</b> Le technicien pose les sondes et fait l\'appel de test.</div>';
   h += '<div class="sec"><h2>Atlas IA</h2><button data-a="go:ia">Tout voir</button></div><button class="aihome" data-a="go:ia"><div class="row" style="gap:8px;margin-bottom:6px"><span class="aibadge">' + ic('ai', 'ic-s') + 'IA</span><b class="grow" style="text-align:left">' + (isOpen() && !S.fixed ? 'La température continue de monter' : 'Dépassement prévu vers 21:40') + '</b></div>' + fchart()
-    + '<div class="aimini"><span><b>62</b> santé du compresseur</span><span><b>' + aiS().fa.length + '</b> fausses alertes évitées</span><span><b>' + enLeft() + ' DH</b> d\'électricité en trop</span></div></button>'
+    + '<div class="aimini"><span><b>62</b> santé du compresseur</span><span><b>' + aiS().fa.length + '</b> fausses alertes évitées</span><span><b>' + enLeft() + ' DH</b> d\'électricité en trop</span></div><div class="t-xs faint" style="margin-top:8px">Démo : valeurs simulées, pas encore calculées sur vos relevés.</div></button>'
     + '<button class="askbar" data-a="go:chat">' + ic('chat', 'ic-s') + '<span class="grow">Posez une question à l\'assistant…</span>' + ic('send', 'ic-s') + '</button>';
   if (!S.inc) h += '<p class="t-xs faint" style="margin:16px 4px 0;text-align:center">Démo : appui long sur le logo, ou Réglages → Mode démo.</p>';
   return h;
@@ -637,9 +1015,87 @@ V.welcome = () => '<section class="welcome">' + emblem(true) + wordmark() + '<di
   + '<h1>Votre froid, surveillé jour et nuit.</h1>'
   + '<div class="feat"><span class="fi">' + ic('thermo', 'ic-s') + '</span><span>Des sondes mesurent vos frigos, tanks et chambres froides toutes les minutes.</span></div>'
   + '<div class="feat"><span class="fi v">' + ic('bell', 'ic-s') + '</span><span>En cas de problème, Atlas appelle la bonne personne, dans sa langue.</span></div>'
-  + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Chaque relevé est signé : une preuve pour l\'inspection, votre client ou l\'assureur.</span></div>'
+  + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Relevés signés par le boîtier, pour servir de preuve auprès de ' + sx().proof + ' ou de l\'assureur <span style="opacity:.7">(en cours d\'intégration)</span>.</span></div>'
   + '<div style="margin-top:auto;padding-top:28px" class="stack-s"><button class="btn btn-accent btn-lg" data-a="obstart">Créer un compte</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)" data-a="go:signin">J\'ai déjà un compte</button>'
-  + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">Prototype · les données restent sur ce téléphone.</p></div></section>';
+  + (SRV.ok ? '<button class="btn btn-lg" style="background:rgba(var(--cyan-rgb),.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--cyan-rgb),.5)" data-a="go:srv">' + ic('signal', 'ic-s') + 'Se connecter au serveur Bared</button>' : '')
+  + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">' + (SRV.ok ? 'Démo sur ce téléphone, ou vos sites réels via le serveur.' : 'Prototype · les données restent sur ce téléphone.') + '</p></div></section>';
+
+/* ===== mode connecté au serveur Bared (même origine : cookie HttpOnly + jeton anti-CSRF) =====
+   Actif seulement quand Atlas est servi par MVP/server.py (adresse /atlas/).
+   Servi seul, Atlas reste en démo. Le jeton reste en mémoire, jamais dans localStorage. */
+const SRV = { ok: false, demo: false, token: '', user: null, sites: [], accounts: [], phone: '', step: 'phone', sms: '', err: '', busy: false, at: '' };
+const api = async (method, path, body) => {
+  const r = await fetch(path, { method, credentials: 'same-origin', cache: 'no-store',
+    headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-Bared-Token': SRV.token },
+    body: body ? JSON.stringify(body) : undefined });
+  let j = null; try { j = await r.json(); } catch (e) { j = null; }
+  if (!r.ok || j === null) { const err = new Error((j && j.error) || 'Serveur injoignable.'); err.status = r.status; throw err; }
+  return j;
+};
+/* On ne redessine que si les données ont changé : un appui ne tombe jamais sur un écran en train d'être remplacé. */
+const srvRefresh = async () => {
+  const avant = JSON.stringify([SRV.sites, SRV.err, !!SRV.user]);
+  try { const next = B.resume(await api('GET', '/api/state')); if (JSON.stringify(next) !== JSON.stringify(SRV.sites)) { SRV.sites = next; SRV.at = B.heureMaroc(Date.now() / 1000); } SRV.err = ''; }
+  catch (e) { if (e.status === 401) { SRV.user = null; SRV.step = 'phone'; if (S.g === 'live') S.g = 'srv'; } else SRV.err = 'Connexion au serveur perdue. Nouvel essai dans 5 s.'; }
+  if ((S.g === 'live' || S.g === 'srv') && JSON.stringify([SRV.sites, SRV.err, !!SRV.user]) !== avant) render();
+};
+const srvBusy = async (fn) => { if (SRV.busy) return; SRV.busy = true; SRV.err = ''; render(); try { await fn(); } catch (e) { SRV.err = e.message; } SRV.busy = false; render(); };
+const srvInput = (id) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+const srvAct = (k, v) => {
+  if (k === 'srvfill') { SRV.phone = v; SRV.step = 'phone'; render(); return true; }
+  if (k === 'srvstart') { const phone = srvInput('srv-phone') || SRV.phone; srvBusy(async () => { const j = await api('POST', '/api/login/start', { phone }); SRV.phone = phone; SRV.sms = j.demo_sms || ''; SRV.step = 'code'; }); return true; }
+  if (k === 'srvback') { SRV.step = 'phone'; SRV.sms = ''; SRV.err = ''; render(); return true; }
+  if (k === 'srvverify') { const code = srvInput('srv-code'); if (!B.codeValide(code)) { SRV.err = 'Le code fait 6 chiffres.'; render(); return true; }
+    srvBusy(async () => { const j = await api('POST', '/api/login/verify', { phone: SRV.phone, code }); SRV.user = j.user; SRV.token = j.token; SRV.sms = ''; SRV.step = 'phone'; S.g = 'live'; await srvRefresh(); }); return true; }
+  if (k === 'srvack') { srvBusy(async () => { await api('POST', '/api/alerts/' + (+v) + '/ack', {}); toast('Alerte prise en charge : la chaîne d\'appel s\'arrête.'); await srvRefresh(); }); return true; }
+  if (k === 'srvlogout') { srvBusy(async () => { try { await api('POST', '/api/logout', {}); } catch (e) {} const j = await api('GET', '/api/session'); SRV.token = j.token; SRV.user = null; SRV.accounts = Array.isArray(j.demo_accounts) ? j.demo_accounts : []; SRV.sites = []; S.g = 'srv'; }); return true; }
+  return false;
+};
+V.srv = () => {
+  let h = '<div class="stack-l" style="padding-top:12px"><button class="btn btn-ghost" style="margin-left:-10px" data-a="go:welcome">' + ic('back', 'ic-s') + 'Retour</button>'
+    + '<h1 class="t-xl">Connexion au serveur</h1><p class="muted" style="margin:0">Vos vrais boîtiers, vos vraies alertes. Un code à 6 chiffres arrive par SMS, sans mot de passe.</p>';
+  if (SRV.step === 'phone') {
+    h += '<div><label for="srv-phone">Numéro de téléphone</label><input id="srv-phone" class="inp" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" value="' + esc(SRV.phone) + '"></div>'
+      + '<button class="btn btn-primary btn-lg" data-a="srvstart"' + (SRV.busy ? ' aria-disabled="true"' : '') + '>Recevoir le code</button>';
+    if (SRV.demo && SRV.accounts.length) h += '<div class="card stack-s"><div class="eyebrow">Comptes de démonstration (numéros fictifs)</div>'
+      + SRV.accounts.map((a) => '<button class="catrow" data-a="srvfill:' + esc(a.phone) + '"><span class="grow"><b>' + esc(a.nom) + '</b><br><span class="t-sm muted">' + esc(a.role) + '</span></span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div>';
+  } else {
+    if (SRV.sms) h += '<div class="callout"><b style="color:var(--ink)">SMS simulé (serveur en mode démo)</b><br>' + esc(SRV.sms) + '</div>';
+    h += '<div><label for="srv-code">Code reçu pour ' + esc(SRV.phone) + '</label><input id="srv-code" class="inp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chiffres"></div>'
+      + '<button class="btn btn-primary btn-lg" data-a="srvverify"' + (SRV.busy ? ' aria-disabled="true"' : '') + '>Se connecter</button><button class="btn btn-ghost" data-a="srvback">Changer de numéro</button>';
+  }
+  if (SRV.err) h += '<div class="errtxt" role="alert">' + esc(SRV.err) + '</div>';
+  return h + '</div>';
+};
+const liveSite = (s) => {
+  // une alerte = une carte ; les messages sont ceux que le serveur a réellement émis (SMS simulés)
+  const bad = s.horsPlage || s.statut === 'agir', rng = s.lo !== null && s.hi !== null ? [s.lo, s.hi] : null;
+  let h = '<div class="live-l"><section class="hero"><div class="site">' + esc(s.nom) + (s.lieu ? ' · ' + esc(s.lieu) : '') + '</div><div class="company">' + esc(s.profil) + ' · ' + esc(s.id) + '</div><div class="demo-tag live-tag">En direct · serveur Bared</div>'
+    + '<div class="gwrap">' + gauge(s.temp, bad, rng) + '<div class="gcenter"><div class="gval">' + (s.temp === null ? '—' : esc(String(s.temp).replace('.', ','))) + '<small>°C</small></div><div class="gsub">Relevé du ' + esc(s.vu) + '</div>'
+    + '<span class="pill-ok' + (bad ? ' pill-bad' : '') + '">' + esc(s.statutTexte) + '</span></div></div>'
+    + (rng ? '<div class="sparkleg"><span></span><span>plage ' + esc(s.lo + ' à ' + s.hi) + ' °C</span><span></span></div>' : '') + '</section>';
+  h += '<div class="mgrid">' + mcard('bolt', 'Courant', s.secteur === null ? '—' : s.secteur ? 'Secteur OK' : 'Coupé · sur batterie', s.secteur === false)
+    + mcard('door', 'Porte', s.porte === null ? '—' : s.porte ? 'Ouverte' : 'Fermée', s.porte === true)
+    + mcard('signal', 'Boîtier', 'Relevé ' + esc(s.vu), false) + mcard('thermo', 'État', esc(s.statutTexte), bad) + '</div>';
+  h += '</div><div class="live-r stack-s">' + (s.alertes.length ? '<div class="sec"><h2>Alertes</h2></div>' : '<div class="card empty">Aucune alerte sur ce site.</div>');
+  s.alertes.forEach((a) => {
+    const open = a.statut === 'ouverte';
+    h += '<div class="card stack-s live-alert' + (open ? ' on' : '') + '"><div class="row"><b class="grow">' + esc(a.titre) + '</b><span class="live-chip">' + esc(a.etat) + '</span></div>'
+      + '<div class="t-sm muted">Depuis le ' + esc(a.depuis) + (a.par ? ' · par ' + esc(a.par) : '') + '</div>'
+      + (a.messages.length ? '<div class="stack-s">' + a.messages.map((m) => '<div class="bubble-live"><div class="t-xs faint">' + esc(m.a) + ' · ' + esc(m.role) + ' · ' + esc(m.langue) + ' · ' + esc(m.heure) + (m.repondu ? ' · a répondu « 1 »' : '') + '</div>' + esc(m.texte) + '</div>').join('') + '</div>' : '')
+      + (open && B.peutAcquitter(SRV.user) ? '<button class="btn btn-accent btn-lg" data-a="srvack:' + (+a.id) + '"' + (SRV.busy ? ' aria-disabled="true"' : '') + '>1 · J\'y vais</button>' : '')
+      + '</div>';
+  });
+  return h + '</div>';
+};
+V.live = () => {
+  if (!SRV.user) return V.srv();
+  let h = '<div class="card row" style="margin-bottom:14px"><div class="grow"><b>' + esc(SRV.user.nom) + '</b><div class="t-sm muted">' + esc(SRV.user.role_nom) + ' · données du ' + esc(SRV.at || '—') + '</div></div><button class="btn btn-ghost" data-a="srvlogout">Se déconnecter</button></div>';
+  if (SRV.err) h += '<div class="callout" role="status">' + esc(SRV.err) + '</div>';
+  if (!SRV.sites.length) h += '<div class="card empty">Aucun site visible pour ce compte.</div>';
+  return h + '<div class="stack-l live-grid">' + SRV.sites.map((x) => '<div class="live-site">' + liveSite(x) + '</div>').join('') + '</div>'
+    + '<p class="t-xs faint" style="margin:16px 4px 0;text-align:center">SMS et appels simulés par le serveur de démonstration (voir « Limites »).</p>';
+};
 
 /* ===== v3 : un problème → une solution, selon le métier ===== */
 Object.assign(P, {
@@ -676,7 +1132,7 @@ const applySector = () => {
   const g = RG[k]; T.fr.okSub = '3,4 °C · plage ' + g[0] + ' à ' + g[1] + ' °C'; T.en.okSub = '3.4 °C · range ' + g[0] + ' to ' + g[1] + ' °C';
   T.en.causes[3] = k === 'lait' ? 'Milk too warm' : 'Loaded too warm';
 };
-const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
+const RG = new Proxy(Object.fromEntries(Object.entries(R.SEUILS).map(([k, x]) => [k, [x.lo, x.hi]])), { get: (o, k) => o[k] || o.lait });
 const sectorize = (txt, l) => {
   const k = SEC(); if (k === 'lait') return txt; const x = SX[k], g = RG[k];
   txt = txt.replace('plage 2 à 4 °C', 'plage ' + g[0] + ' à ' + g[1] + ' °C').replace('range 2 to 4 °C', 'range ' + g[0] + ' to ' + g[1] + ' °C').replace('bin 2 w 4', 'bin ' + g[0] + ' w ' + g[1]).replace('بين 2 و 4', 'بين ' + g[0] + ' و ' + g[1]);
@@ -726,10 +1182,13 @@ const modRow = (k, compact) => { const m = MODS[k], b = modBadge(k);
   return '<button class="modrow" data-a="go:mod:' + k + '"><span class="mtile' + (b[0] === 'b-alert' ? ' hot' : '') + '">' + ic(m.icon) + '</span><span class="grow"><b>' + esc(m.t) + '</b>'
     + (compact ? '' : '<span class="mp">' + esc(m.p) + '</span>') + '<span class="badge ' + b[0] + '" style="margin-top:6px">' + b[1] + '</span></span>' + ic('chev', 'ic-s') + '</button>'; };
 
+/* Bandeau « valeurs simulées » : tout écran qui montre un chiffre ou une fonction pas encore réels le porte. */
+const SIMU = (t) => '<div class="simu" role="note">' + ic('warn', 'ic-s') + '<span><b>Valeurs simulées.</b> ' + (t || 'Données de démonstration, pas encore calculées sur vos relevés.') + '</span></div>';
 V.sol = () => { const k = SEC(), mine = SECMODS[k], other = Object.keys(MODS).filter((m) => !mine.includes(m));
   return '<div class="stack"><div class="solhero"><div class="eyebrow" style="color:var(--stone)">' + esc(CAT[k].label) + '</div><h1>Vos solutions Atlas</h1>'
     + '<div class="steps4"><span>Surveiller</span><span>Prévenir</span><span>Agir</span><span class="hot">Prouver</span></div>'
     + '<p>Chaque problème du froid a sa réponse. Celles-ci sont réglées pour votre métier.</p></div>'
+    + SIMU('Maquette des modules prévus : seuls l\'alerte, l\'escalade et la porte existent aujourd\'hui dans le prototype.')
     + '<div class="stack-s">' + mine.map((m) => modRow(m)).join('') + '</div>'
     + '<div class="sec"><h2>Autres modules</h2><span class="t-xs faint">pour d\'autres métiers</span></div><div class="stack-s">' + other.map((m) => modRow(m, true)).join('') + '</div></div>'; };
 
@@ -820,16 +1279,16 @@ const qr = () => { let s = '<svg viewBox="0 0 21 21" width="56" height="56"><rec
   [[0, 0], [14, 0], [0, 14]].forEach(([x, y]) => { r(x, y, 7, 7); s += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/>'; r(x + 2, y + 2, 3, 3); });
   for (let i = 0; i < 90; i++) { const x = (i * 7 + 3) % 21, y = (i * 11 + 5) % 21; if ((x > 7 || y > 7) && (x < 14 || y > 7) && (x > 7 || y < 14)) r(x, y, 1, 1); }
   return s + '<rect x="15" y="15" width="3" height="3" fill="#E63C0D"/></svg>'; };
-V.mod = () => { const k = MODS[S.mod] ? S.mod : 'alerte'; return '<div class="stack">' + modHead(k) + MV[k]() + '</div>'; };
+V.mod = () => { const k = MODS[S.mod] ? S.mod : 'alerte'; return '<div class="stack">' + modHead(k) + SIMU() + MV[k]() + '</div>'; };
 const solAct = (k, v, w) => {
   if (k === 'go' && v === 'mod') { stopSpeak(); set({ g: 'mod', mod: w, gen: false }); window.scrollTo(0, 0); return true; }
   if (k === 'tryinc') { startInc(v); set({ g: 'alert' }); window.scrollTo(0, 0); return true; }
   if (k === 'en') { const i = +v; set({ en: S.en.includes(i) ? S.en.filter((x) => x !== i) : S.en.concat(i) }); return true; }
   if (k === 'proc') { const i = +v; set({ proc: S.proc.includes(i) ? S.proc.filter((x) => x !== i) : S.proc.concat(i) }); return true; }
-  if (k === 'visit') { if (+v < 0) { set({ visit: null }); toast('Visite annulée.'); } else { set({ visit: +v }); toast('Visite réservée : ' + SLOTS2[+v] + '. Hamid est prévenu.'); } return true; }
+  if (k === 'visit') { if (+v < 0) { set({ visit: null }); toast('Visite annulée.'); } else { set({ visit: +v }); toast('Visite réservée : ' + SLOTS2[+v] + '. Hamid est prévenu (simulation).'); } return true; }
   if (k === 'per') { set({ per: +v, gen: false }); return true; }
   if (k === 'gen') { set({ gen: true }); toast('Rapport généré et signé.'); return true; }
-  if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi signé envoyé à l\'expéditeur et aux clients.'); return true; }
+  if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi envoyé à l\'expéditeur et aux clients (simulation).'); return true; }
   if (k === 'share') { const who = { rapport: 'Lien du rapport prêt à partager.', assureur: 'Dossier de preuve envoyé à l\'assureur.', client: 'Preuve envoyée au client.' }[v] || 'Partagé.';
     if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Atlas', text: 'Rapport de conformité Atlas (prototype)' }).catch(() => {}); } toast(who); return true; }
   if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Atlas', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
@@ -888,8 +1347,8 @@ const askBtn = (q) => '<button class="askai" data-a="ask:' + encodeURIComponent(
 const aiCard = (icn, tag, title, body) => '<div class="aicard"><div class="row" style="gap:10px;margin-bottom:10px"><span class="mtile" style="width:36px;height:36px;border-radius:11px">' + ic(icn, 'ic-s') + '</span><div class="grow"><div class="aitag">' + esc(tag) + '</div><b>' + esc(title) + '</b></div></div>' + body + '</div>';
 
 V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
-  let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Atlas IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
-    + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>';
+  let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Atlas IA</span><span class="t-xs" style="color:var(--stone)">démo · aucun apprentissage réel pour l\'instant</span></div><h1>Ce que l\'IA a vu</h1>'
+    + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>' + SIMU('Prévision, score du compresseur, fausses alertes et électricité sont des exemples. Ils seront calculés après plusieurs mois de relevés.');
   h += aiCard('pulse', 'Prévision · 60 prochaines minutes', f.red ? 'La température continue de monter' : 'Dépassement prévu vers ' + f.cross, fchart()
     + '<p class="t-sm" style="margin:8px 0 0">' + (f.red ? 'Sans action, l\'IA prévoit plus de 10 °C dans 45 min. L\'alerte est déjà envoyée.' : 'La courbe monte plus vite que d\'habitude à cette heure. Atlas peut prévenir <b>25 min avant</b> que la température sorte de la plage. Confiance : ' + f.conf + ' %.') + '</p>'
     + (f.red ? '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="go:alert">Voir l\'alerte</button>' : S.aiw ? '<div class="badge b-ok" style="margin-top:10px">Ahmed prévenu à 21:15, 25 min avant</div>' : '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="aiwarn">Prévenir avant le dépassement</button>') + askBtn('Comment l\'IA sait que la température va dépasser ?'));
@@ -910,7 +1369,7 @@ const QS = () => [aiS().q, 'Pourquoi mon compresseur est à 62 sur 100 ?', 'Qui 
 const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 V.chat = () => { const k = SEC();
   let h = '<div class="chatwrap"><div class="chathead"><span class="mtile" style="width:40px;height:40px;border-radius:12px">' + ic('ai', 'ic-s') + '</span><div class="grow"><b>Assistant Atlas</b><div class="t-xs muted">Connaît ' + esc(pf().company) + ' · ' + esc(CAT[k].label.toLowerCase()) + ' · 30 jours de relevés</div></div>'
-    + '<span class="badge ' + (S.aiMode === 'claude' ? 'b-ok' : 'b-warn') + '">' + (S.aiMode === 'claude' ? 'IA en direct' : 'démo') + '</span></div><div class="chatlog" id="chatlog">';
+    + '<span class="badge ' + (S.aiMode === 'claude' ? 'b-ok' : 'b-warn') + '">' + (S.aiMode === 'claude' ? 'IA en direct' : 'démo') + '</span></div>' + SIMU('L\'assistant répond à partir de données de démonstration, pas de vos relevés.') + '<div class="chatlog" id="chatlog">';
   if (!S.chat.length) h += '<div class="bub a">Bonjour ' + esc((S.profile && S.profile.first) || '') + '. Je connais vos équipements, vos alertes, votre consommation et vos rapports. Posez votre question en darija, en français ou en anglais.</div>'
     + '<div class="sugg">' + QS().map((q) => '<button class="chipd" data-a="ask:' + encodeURIComponent(q) + '">' + esc(q) + '</button>').join('') + '</div>';
   h += S.chat.map((m) => '<div class="bub ' + m.r + '"' + (m.r === 'a' && /[؀-ۿ]/.test(m.t) ? ' dir="auto"' : '') + '>' + (m.t ? md(m.t) : '<span class="dots"><i></i><i></i><i></i></span>') + '</div>').join('');
@@ -925,7 +1384,7 @@ const ctxData = () => { const k = SEC(), f = FC(), a = aiS();
       sante_compresseur: '62/100 ; démarrages par heure +12 %, temps pour refroidir +18 %, courant au démarrage +9 % ; panne probable sous 3 à 6 semaines ; visite préventive ≈ 400 DH contre ≈ 6 000 DH pour une panne avec pertes' + (S.visit !== null ? ' ; visite réservée ' + SLOTS2[S.visit] : ''),
       fausses_alertes_evitees: a.fa.map((x) => x[0] + ' ' + x[1] + ' (' + x[2] + ')'), energie: '+23 % par rapport à 12 équipements semblables, ' + enLeft() + ' DH/mois en trop ; causes probables : joint usé 64 %, dégivrage en retard 22 %, ouvertures 14 %',
       analyse_metier: a.extra[0] + ' : ' + a.extra[1], maturite: 'règles + détection d\'anomalies aujourd\'hui (TRL 4-5), prédiction fine après 6 à 12 mois de données' },
-    historique: { incidents_ce_mois: 2 + S.done.inc, reaction_mediane: '7 min', conformite: '99,6 % du temps dans la plage', rapport: 'rapport signé avec QR code dans l\'onglet Rapport' },
+    historique: { incidents_ce_mois: 2 + S.done.inc, reaction_mediane: '7 min', conformite: '99,6 % du temps dans la plage', rapport: 'rapport signé avec QR code : prévu, pas encore disponible dans le prototype' },
     service_atlas: { promesse: 'surveiller, prévenir, agir, prouver', boitier: 'sondes + capteur de porte + courant, batterie 48 h, GSM et SMS de secours', prix_hypotheses_pilote: 'Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, pose 300 DH, engagement 24 mois ; pour le lait la laiterie peut payer (offre Réseau)', langues: 'darija, français, anglais' } }; };
 const faq = (q) => { const t = q.toLowerCase(), d = ctxData(), a = aiS();
   if (a.q.toLowerCase() === t) return a.extra[1];
@@ -935,7 +1394,7 @@ const faq = (q) => { const t = q.toLowerCase(), d = ctxData(), a = aiS();
   if (/prévi|previ|dépass|depass|sait|futur/.test(t)) return 'L\'IA compare la courbe actuelle aux 30 derniers jours à la même heure. Elle prévoit ' + d.ia.prevision + '. Atlas peut donc vous appeler avant que le produit soit en danger, pas après.';
   if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) return 'Dans l\'ordre : ' + d.contacts_dans_l_ordre.join(', puis ') + '. Chacun reçoit un appel vocal et un SMS dans sa langue. Sans réponse en 10 min, Atlas passe au suivant. Taper 1 = « j\'y vais », 2 = « je ne peux pas ».';
   if (/prix|coût|cout|combien coûte|offre|abonnement|payer/.test(t)) return 'Prix en hypothèse pour le pilote : Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, plus 300 DH de pose et un engagement de 24 mois. Votre offre actuelle : ' + d.client.offre + '.';
-  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|vaccin|2 et 8/.test(t)) return 'Ce mois-ci : ' + d.historique.conformite + ', ' + d.historique.incidents_ce_mois + ' incidents fermés avec leur cause. Le rapport signé, avec son QR code, se génère dans l\'onglet Rapport.';
+  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|vaccin|2 et 8/.test(t)) return 'Ce mois-ci : ' + d.historique.conformite + ', ' + d.historique.incidents_ce_mois + ' incidents fermés avec leur cause. Le rapport signé avec QR code est prévu, mais pas encore disponible dans le prototype.';
   if (/capteur|sonde|boîtier|boitier|batterie/.test(t)) return 'Le boîtier Atlas porte les sondes de température, un capteur de porte et un capteur de courant. Il a 48 h de batterie et envoie par GSM, avec des SMS de secours.';
   if (/ia|intelligence/.test(t)) return 'L\'IA d\'Atlas fait 4 choses sur votre site : prévoir la température des 60 prochaines minutes, noter la santé du compresseur, éviter les fausses alertes, et trouver l\'excès d\'électricité. Aujourd\'hui : règles et détection d\'anomalies (TRL 4-5).';
   return 'Je peux répondre sur votre site (' + d.client.equipements + ', plage ' + d.client.plage + ') : alertes, prévision, santé du compresseur, électricité, rapports, prix. Essayez une des questions proposées.';
@@ -964,41 +1423,38 @@ document.addEventListener('submit', (e) => { if (e.target.id !== 'chatform') ret
 document.addEventListener('input', (e) => { if (e.target.id === 'chatin') S.draft = e.target.value; });
 const iaAct = (k, v) => {
   if (k === 'ask') { const q = decodeURIComponent(a_rest(v)); stopSpeak(); S.g = 'chat'; askAI(q); return true; }
-  if (k === 'aiwarn') { set({ aiw: true }); toast('Ahmed est prévenu 25 min avant le dépassement prévu.'); return true; }
+  if (k === 'aiwarn') { set({ aiw: true }); toast('Ahmed est prévenu 25 min avant le dépassement prévu (simulation).'); return true; }
   return false;
 };
 let a_full = ''; const a_rest = (v) => a_full.slice(a_full.indexOf(':') + 1);
 
 /* ===== v4 : écrans minimaux des autres rôles + règle porte ===== */
-INC.door = { b: 'Porte ouverte', title: 'Porte restée ouverte', val: 'Ouverte depuis 7 min', start: 0,
-  fr: 'La porte du tank n° 2 est ouverte depuis 7 min (alerte au-delà de 5 min). Température : 6,1 °C et elle monte. Fermez-la maintenant.', en: 'The door of tank 2 has been open for 7 min (alert after 5 min). Temperature 6.1 °C and rising. Close it now.',
-  lat: 'Salam, l-bab dyal t-tank 2 m7loul mn 7 dqayq. L-7arara 6,1 w kat tl3. Sedha daba.', ar: 'السلام، الباب ديال التانك 2 محلول من 7 دقايق. الحرارة 6,1 وكتطلع. سدو دابا.' };
-VALS.door = 6.1;
+/* L'incident « porte » vient de INCDEF.door : texte selon le métier, durée et limite calculées par src/regles.js. */
 Object.assign(S, { pose: { s: 0, id: '', photo: false, test: false, ok: false } });
 const backTo = (g, l) => '<button class="btn btn-ghost" style="margin-left:-10px" data-a="go:' + g + '">' + ic('back', 'ic-s') + l + '</button>';
 V.net = () => { const lait = SEC() === 'lait', me = isOpen() && !S.fixed;
   const rows = [[pf().site + (pf().city ? ' · ' + pf().city : ''), me ? cur().val : '3,4 °C', me ? 'alert' : 'ok', me ? 'Alerte · ' + (S.owner ? FIRST[S.owner] + ' s\'en occupe' : 'en attente') : 'Normal'],
     [lait ? 'Centre Ouled Ayad' : 'Site 2 · Casablanca', '3,2 °C', 'ok', 'Normal'], [lait ? 'Centre Fkih Ben Salah' : 'Site 3 · Rabat', '3,6 °C', 'warn', 'IA : compresseur à surveiller'],
     [lait ? 'Centre Beni Amir' : 'Site 4 · Marrakech', '3,1 °C', 'ok', 'Normal'], [lait ? 'Centre Kasba Tadla' : 'Site 5 · Agadir', '—', 'warn', 'Installation demain']];
-  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">' + (lait ? 'Laiterie · réseau de centres' : 'Siège · tous les sites') + '</h1><p class="t-sm muted" style="margin:0">Écran web du payeur : il suit tous ses sites et reçoit le 4e appel.</p>'
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">' + (lait ? 'Laiterie · réseau de centres' : 'Siège · tous les sites') + '</h1><p class="t-sm muted" style="margin:0">Écran web du payeur : il suit tous ses sites et reçoit le 4e appel.</p>' + SIMU('Sites, températures et taux de conformité inventés pour la démonstration. Le vrai tableau de la laiterie est sur le serveur Bared.')
     + '<div class="grid-3">' + kpi('Sites', '5') + '<div class="kpi' + (me ? ' hotk' : '') + '"><div class="t-xs">En alerte</div><b>' + (me ? 1 : 0) + '</b></div>' + kpi('Conformité', '99,4 %') + '</div>'
     + '<div class="card" style="padding:4px 14px">' + rows.map((r) => '<div class="lrow"><span class="dotst ' + r[2] + '"></span><div class="grow"><div class="strong t-sm">' + esc(r[0]) + '</div><div class="t-xs ' + (r[2] === 'alert' ? '' : 'faint') + '" style="' + (r[2] === 'alert' ? 'color:var(--verm-700)' : '') + '">' + r[3] + '</div></div><b class="t-sm">' + r[1] + '</b></div>').join('') + '</div>'
     + '<div class="callout"><b style="color:var(--ink)">IA :</b> 1 site à risque de panne ce mois-ci. Les seuils ne changent qu\'avec la double validation site + ' + sx().who + '.</div></div>'; };
 V.pose = () => { const p = S.pose, done = (i) => p.s > i;
   const step = (i, t, body) => '<div class="pstep' + (p.s === i ? ' cur' : done(i) ? ' ok' : '') + '"><div class="row"><span class="avatar ' + (done(i) ? 'own' : p.s === i ? 'cur' : 'off') + '">' + (done(i) ? '✓' : i + 1) + '</span><b class="grow">' + t + '</b></div>' + (p.s === i ? '<div class="stack-s" style="margin-top:10px">' + body + '</div>' : '') + '</div>';
-  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Installateur · pose du boîtier</h1><p class="t-sm muted" style="margin:0">Chaque étape est signée et horodatée : la pose sert de preuve.</p>'
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Installateur · pose du boîtier</h1><p class="t-sm muted" style="margin:0">Chaque étape est signée et horodatée : la pose sert de preuve.</p>' + SIMU('Parcours simulé : la vraie pose (test réel, photo, validation) se fait sur le serveur Bared.')
     + step(0, 'Scanner le boîtier', '<button class="btn btn-primary" data-a="pscan">Scanner le QR code</button>')
     + step(1, 'Photo du scellé et de la sonde', '<label class="btn btn-primary" for="sealin">Prendre la photo</label><input id="sealin" type="file" accept="image/*" capture="environment" style="display:none"><button class="btn btn-ghost" data-a="pphoto">Pas de caméra : simuler</button>')
     + step(2, 'Appel de test au gérant', '<button class="btn btn-primary" data-a="ptest">Lancer l\'appel de test</button><div class="t-xs faint">Le gérant reçoit l\'appel et tape 1.</div>')
     + step(3, 'Valider la pose', '<div class="card">' + kv('Boîtier', p.id || '—') + kv('Scellé', p.photo ? 'photo enregistrée' : '—') + kv('Appel de test', p.test ? 'reçu, touche 1' : '—') + kv('Seuils', RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C') + '</div><button class="btn btn-accent" data-a="pvalid">Valider et signer la pose</button>')
     + (p.ok ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Pose validée</b><div class="t-sm muted">' + p.id + ' · signée à ' + hh(0) + '. Le site est surveillé.</div></div></div><button class="btn btn-ghost btn-block" data-a="preset">Nouvelle pose</button>' : '') + '</div>'; };
 V.parc = () => { const L = [['ATL-0141', pf().site, '100 %', '4/5', 'v1.3', ''], ['ATL-0142', 'Centre Ouled Ayad', '18 %', '3/5', 'v1.3', 'Batterie faible'], ['ATL-0150', 'Centre Beni Amir', '—', '0/5', 'v1.2', 'Muet depuis 2 h'], ['ATL-0153', 'Centre Fkih Ben Salah', '96 %', '5/5', 'v1.2', 'Mise à jour dispo'], ['ATL-0160', 'En stock', '100 %', '—', 'v1.3', '']];
-  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Admin · parc de boîtiers</h1>'
+  return '<div class="stack">' + backTo('settings', 'Réglages') + '<h1 class="t-lg" style="margin:0">Admin · parc de boîtiers</h1>' + SIMU('Parc, batteries et taux en ligne inventés pour la démonstration.')
     + '<div class="grid-3">' + kpi('Boîtiers', '128') + '<div class="kpi hotk"><div class="t-xs">À traiter</div><b>2</b></div>' + kpi('En ligne', '98 %') + '</div>'
     + '<div class="card" style="padding:4px 14px">' + L.map((r) => '<div class="lrow"><span class="dotst ' + (/Batterie|Muet/.test(r[5]) ? 'alert' : r[5] ? 'warn' : 'ok') + '"></span><div class="grow"><div class="strong t-sm">' + r[0] + ' <span class="faint" style="font-weight:400">· ' + esc(r[1]) + '</span></div><div class="t-xs faint">Batterie ' + r[2] + ' · réseau ' + r[3] + ' · ' + r[4] + (r[5] ? ' · <b style="color:' + (/Batterie|Muet/.test(r[5]) ? 'var(--verm-700)' : 'var(--ink-2)') + '">' + r[5] + '</b>' : '') + '</div></div>'
-      + (/Batterie|Muet/.test(r[5]) ? '<button class="btn btn-tonal btn-sm" data-a="toast:Technicien envoyé pour ' + r[0] + '.">Technicien</button>' : r[5] ? '<button class="btn btn-ghost btn-sm" data-a="toast:Mise à jour envoyée à ' + r[0] + '.">Mettre à jour</button>' : '') + '</div>').join('') + '</div></div>'; };
+      + (/Batterie|Muet/.test(r[5]) ? '<button class="btn btn-tonal btn-sm" data-a="toast:Technicien envoyé pour ' + r[0] + ' (simulation).">Technicien</button>' : r[5] ? '<button class="btn btn-ghost btn-sm" data-a="toast:Mise à jour envoyée à ' + r[0] + ' (simulation).">Mettre à jour</button>' : '') + '</div>').join('') + '</div></div>'; };
 const roleAct = (k) => { const p = S.pose;
-  if (k === 'pscan') { p.id = 'ATL-0' + (161 + Math.floor(Math.random() * 30)); p.s = 1; render(); toast('Boîtier ' + p.id + ' reconnu, clé vérifiée.'); return true; }
+  if (k === 'pscan') { p.id = 'ATL-0' + (161 + Math.floor(Math.random() * 30)); p.s = 1; render(); toast('Boîtier ' + p.id + ' reconnu (simulation).'); return true; }
   if (k === 'pphoto') { p.photo = true; p.s = 2; render(); return true; }
   if (k === 'ptest') { p.test = true; p.s = 3; render(); toast('Appel de test reçu : le gérant a tapé 1.'); return true; }
   if (k === 'pvalid') { p.ok = true; p.s = 4; render(); toast('Pose validée et signée.'); return true; }
@@ -1008,13 +1464,15 @@ document.addEventListener('change', (e) => { if (e.target.id === 'sealin' && e.t
 
 const LOGGED = ['home', 'alert', 'close', 'report', 'settings', 'done', 'sol', 'mod', 'ia', 'chat', 'net', 'pose', 'parc'];
 const NAVK = ['home', 'alert', 'ia', 'chat', 'report'], NAVI = ['home', 'bell', 'ai', 'chat', 'doc'];
+let lastG = null;
 function render() {
   applySector();
   const logged = LOGGED.includes(S.g), t = T[S.lang];
   const gPend = pendingFor('gerant');
   let h = S.g === 'welcome' ? '' : '<header class="appbar">' + (S.g === 'ob' ? '<button class="btn btn-ghost" style="padding:0 6px;min-height:40px" data-a="obback" aria-label="Retour">' + ic('back') + '</button>' : '') + '<button class="logo" id="logo" aria-label="Atlas">' + emblem(true, '') .replace('class="emb ', 'style="width:30px;height:30px" class="emb ') + wordmark() + '</button><span class="grow"></span>'
     + (logged && isOpen() && !S.fixed ? '<span class="chip-alert">Alerte</span>' : '') + (logged ? '<button class="chip-lang" data-a="go:settings" aria-label="Réglages">' + ic('gear', 'ic-s') + SHORT[S.lang] + '</button>' : '') + '</header>';
-  h += '<main>' + V[S.g]() + '</main>';
+  const entering = S.g !== lastG; lastG = S.g;
+  h += '<main class="v-' + S.g + (entering ? ' enter' : '') + '">' + V[S.g]() + '</main>';
   if (logged) h += '<nav class="tabs" dir="' + dir() + '">' + NAVK.map((k, i) => '<button class="tab' + (S.g === k || (k === 'alert' && S.g === 'close') || (k === 'home' && S.g === 'done') || (k === 'report' && (S.g === 'mod' || S.g === 'sol')) ? ' on' : '') + '" data-a="go:' + k + '"><span class="pb">' + ic(NAVI[i]) + '</span>' + NAVL[S.lang][i] + (k === 'alert' && gPend ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
   $app.innerHTML = h;
   let L = '';
@@ -1038,6 +1496,7 @@ function act(a) {
   if (obAct(k, v, w)) return;
   a_full = a; if (iaAct(k, v)) return; if (roleAct(k)) return;
   if (solAct(k, v, w)) return;
+  if (srvAct(k, v)) return;
   if (k === 'go') { stopSpeak(); if (LOGGED.includes(v) && !LOGGED.includes(S.g)) { set({ g: 'welcome' }); return; } set({ g: v }); window.scrollTo(0, 0); }
   
   else if (k === 'lang') { store.set('lang', v); stopSpeak(); set({ lang: v }); }
@@ -1057,9 +1516,17 @@ function act(a) {
   else if (k === 'h1') { if (!pendingFor('frigoriste')) toast('Hamid n\'est pas appelé en ce moment.'); else press('frigoriste', 1); }
   else if (k === 'reset') { stopSpeak(); Object.assign(S, fresh()); set({ sheet: false, g: 'home' }); }
   else if (k === 'logout') { store.set('logged', false); Object.assign(S, fresh()); set({ g: 'welcome' }); }
-  else if (k === 'wipe') { store.set('logged', false); store.set('profile', null); store.set('ob', {}); S.profile = null; S.ob = blankOb(); Object.assign(S, fresh()); set({ g: 'welcome' }); }
+  else if (k === 'wipe') { store.set('logged', false); store.set('profile', null); store.set('ob', {}); store.set('hist', []); store.set('done', { inc: 0, saved: 0, lost: 0 }); S.done = { inc: 0, saved: 0, lost: 0 }; S.profile = null; S.ob = blankOb(); Object.assign(S, fresh()); set({ g: 'welcome' }); }
   else if (k === 'toast') toast(a.slice(6));
 }
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest && e.target.closest('.btn,.seg,.catrow,.tile,.chipd,.tab,.alertcard');
+  if (!b || !b.getBoundingClientRect) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, w = document.createElement('span');
+  w.className = 'ripple'; w.style.width = w.style.height = d + 'px';
+  w.style.left = (e.clientX - r.left - d / 2) + 'px'; w.style.top = (e.clientY - r.top - d / 2) + 'px';
+  b.appendChild(w); setTimeout(() => w.remove(), 650);
+});
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   if (el.dataset.a === 'unsheet' && e.target.closest('[data-stop]')) return;
@@ -1074,8 +1541,19 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
-window.__atlasTest = { snap: () => JSON.stringify(S), load: (j) => { S = JSON.parse(j); render(); }, skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); } };
+window.__atlasTest = { srv: (o) => { Object.assign(SRV, o); render(); }, resume: B.resume, snap: () => JSON.stringify(S), load: (j) => { S = JSON.parse(j); render(); }, skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); } };
 render();
+/* Servi par le serveur Bared ? Alors le mode connecté est proposé (sinon : 404, on reste en démo). */
+(async () => {
+  try {
+    const j = await api('GET', '/api/session');
+    if (typeof j.token !== 'string') return;
+    Object.assign(SRV, { ok: true, token: j.token, demo: !!j.demo, accounts: Array.isArray(j.demo_accounts) ? j.demo_accounts : [] });
+    if (j.user) { SRV.user = j.user; S.g = 'live'; await srvRefresh(); }
+    render();
+  } catch (e) { /* Atlas servi seul : mode démo */ }
+})();
+setInterval(() => { if (S.g === 'live' && SRV.user && !SRV.busy && !document.hidden) srvRefresh(); }, 5000);
 </script>
 </body>
 </html>

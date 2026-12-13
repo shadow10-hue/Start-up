@@ -2,7 +2,7 @@
 
 À lancer après au moins un scénario sur CF-2 (python simulator.py soir).
 
-    python attaques.py            # les 5 attaques réseau, puis la falsification du journal exporté
+    python attaques.py            # attaques réseau, journal exporté falsifié, API sans session
     python attaques.py --base     # en plus : modifie un relevé directement dans la base du serveur
                                   # (le journal de démo est alors « abîmé » : faites ensuite un reset)
 """
@@ -12,6 +12,7 @@ import json
 import sqlite3
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -70,8 +71,10 @@ def main():
     results.append(show("   Type invalide (booléen à la place d'un entier)", *post(url + "/api/readings", bad2), {400}))
 
     # 7. falsification d'un journal exporté, contrôlée par le vérificateur indépendant
-    with urllib.request.urlopen(url + "/api/export?device=CF-2", timeout=5) as r:
-        journal = json.loads(r.read())
+    # l'export passe maintenant par une session ; ici on lit le journal comme le ferait l'exploitant
+    from bared.service import Bared
+    local = Bared(DATA / "bared.db", DATA / "devices.json")
+    journal = local.journal("CF-2")
     out_ok = DATA / "journal_CF-2.json"
     out_bad = DATA / "journal_CF-2_falsifie.json"
     out_ok.write_text(json.dumps(journal, ensure_ascii=False), encoding="utf-8")
@@ -83,10 +86,10 @@ def main():
     print("\n7. Vérificateur indépendant (verify.py)")
     r1 = subprocess.run([sys.executable, str(ROOT / "verify.py"), str(out_ok)], capture_output=True, text=True,
                         encoding="utf-8")
-    print("   journal d'origine  :", r1.stdout.strip().splitlines()[-3])
+    print("   journal d'origine  :", next(x for x in r1.stdout.splitlines() if x.startswith(("✓", "✗"))))
     r2 = subprocess.run([sys.executable, str(ROOT / "verify.py"), str(out_bad)], capture_output=True, text=True,
                         encoding="utf-8")
-    print("   journal falsifié   :", r2.stdout.strip().splitlines()[-1])
+    print("   journal falsifié   :", next(x for x in r2.stdout.splitlines() if x.startswith(("✓", "✗"))))
     results.append(r1.returncode == 0 and r2.returncode == 1)
 
     if a.base:
@@ -94,11 +97,20 @@ def main():
         db.execute("UPDATE readings SET t1=36, t2=36 WHERE device='CF-2' AND seq=30")
         db.commit()
         db.close()
-        with urllib.request.urlopen(url + "/api/verify?device=CF-2", timeout=10) as r:
-            v = json.loads(r.read())
-        print(f"\n8. Base modifiée par un initié (relevé n° 30) → vérification serveur : "
+        v = local.verify("CF-2")
+        print(f"\n9. Base modifiée par un initié (relevé n° 30) → vérification serveur : "
               f"{'intacte' if v['ok'] else 'détectée au n° ' + str(v['bad_seq']) + ' : ' + v['reason']}")
         results.append(not v["ok"])
+
+    local.db.close()
+
+    # 8. API sans session : refusée
+    try:
+        with urllib.request.urlopen(url + "/api/state", timeout=5) as r:
+            st = r.status
+    except urllib.error.HTTPError as e:
+        st = e.code
+    results.append(show("8. Lecture de l'API sans être connecté", st, {}, {401}))
 
     print(f"\n{sum(results)}/{len(results)} protections confirmées.")
     return 0 if all(results) else 1

@@ -1,38 +1,102 @@
 """Serveur de démonstration Bared (bibliothèque standard + cryptography).
 
     python server.py                 # http://127.0.0.1:8765
+    python server.py --demo          # affiche les comptes de démo et le code à l'écran de connexion
     python server.py --port 9000
 
 Écoute uniquement sur 127.0.0.1 par défaut. --host 0.0.0.0 ne sert qu'à brancher un vrai
 boîtier sur le réseau local de démonstration (pas de TLS dans ce MVP).
+
+Sécurité :
+- relevés (POST /api/readings) : authentifiés par la signature ECDSA de la puce du boîtier ;
+- personnes : connexion par code à usage unique (pas de mot de passe), cookie de session
+  HttpOnly + SameSite=Strict, jeton anti-CSRF et contrôle d'origine sur tous les autres POST ;
+- chaque route vérifie le droit de voir le site (404 sinon) et le droit d'agir (403 sinon).
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import re
 import secrets
 import sys
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from bared import protocol
-from bared.service import Bared, Rejected
+from bared.service import PHOTO_MAX, SESSION_TTL_S, ApiError, Bared
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {  # liste blanche : aucun accès libre au disque
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/rapport.html": ("rapport.html", "text/html; charset=utf-8"),
+    "/rapport.js": ("rapport.js", "text/javascript; charset=utf-8"),
 }
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'")
-ACK_RE = re.compile(r"^/api/alerts/(\d{1,9})/ack$")
+# Application mobile Atlas (../atlas-app), servie sur la même origine que l'API :
+# le cookie SameSite=Strict et le jeton anti-CSRF fonctionnent sans CORS.
+ATLAS = ROOT.parent / "atlas-app"
+_PNG = "image/png"
+ATLAS_STATIC = {  # liste blanche exacte, comme STATIC
+    "/atlas/": ("index.html", "text/html; charset=utf-8"),
+    "/atlas/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/atlas/src/escalade.js": ("src/escalade.js", "text/javascript; charset=utf-8"),
+    "/atlas/src/regles.js": ("src/regles.js", "text/javascript; charset=utf-8"),
+    "/atlas/src/serveur.js": ("src/serveur.js", "text/javascript; charset=utf-8"),
+    "/atlas/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
+    "/atlas/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/atlas/icons/icon-192.png": ("icons/icon-192.png", _PNG),
+    "/atlas/icons/icon-512.png": ("icons/icon-512.png", _PNG),
+    "/atlas/icons/icon-maskable-512.png": ("icons/icon-maskable-512.png", _PNG),
+    "/atlas/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", _PNG),
+}
+_INLINE = {tag: re.compile(rf"<{tag}(?![^>]*\bsrc=)[^>]*>(.*?)</{tag}>", re.S) for tag in ("script", "style")}
 
 
-def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
+def _hashes(html: str, tag: str) -> str:
+    """Empreintes CSP des blocs en ligne : seul CE code exact peut s'exécuter (pas de 'unsafe-inline')."""
+    out = []
+    for block in _INLINE[tag].findall(html.replace("\r\n", "\n")):
+        out.append("'sha256-" + base64.b64encode(hashlib.sha256(block.encode("utf-8")).digest()).decode() + "'")
+    return " ".join(out)
+
+
+def atlas_csp(html: str) -> str:
+    """CSP de l'application Atlas : script en ligne autorisé par empreinte uniquement.
+    Seule concession : les attributs style="..." (pas de JavaScript possible par ce biais)."""
+    return ("default-src 'self'; script-src 'self' " + _hashes(html, "script") + "; "
+            "style-src 'self' https://fonts.googleapis.com " + _hashes(html, "style") + "; "
+            "style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; "
+            "connect-src 'self'; worker-src 'self'; manifest-src 'self'; "
+            "frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'")
+
+
+COOKIE = "bared_session"
+JSON_MAX = 16 * 1024
+ALERT_RE = re.compile(r"^/api/alerts/(\d{1,9})/(ack|close)$")
+SITE_RE = re.compile(r"^/api/sites/([A-Za-z0-9_-]{1,32})/(contacts|lang|seuils|profile)$")
+INSTALL_RE = re.compile(r"^/api/install/([A-Za-z0-9_-]{1,32})/(test|photo|validate)$")
+
+DEMO_ACCOUNTS = [  # numéros fictifs créés par « python simulator.py enroll »
+    {"phone": "+212600000012", "nom": "Ahmed", "role": "gérant de CF-2 (darija)"},
+    {"phone": "+212600000011", "nom": "Hassan", "role": "gérant de CF-1 (français)"},
+    {"phone": "+212600000013", "nom": "Fatima", "role": "gérante de CF-3 (darija)"},
+    {"phone": "+212600000014", "nom": "Dr Salma", "role": "pharmacienne, PH-1"},
+    {"phone": "+212600000002", "nom": "Laiterie du Tadla", "role": "laiterie (CF-1, CF-2, CF-3)"},
+    {"phone": "+212600000021", "nom": "Karim", "role": "installateur"},
+    {"phone": "+212600000001", "nom": "Admin Bared", "role": "admin"},
+]
+
+
+def make_handler(app: Bared, token: str, allowed_hosts: set[str], demo: bool = False):
     class Handler(BaseHTTPRequestHandler):
         server_version = "Bared-MVP"
         sys_version = ""
@@ -45,7 +109,7 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(length))
-            self.send_header("Content-Security-Policy", CSP)
+            self.send_header("Content-Security-Policy", (extra or {}).pop("_csp", CSP))
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Frame-Options", "DENY")
@@ -63,14 +127,39 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
             # protège contre le « DNS rebinding » : seul l'hôte attendu est accepté
             return self.headers.get("Host", "") in allowed_hosts
 
-        def _body(self) -> bytes | None:
+        def _body(self, limit: int) -> bytes | None:
             try:
                 n = int(self.headers.get("Content-Length", "0"))
             except ValueError:
                 return None
-            if n < 0 or n > protocol.MAX_BODY:
+            if n < 0 or n > limit:
                 return None
             return self.rfile.read(n)
+
+        def _cookie_token(self) -> str | None:
+            try:
+                c = SimpleCookie(self.headers.get("Cookie", ""))
+            except CookieError:
+                return None
+            return c[COOKIE].value if COOKIE in c else None
+
+        def _session(self):
+            return app.session(self._cookie_token())
+
+        def _user(self) -> dict:
+            s = self._session()
+            if s is None:
+                raise ApiError(401, "connexion requise")
+            return s[0]
+
+        def _csrf_ok(self) -> bool:
+            # anti-CSRF : même origine + jeton (celui de la session, ou celui d'avant connexion)
+            origin = self.headers.get("Origin")
+            if origin is not None and urlsplit(origin).netloc not in allowed_hosts:
+                return False
+            s = self._session()
+            expected = s[1] if s else token
+            return secrets.compare_digest(self.headers.get("X-Bared-Token", ""), expected)
 
         # ---------- GET ----------
         def do_GET(self):
@@ -83,23 +172,64 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
                 data = (ROOT / "static" / name).read_bytes()
                 self._headers(200, ctype, len(data))
                 return self.wfile.write(data)
+            if url.path == "/atlas":
+                self._headers(308, "text/plain; charset=utf-8", 0, {"Location": "/atlas/"})
+                return None
+            if url.path in ATLAS_STATIC:
+                name, ctype = ATLAS_STATIC[url.path]
+                f = ATLAS / name
+                if not f.is_file():
+                    return self._json(404, {"error": "introuvable"})
+                data = f.read_bytes()
+                extra = {"_csp": atlas_csp(data.decode("utf-8"))} if name == "index.html" else {}
+                self._headers(200, ctype, len(data), extra)
+                return self.wfile.write(data)
+            dev = q.get("device", [""])[0]
             try:
                 if url.path == "/api/session":
                     # lisible seulement par une page de la même origine (pas d'en-tête CORS)
-                    return self._json(200, {"token": token})
+                    s = self._session()
+                    out = {"token": s[1] if s else token, "user": app.public_user(s[0]) if s else None,
+                           "demo": demo}
+                    if demo and not s:
+                        out["demo_accounts"] = DEMO_ACCOUNTS
+                    return self._json(200, out)
+                user = self._user()
                 if url.path == "/api/state":
-                    return self._json(200, app.state())
-                dev = q.get("device", [""])[0]
+                    return self._json(200, app.state(user))
+                if url.path == "/api/network":
+                    return self._json(200, app.network(user))
+                if url.path == "/api/fleet":
+                    return self._json(200, app.fleet(user))
+                if url.path == "/api/install":
+                    return self._json(200, app.install_list(user))
+                if url.path == "/api/admin":
+                    app.allow(user, "admin")
+                    return self._json(200, {"organisations": app.orgs(), "utilisateurs": app.users()})
+                if url.path == "/api/install/status":
+                    app.allow(user, "install")
+                    if dev not in app.install_list(user)["en_attente"]:
+                        app.require(user, dev)
+                    return self._json(200, app.install_status(user, dev))
+                if url.path in ("/api/readings", "/api/verify", "/api/export", "/api/site", "/api/report"):
+                    app.require(user, dev)
                 if url.path == "/api/readings":
                     return self._json(200, app.readings(dev, int(q.get("limit", ["400"])[0])))
                 if url.path == "/api/verify":
                     return self._json(200, app.verify(dev))
+                if url.path == "/api/site":
+                    return self._json(200, app.site_detail(user, dev))
+                if url.path == "/api/report":
+                    app.allow(user, "report")
+                    return self._json(200, app.report(dev, q.get("month", [None])[0] or None))
                 if url.path == "/api/export":
                     safe = re.sub(r"[^A-Za-z0-9_-]", "", dev)
                     return self._json(200, app.journal(dev), {
                         "Content-Disposition": f'attachment; filename="journal_{safe}.json"'})
+            except ApiError as e:
+                return self._json(e.status, {"error": e.reason})
             except KeyError:
-                return self._json(404, {"error": "boîtier inconnu"})
+                return self._json(404, {"error": "introuvable"})
             except ValueError:
                 return self._json(400, {"error": "paramètre invalide"})
             except Exception:
@@ -112,30 +242,93 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
             if not self._host_ok():
                 return self._json(421, {"error": "hôte refusé"})
             path = urlsplit(self.path).path
-            body = self._body()
-            if body is None:
-                return self._json(413, {"error": "corps absent ou trop grand"})
 
             if path == "/api/readings":
                 # authentifié par la signature du boîtier, pas par session
+                body = self._body(protocol.MAX_BODY)
+                if body is None:
+                    return self._json(413, {"error": "corps absent ou trop grand"})
                 try:
                     return self._json(201, app.ingest(body))
-                except Rejected as e:
+                except ApiError as e:
                     return self._json(e.status, {"error": e.reason})
                 except Exception:  # pas de détail interne renvoyé au client
                     sys.stderr.write("erreur interne pendant l'ingestion\n")
                     return self._json(500, {"error": "erreur interne"})
 
-            m = ACK_RE.match(path)
-            if m:
-                # action d'opérateur : jeton de session + même origine (anti-CSRF)
-                origin = self.headers.get("Origin")
-                if origin is not None and urlsplit(origin).netloc not in allowed_hosts:
-                    return self._json(403, {"error": "origine refusée"})
-                if not secrets.compare_digest(self.headers.get("X-Bared-Token", ""), token):
-                    return self._json(403, {"error": "jeton manquant ou invalide"})
-                ok = app.ack(int(m.group(1)))
-                return self._json(200 if ok else 409, {"ok": ok})
+            m_inst = INSTALL_RE.match(path)
+            is_photo = bool(m_inst and m_inst.group(2) == "photo")
+            body = self._body(PHOTO_MAX + 1024 if is_photo else JSON_MAX)
+            if body is None:
+                return self._json(413, {"error": "corps absent ou trop grand"})
+            if not self._csrf_ok():
+                return self._json(403, {"error": "jeton ou origine refusés"})
+            try:
+                if is_photo:
+                    user = self._user()
+                    return self._json(200, app.install_photo(user, m_inst.group(1),
+                                                             self.headers.get("Content-Type", ""), body))
+                try:
+                    data = json.loads(body.decode("utf-8") or "{}")
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    return self._json(400, {"error": "JSON invalide"})
+                if not isinstance(data, dict):
+                    return self._json(400, {"error": "objet JSON attendu"})
+
+                if path == "/api/login/start":
+                    res = app.login_start(data.get("phone"))
+                    if res["code"]:
+                        print(f"[SMS simulé] code Bared pour {res['phone']} : {res['code']} (valable 5 min)",
+                              flush=True)
+                    out = {"ok": True, "message": "Si ce numéro a un compte, un code à 6 chiffres vient d'être envoyé."}
+                    if demo and res["code"]:
+                        out["demo_sms"] = f"Bared : votre code est {res['code']}. Il expire dans 5 minutes."
+                    return self._json(200, out)
+                if path == "/api/login/verify":
+                    tok, csrf, user = app.login_verify(data.get("phone"), data.get("code"))
+                    cookie = f"{COOKIE}={tok}; HttpOnly; SameSite=Strict; Path=/; Max-Age={SESSION_TTL_S}"
+                    return self._json(200, {"user": app.public_user(user), "token": csrf}, {"Set-Cookie": cookie})
+                if path == "/api/logout":
+                    app.logout(self._cookie_token())
+                    return self._json(200, {"ok": True},
+                                      {"Set-Cookie": f"{COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"})
+
+                user = self._user()
+                m = ALERT_RE.match(path)
+                if m:
+                    if m.group(2) == "ack":
+                        ok = app.ack(int(m.group(1)), f"{user['nom']} (bouton « J'agis »)", user=user)
+                        return self._json(200 if ok else 409, {"ok": ok})
+                    app.close_alert(user, int(m.group(1)), data.get("cause"))
+                    return self._json(200, {"ok": True})
+                if path == "/api/inbox":
+                    return self._json(200, app.inbox(user, data.get("from"), data.get("text")))
+                m = SITE_RE.match(path)
+                if m:
+                    dev, what = m.groups()
+                    if what == "contacts":
+                        return self._json(200, app.set_contacts(user, dev, data.get("contacts")))
+                    if what == "lang":
+                        return self._json(200, app.set_lang(user, dev, data.get("role"), data.get("lang")))
+                    if what == "seuils":
+                        return self._json(200, app.set_seuils(user, dev, data.get("seuils")))
+                    return self._json(200, app.set_profile(user, dev, data.get("profile")))
+                if path == "/api/install":
+                    return self._json(200, app.install_save(user, data))
+                if m_inst:
+                    dev, what = m_inst.groups()
+                    if what == "test":
+                        return self._json(200, app.install_test(user, dev))
+                    return self._json(200, app.install_validate(user, dev))
+                if path == "/api/admin/orgs":
+                    return self._json(201, app.create_org(user, data))
+                if path == "/api/admin/users":
+                    return self._json(201, app.create_user(user, data))
+            except ApiError as e:
+                return self._json(e.status, {"error": e.reason})
+            except Exception:
+                sys.stderr.write("erreur interne\n")
+                return self._json(500, {"error": "erreur interne"})
             return self._json(404, {"error": "introuvable"})
 
         def do_PUT(self):
@@ -151,6 +344,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--demo", action="store_true", help="affiche comptes et codes de démo à l'écran de connexion")
     args = ap.parse_args()
 
     data = Path(args.data)
@@ -161,9 +355,13 @@ def main():
     if args.host not in ("127.0.0.1", "localhost"):
         hosts.add(f"{args.host}:{args.port}")
         print("ATTENTION : serveur exposé sur le réseau local, sans TLS (démo uniquement).")
-    srv = ThreadingHTTPServer((args.host, args.port), make_handler(app, token, hosts))
+    srv = ThreadingHTTPServer((args.host, args.port), make_handler(app, token, hosts, args.demo))
     srv.daemon_threads = True
-    print(f"Bared MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))")
+    print(f"Bared MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))"
+          + ("  · mode démo" if args.demo else ""))
+    if args.demo:
+        for a in DEMO_ACCOUNTS:
+            print(f"   {a['phone']}  {a['nom']:<18} {a['role']}")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

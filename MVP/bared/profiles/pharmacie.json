@@ -1,0 +1,20 @@
+{
+  "a_verifier": "Seuils repères (plage 2–8 °C des produits thermosensibles) : à confirmer avec le pharmacien responsable et les notices des produits.",
+  "id": "pharmacie",
+  "nom": "Réfrigérateur de pharmacie",
+  "disponible": true,
+  "capteurs": ["sonde_flacon_tampon", "porte", "secteur"],
+  "sondes": 1,
+  "modele": "plage",
+  "consigne_c": 5.0,
+  "plage_c": [2.0, 8.0],
+  "delai_refroidissement_h": 2,
+  "hors_plage_max_min": 30,
+  "porte_max_min": 2,
+  "regles": ["COUPURE", "HORS_PLAGE_CUMULEE", "PORTE_OUVERTE", "OUVERTURE", "TROU"],
+  "escalade": ["pharmacien", "adjoint", "frigoriste"],
+  "escalade_delai_min": 10,
+  "actions": ["mettre les produits dans un autre réfrigérateur", "ne pas les délivrer avant avis du pharmacien responsable"],
+  "placement": "Sonde dans un flacon tampon (eau glycolée) au centre de l'étagère du milieu, loin de la paroi du fond. Contact magnétique sur la porte. Boîtier branché sur la même prise que le réfrigérateur.",
+  "rapport": "relevé journalier min/max et durée hors plage pour l'inspection"
+}

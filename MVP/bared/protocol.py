@@ -1,4 +1,4 @@
-"""Protocole Bared v1 : format d'un relevé, validation stricte, signature ECDSA P-256, chaînage SHA-256.
+"""Protocole Bared v1/v2 : format d'un relevé, validation stricte, signature ECDSA P-256, chaînage SHA-256.
 
 Un relevé (tous les champs sont des entiers ou booléens, pour une forme canonique identique
 sur l'ESP32 et sur le serveur) :
@@ -11,6 +11,7 @@ sur l'ESP32 et sur le serveur) :
     amps    courant du compresseur en milliampères
     mains   secteur présent
     lid     boîtier ouvert (contact d'ouverture)
+    door    (v2 seulement) porte du frigo ou de la chambre froide ouverte
     batt    batterie en %
     prev    empreinte SHA-256 du relevé précédent ("0"*64 pour le premier)
     sig     signature ECDSA P-256 / SHA-256 (DER, base64) de la forme canonique
@@ -27,9 +28,11 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-VERSION = 1
+VERSION = 1          # version par défaut (boîtier lait) ; la v2 ajoute le capteur de porte
+VERSIONS = (1, 2)
 GENESIS = "0" * 64
 SIGNED_FIELDS = ("v", "device", "seq", "ts", "t1", "t2", "amps", "mains", "lid", "batt", "prev")
+SIGNED_BY_VERSION = {1: SIGNED_FIELDS, 2: SIGNED_FIELDS + ("door",)}
 ALL_FIELDS = SIGNED_FIELDS + ("sig",)
 MAX_BODY = 4096
 
@@ -38,7 +41,7 @@ HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 # bornes (min, max) des champs entiers
 INT_BOUNDS = {
-    "v": (VERSION, VERSION),
+    "v": (1, 2),
     "seq": (1, 1_000_000_000),
     "ts": (1_600_000_000, 4_000_000_000),
     "t1": (-400, 800),
@@ -52,9 +55,13 @@ class ProtocolError(ValueError):
     """Relevé refusé ; le message est sûr à afficher (pas de donnée secrète)."""
 
 
+def signed_fields(rec: dict) -> tuple:
+    return SIGNED_BY_VERSION.get(rec.get("v"), SIGNED_FIELDS)
+
+
 def canonical(rec: dict) -> bytes:
     """Forme canonique signée : JSON trié, sans espaces, ASCII."""
-    return json.dumps({k: rec[k] for k in SIGNED_FIELDS}, sort_keys=True,
+    return json.dumps({k: rec[k] for k in signed_fields(rec)}, sort_keys=True,
                       separators=(",", ":"), ensure_ascii=True).encode("ascii")
 
 
@@ -68,8 +75,11 @@ def validate_shape(rec: object) -> dict:
     if not isinstance(rec, dict):
         raise ProtocolError("le relevé doit être un objet JSON")
     keys = set(rec)
-    missing = set(ALL_FIELDS) - keys
-    extra = keys - set(ALL_FIELDS)
+    if type(rec.get("v")) is not int or rec.get("v") not in VERSIONS:
+        raise ProtocolError("version du protocole inconnue")
+    expected = set(signed_fields(rec)) | {"sig"}
+    missing = expected - keys
+    extra = keys - expected
     if missing:
         raise ProtocolError("champs manquants : " + ", ".join(sorted(missing)))
     if extra:
@@ -80,7 +90,7 @@ def validate_shape(rec: object) -> dict:
             raise ProtocolError(f"{k} doit être un entier")
         if not lo <= val <= hi:
             raise ProtocolError(f"{k} hors bornes")
-    for k in ("mains", "lid"):
+    for k in ("mains", "lid") + (("door",) if rec["v"] >= 2 else ()):
         if type(rec[k]) is not bool:
             raise ProtocolError(f"{k} doit être un booléen")
     if not isinstance(rec["device"], str) or not DEVICE_RE.match(rec["device"]):
@@ -139,7 +149,7 @@ def load_public(pem: str) -> ec.EllipticCurvePublicKey:
 
 
 def sign(rec: dict, key: ec.EllipticCurvePrivateKey) -> dict:
-    out = {k: rec[k] for k in SIGNED_FIELDS}
+    out = {k: rec[k] for k in signed_fields(rec)}
     out["sig"] = base64.b64encode(key.sign(canonical(out), ec.ECDSA(hashes.SHA256()))).decode("ascii")
     return out
 
@@ -171,3 +181,44 @@ def verify_chain(records: list[dict], pub: ec.EllipticCurvePublicKey) -> dict:
             return {"ok": False, "count": i, "bad_seq": rec["seq"], "reason": "signature invalide (relevé modifié)"}
         prev, last_seq, last_ts = record_hash(rec), rec["seq"], rec["ts"]
     return {"ok": True, "count": len(records), "bad_seq": None, "reason": None}
+
+
+# ---------- journal des réglages (signé par la clé du SERVEUR, ancré dans la chaîne des relevés) ----------
+
+def config_canonical(rec: dict) -> bytes:
+    return json.dumps({k: v for k, v in rec.items() if k != "sig"}, sort_keys=True,
+                      separators=(",", ":"), ensure_ascii=True).encode("ascii")
+
+
+def config_hash(rec: dict) -> str:
+    return hashlib.sha256(config_canonical(rec) + b"|" + rec["sig"].encode("ascii")).hexdigest()
+
+
+def sign_config(rec: dict, key: ec.EllipticCurvePrivateKey) -> dict:
+    out = {k: v for k, v in rec.items() if k != "sig"}
+    out["sig"] = base64.b64encode(key.sign(config_canonical(out), ec.ECDSA(hashes.SHA256()))).decode("ascii")
+    return out
+
+
+def verify_config_chain(entries: list[dict], pub: ec.EllipticCurvePublicKey, readings: list[dict]) -> dict:
+    """Vérifie le journal des réglages : signatures, chaînage, et ancrage sur le bon relevé."""
+    hashes_by_seq = {0: GENESIS}
+    for r in readings:
+        hashes_by_seq[r["seq"]] = record_hash(r)
+    prev = GENESIS
+    for i, e in enumerate(entries):
+        n = e.get("n") if isinstance(e, dict) else None
+        if not isinstance(e, dict) or e.get("type") != "config" or not isinstance(e.get("sig"), str):
+            return {"ok": False, "count": i, "bad_n": n, "reason": "format"}
+        if n != i + 1:
+            return {"ok": False, "count": i, "bad_n": n, "reason": "réglage manquant ou en double"}
+        if e.get("prev") != prev:
+            return {"ok": False, "count": i, "bad_n": n, "reason": "chaînage des réglages rompu"}
+        if hashes_by_seq.get(e.get("after_seq")) != e.get("anchor"):
+            return {"ok": False, "count": i, "bad_n": n, "reason": "ancrage sur un relevé inexistant ou modifié"}
+        try:
+            pub.verify(base64.b64decode(e["sig"], validate=True), config_canonical(e), ec.ECDSA(hashes.SHA256()))
+        except (InvalidSignature, binascii.Error, ValueError):
+            return {"ok": False, "count": i, "bad_n": n, "reason": "signature du réglage invalide (modifié)"}
+        prev = config_hash(e)
+    return {"ok": True, "count": len(entries), "bad_n": None, "reason": None}
