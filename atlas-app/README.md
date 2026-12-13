@@ -44,6 +44,10 @@ npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 
 - Inscription en 7 étapes (téléphone ou email + code).
 - Accueil avec jauge, alertes en darija, en français ou en anglais.
+- **Onglet Solutions : 9 modules** (surveiller, prévenir, agir, prouver),
+  classés selon le métier du client.
+- **Multi-métiers** : centre de collecte de lait, restaurant, pharmacie,
+  entrepôt, transport frigorifique, supermarché / boucherie / poissonnerie.
 - Escalade : gérant → gardien → frigoriste → laiterie.
 - Fermeture de l'incident avec sa cause, rapport, réglages.
 - Mode démo : appui long sur le logo, ou Réglages → Mode démo.

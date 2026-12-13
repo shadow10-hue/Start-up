@@ -26,6 +26,7 @@ Bared surveille la chaîne du froid des petits acteurs. Elle commence par les ce
 | `Livrables/Bared_Presentation.pdf` | Les 12 diapositives |
 | `Livrables/Bared_Fiche_appels.pdf` | La fiche d'appels terrain |
 | `Livrables/src/` | Sources HTML des livrables, rendues en PDF avec Microsoft Edge |
+| `atlas-app/` | L'application mobile du gérant (prototype PWA) : inscription, alertes, onglet Solutions à 9 modules, multi-métiers. Voir [atlas-app/README.md](atlas-app/README.md) |
 | `MVP/` | Le MVP logiciel : boîtier simulé, serveur, règles, tableau de bord, vérificateur, tests. Voir [MVP/README.md](MVP/README.md) |
 | `A1 · Accueil — mosaïque des lots-html.zip` | Référence de design (zellige, bleu Majorelle) |
 

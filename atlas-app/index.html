@@ -90,7 +90,7 @@ label{font-size:14px;font-weight:500;color:var(--ink-2);display:block;margin-bot
 .chain li+li::before{content:"";position:absolute;left:15px;top:-8px;height:16px;width:2px;background:var(--line-2)}
 [dir=rtl] .chain li+li::before{left:auto;right:15px}
 .chain .avatar.cur{background:var(--verm);color:var(--white)}.chain .avatar.own{background:var(--indigo);color:var(--white)}.chain .avatar.off{background:var(--stone-100);color:var(--ink-3)}
-nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);box-shadow:0 -1px 0 var(--line),0 -8px 24px -16px rgba(11,24,48,.25);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--white);box-shadow:0 -1px 0 var(--line),0 -8px 24px -16px rgba(11,24,48,.25);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
 .tab{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--ink-2);padding:4px 2px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
 .tab .pb{display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .15s}
 .tab.on{color:var(--indigo);font-weight:600}.tab.on .pb{background:transparent}
@@ -107,7 +107,7 @@ nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:r
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 .ic-s{width:20px;height:20px}.ic-l{width:30px;height:30px}.ic-xl{width:52px;height:52px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--indigo-950);color:var(--white);font-size:14px;padding:10px 16px;border-radius:999px;z-index:40;box-shadow:var(--shadow-2);max-width:calc(100% - 32px)}
-/* ----- inscription ----- */
+/* inscription */
 .obprog{height:6px;border-radius:3px;background:rgba(20,41,80,.1);overflow:hidden}.obprog>div{height:100%;background:var(--verm);border-radius:3px;transition:width .3s}
 .obnav{position:sticky;bottom:0;padding:16px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--stone-50) 75%,rgba(246,247,249,0));margin-top:12px}
 .catrow{font:inherit;width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:var(--r-lg);padding:14px;min-height:64px;cursor:pointer;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
@@ -120,6 +120,7 @@ nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:r
 .chipd.sel{background:var(--indigo);color:var(--white);font-weight:600}
 .avatar.own{background:var(--indigo);color:var(--white)}
 .seg[style*="display:block"]{text-align:left}
+
 /* ----- composants de marque : hero, jauge, cartes d'alerte, splash ----- */
 .appbar .btn-ghost{color:var(--white)}
 .emb{display:block}
@@ -190,6 +191,54 @@ nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:r
 
 button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v3 solutions */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--white);border:0;border-radius:var(--r-lg);padding:14px;box-shadow:0 1px 2px rgba(20,41,80,.06),inset 0 0 0 1px var(--line);cursor:pointer}
+.modrow b{display:block;font-size:16px}.modrow .mp{display:block;font-size:13px;color:var(--ink-3);line-height:1.35;margin-top:2px}
+.modrow .badge{display:inline-flex}
+.mtile{width:44px;height:44px;border-radius:14px;background:var(--indigo);color:var(--white);display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.mtile::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--stone);box-shadow:0 0 0 2px var(--white)}
+.mtile.hot{background:var(--verm)}.mtile.hot::after{background:var(--verm-700)}
+.mtile.big{width:56px;height:56px;border-radius:18px}.mtile.big::after{background:var(--verm)}
+.solhero{background:linear-gradient(160deg,var(--indigo) 0%,var(--indigo-800) 100%);color:var(--white);border-radius:0 0 28px 28px;margin:-16px -16px 4px;padding:22px 20px 22px}
+.solhero h1{font-family:'Reem Kufi','Readex Pro',sans-serif;font-size:28px;margin:2px 0 12px;line-height:1.15}
+.solhero p{margin:12px 0 0;color:var(--stone);font-size:14px}
+.steps4{display:flex;gap:6px}.steps4 span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:7px 0;border-radius:999px;background:rgba(255,255,255,.1);color:var(--white)}
+.steps4 span.hot{background:var(--verm)}
+.modhead{display:flex;align-items:center;gap:14px}
+.ps{background:var(--white);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ps>div{padding:12px 14px;font-size:15px;line-height:1.45}.ps>div+div{border-top:1px solid var(--line);background:var(--indigo-50)}
+.pl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verm-700);margin-bottom:2px}.pl.sol{color:var(--indigo)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border-bottom:0}.kv span{color:var(--ink-2)}.kv b{text-align:right}.kv b.bad{color:var(--verm-700)}
+.card>.kv:first-child{padding-top:0}.card>.kv:last-child{padding-bottom:0}
+.boxcard{background:var(--indigo);color:var(--white);border-radius:var(--r-lg);padding:16px}.boxcard.hot{background:var(--verm)}
+.batt{height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin:12px 0 6px;overflow:hidden}.batt>div{height:100%;background:var(--white);border-radius:5px}
+.kpi.acc small{opacity:.85}
+.kpi.hotk{background:var(--verm-50);box-shadow:inset 0 0 0 1px var(--verm-100)}.kpi.hotk b{color:var(--verm-700)}.kpi.hotk .t-xs{color:var(--verm-700)}
+.bars{position:relative;display:flex;align-items:flex-end;gap:10px;height:150px;padding-bottom:18px}
+.bcol{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.bcol span{font-size:11px;color:var(--ink-3);position:absolute;bottom:0}
+.bstack{width:100%;max-width:30px;background:var(--indigo);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;overflow:hidden;margin-bottom:18px}.bx{background:var(--verm);width:100%}
+.bline{position:absolute;left:0;right:0;border-top:2px dashed var(--stone)}
+.legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.lg-n{background:var(--indigo)}.lg-x{background:var(--verm);margin-left:6px}
+.health{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--verm) 0%,var(--stone) 55%,var(--indigo) 100%);margin:18px 0 4px}
+.health>div{display:none}.health span{position:absolute;top:-24px;transform:translateX(-50%);background:var(--indigo-950);color:var(--white);font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+.health span::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--indigo-950)}
+.sig{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.sig .ic{color:var(--indigo);flex:none;margin-top:2px}
+.repcard{background:var(--indigo);color:var(--white);border-radius:var(--r-lg);padding:16px;box-shadow:inset 4px 0 0 var(--verm)}
+.repcard .qr{background:#fff;border-radius:8px;padding:4px;display:flex}.mono{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;align-items:flex-start;padding:9px 0 9px 18px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--indigo)}
+.tl li::after{content:"";position:absolute;left:7px;top:26px;bottom:-6px;width:1px;background:var(--line-2)}.tl li:last-child::after{display:none}
+.tl li.hot::before{background:var(--verm);box-shadow:0 0 0 3px var(--verm-100)}.tl li.next::before{background:var(--white);box-shadow:inset 0 0 0 2px var(--stone)}
+.tl .tm{font-weight:600;color:var(--ink-2);min-width:44px}.tl .ic{color:var(--stone)}
+.dline{position:relative;height:28px;border-radius:8px;background:var(--stone-100);margin-top:6px}.dline i{position:absolute;top:6px;width:3px;height:16px;border-radius:2px;background:var(--indigo);transform:translateX(-50%)}
+.dline i.long{width:8px;background:var(--verm)}
+.routemap{width:100%;height:auto;display:block;margin-bottom:4px}
+.soltiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soltile{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--white);border:0;border-radius:var(--r-lg);padding:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.soltile b{font-size:14px;line-height:1.25}.soltile .badge{align-self:flex-start;font-size:11px}
+.tabs .tab{font-size:11px}
 </style>
 </head>
 <body>
@@ -261,7 +310,7 @@ const hh = (m) => { const x = 21 * 60 + m; return String(Math.floor(x / 60) % 24
 const cur = () => S.inc ? INC[S.inc] : null;
 const isOpen = () => E.isOpen(S);
 const now = () => (cur() ? cur().start : 0) + S.t;
-const msgText = (e, l) => { const inc = cur(); return e.kind === 'relance' ? RELANCE[l](inc.val) : e.kind === 'fixed' ? FIXED[l] : (e.pre ? PRE[e.pre][l](FIRST[e.by]) : '') + inc[l] + KEYS[l]; };
+const msgText = (e, l) => { const inc = cur(); return sectorize(e.kind === 'relance' ? RELANCE[l](inc.val) : e.kind === 'fixed' ? FIXED[l] : (e.pre ? PRE[e.pre][l](FIRST[e.by]) : '') + inc[l] + KEYS[l], l); };
 const add = (ev, to, kind, extra) => ev.concat([Object.assign({ to, kind, at: now() }, extra || {})]);
 const pendingFor = (who) => E.pendingFor(S, who);
 const vib = () => { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} };
@@ -348,25 +397,25 @@ V.close = () => {
   const t = T[S.lang];
   return '<div class="stack"><button class="btn btn-ghost" style="margin-left:-10px" data-a="go:alert">' + ic('back', 'ic-s') + 'Retour</button><h1 dir="' + dir() + '" class="t-lg">' + t.cause + '</h1><div dir="' + dir() + '" class="grid-2">'
     + t.causes.map((c, i) => '<button class="tile' + (S.cause === i ? ' on' : '') + '" data-a="cause:' + i + '">' + ic(CK[i], 'ic-l') + '<span>' + c + '</span></button>').join('') + '</div>'
-    + '<div class="card stack">' + stepper('Litres sauvés', S.saved, 'saved', 100) + stepper('Litres jetés', S.lost, 'lost', 50) + '</div>'
+    + '<div class="card stack">' + stepper(U().a, S.saved, 'saved', U().s1) + stepper(U().b, S.lost, 'lost', U().s2) + '</div>'
     + '<button class="btn btn-primary btn-lg" aria-disabled="' + (S.cause === null) + '" data-a="close">' + t.save + '</button>'
     + '<p class="t-xs faint" style="margin:0;text-align:center">' + (S.cause === null ? 'Choisissez une cause pour fermer.' : 'Fermeture signée et inscrite au journal.') + '</p></div>';
 };
 const stepper = (l, v, k, s) => '<div class="stepper"><span class="t-sm muted grow">' + l + '</span><button class="btn btn-secondary" data-a="step:' + k + ':-' + s + '" aria-label="moins">−</button><span class="val">' + v + '</span><button class="btn btn-secondary" data-a="step:' + k + ':' + s + '" aria-label="plus">+</button></div>';
-V.done = () => '<div class="stack" style="padding-top:16px"><div class="status st-ok" style="text-align:center;padding:30px 20px"><div style="display:flex;justify-content:center">' + ic('check', 'ic-xl') + '</div><div class="title">Incident fermé</div><div>Cause : ' + T.fr.causes[S.cause] + ' · ' + S.saved + ' L sauvés · ' + S.lost + ' L jetés · signé à ' + hh(now()) + '</div></div>'
-  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, la laiterie voit l\'incident fermé, Atlas reste en surveillance.</div>'
+V.done = () => '<div class="stack" style="padding-top:16px"><div class="status st-ok" style="text-align:center;padding:30px 20px"><div style="display:flex;justify-content:center">' + ic('check', 'ic-xl') + '</div><div class="title">Incident fermé</div><div>Cause : ' + T.fr.causes[S.cause] + ' · ' + S.saved + ' ' + U().u + ' sauvés · ' + S.lost + ' ' + U().u + ' perdus · signé à ' + hh(now()) + '</div></div>'
+  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, ' + sx().who + ' voit l\'incident fermé, Atlas reste en surveillance.</div>'
   + '<button class="btn btn-primary btn-lg" data-a="go:report">Voir le rapport</button><button class="btn btn-ghost btn-block" data-a="go:home">Retour à l\'accueil</button></div>';
 V.report = () => '<div class="stack"><h1 class="t-lg" style="margin-top:4px">Décembre</h1><div class="grid-2">'
-  + '<div class="kpi acc"><div class="t-xs faint">Incidents</div><b>' + (2 + S.done.inc) + '</b></div>' + kpi('Réaction médiane', '7 min') + kpi('Litres sauvés', (1800 + S.done.saved) + ' L') + kpi('Litres jetés', S.done.lost + ' L') + '</div>'
-  + '<button class="btn btn-primary btn-lg" data-a="toast:Prototype : le rapport PDF signé sera généré par le serveur.">' + ic('download', 'ic-s') + 'Rapport signé (PDF)</button>'
-  + '<p class="t-xs faint" style="margin:0">Le QR code du rapport permet à la laiterie ou à l\'assureur de vérifier que les relevés n\'ont pas été modifiés.</p></div>';
+  + '<div class="kpi acc"><div class="t-xs faint">Incidents</div><b>' + (2 + S.done.inc) + '</b></div>' + kpi('Réaction médiane', '7 min') + kpi(U().a, (U().base + S.done.saved) + ' ' + U().u) + kpi(U().b, S.done.lost + ' ' + U().u) + '</div>'
+  + '<button class="btn btn-primary btn-lg" data-a="go:mod:conformite">' + ic('download', 'ic-s') + 'Rapport signé (PDF)</button>'
+  + '<p class="t-xs faint" style="margin:0">Le QR code du rapport permet à ' + sx().who + ' ou à l\'assureur de vérifier que les relevés n\'ont pas été modifiés.</p></div>';
 const kpi = (l, v) => '<div class="kpi"><div class="t-xs faint">' + l + '</div><b>' + v + '</b></div>';
 V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="eyebrow">Mon entreprise</div><b>' + esc(pf().company) + '</b><div class="t-sm muted">' + esc(pf().catLabel) + ' · ' + esc(pf().site) + (pf().city ? ', ' + esc(pf().city) : '') + '</div><div class="t-sm muted">Offre : ' + esc(pf().offer) + '</div><div class="t-sm muted">' + esc(pf().equip) + '</div></div>'
   + '<div class="stack-s"><div class="eyebrow">Ma langue</div>' + langGrid() + '</div>'
   + '<div class="stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><div class="card" style="padding:4px 14px">'
   + (S.profile ? S.profile.contacts.map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
   + (S.profile ? '' : CHAIN.map((p, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + (p === 'gerant' ? SHORT[S.lang] : p === 'gardien' ? 'دارجة' : 'FR') + '</span></div>').join('')) + '</div></div>'
-  + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par la laiterie. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à la laiterie.">Demander un changement</button></div>'
+  + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à ' + sx().who + '.">Demander un changement</button></div>'
   + '<button class="btn btn-secondary btn-block" data-a="sheet">' + ic('flask', 'ic-s') + 'Mode démo</button>'
   + '<button class="btn btn-ghost btn-block" data-a="logout">Se déconnecter</button><button class="btn btn-ghost btn-block" style="color:var(--verm-700)" data-a="wipe">Effacer le compte de ce téléphone</button>'
   + '<p class="t-xs faint" style="margin:0;text-align:center">Prototype Atlas · données simulées · darija à faire relire</p></div>';
@@ -376,6 +425,7 @@ const sheet = () => '<div class="scrim" data-a="unsheet"><div class="sheet" data
   + '<button class="btn btn-primary" data-a="plus10">+10 min</button><button class="btn btn-secondary" data-a="fix">Température revient</button>'
   + '<button class="btn btn-secondary" data-a="k1">Karim tape 1</button><button class="btn btn-secondary" data-a="k2">Karim tape 2</button>'
   + '<button class="btn btn-secondary" data-a="h1">Hamid tape 1</button><button class="btn btn-ghost" data-a="reset">Réinitialiser</button></div>'
+  + '<div class="eyebrow" style="margin:16px 0 8px">Changer de métier (démo)</div><div class="row wrap">' + Object.keys(CAT).map((k) => '<button class="chipd' + (SEC() === k ? ' on' : '') + '" data-a="sector:' + k + '">' + CAT[k].label.split(/[ ,]/)[0] + '</button>').join('') + '</div>'
   + '<p class="t-sm muted" style="margin:14px 0 0">' + demoStatus() + '</p></div></div>';
 const demoStatus = () => {
   if (!S.inc) return 'Aucun incident. Choisissez-en un : l\'alerte arrive sur cet écran.';
@@ -537,7 +587,7 @@ V.home = () => {
   let h = '<section class="hero"><div class="site">' + esc(pf().site) + (pf().city ? ' · ' + esc(pf().city) : '') + '</div><div class="company">' + esc(pf().company) + '</div>'
     + '<div class="gwrap">' + gauge(v, red) + '<div class="gcenter"><div class="gval">' + (v === null ? '—' : String(v).replace('.', ',')) + '<small>°C</small></div><div class="gsub">' + esc(pf().equip.split(',')[0]) + '</div>'
     + '<span class="pill-ok' + (red ? ' pill-bad' : '') + '">' + (red ? esc(inc.title) : isOpen() ? 'Revenu dans la plage' : t.ok) + '</span></div></div>'
-    + spark(red && v !== null, v || 3.4) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + esc(pf().th.split(' (')[0]) + '</span><span>maintenant</span></div></section>';
+    + spark(red && v !== null, v || 3.4) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C</span><span>maintenant</span></div></section>';
   if (red) h += '<button class="alertcard" data-a="go:alert"><span class="ring">' + ic('warn') + '</span><span class="grow"><b>' + t.act + '</b><span style="font-size:15px;font-weight:600">' + esc(inc.val) + ' · depuis ' + hh(inc.start) + '</span></span><span class="go">' + t.open + '</span></button>';
   else if (isOpen()) h += '<button class="okcard" style="border:0;width:calc(100% - 8px);font:inherit;text-align:left;cursor:pointer" data-a="go:close"><span class="ring">' + ic('check') + '</span><span class="grow"><b>Température revenue</b><br><span class="t-sm muted">Fermez l\'incident avec sa cause.</span></span>' + ic('chev', 'ic-s') + '</button>';
   else h += '<div class="okcard"><span class="ring">' + ic('check') + '</span><div class="grow"><b>' + t.ok + '</b><div class="t-sm muted">Dernier relevé il y a 1 min · ' + t.okSub + '</div></div></div>';
@@ -547,8 +597,9 @@ V.home = () => {
     + mcard('cal', esc(pf().hl), esc(pf().hours), false)
     + mcard('signal', 'Boîtier', S.inc === 'mute' && red ? 'Muet depuis 15 min' : S.inc === 'probe' && red ? 'Sonde débranchée' : 'Signal il y a 1 min', (S.inc === 'mute' || S.inc === 'probe') && red) + '</div>';
   if (pf().pending) h += '<div class="callout" style="margin-top:12px"><b style="color:var(--ink)">Installation prévue : ' + esc(pf().pending) + '.</b> Le technicien pose les sondes et fait l\'appel de test.</div>';
+  h += '<div class="sec"><h2>Vos solutions</h2><button data-a="go:sol">Tout voir</button></div><div class="soltiles">' + SECMODS[SEC()].filter((m) => m !== 'alerte').slice(0, 4).map((m) => { const b = modBadge(m); return '<button class="soltile" data-a="go:mod:' + m + '"><span class="mtile' + (b[0] === 'b-alert' ? ' hot' : '') + '" style="width:38px;height:38px;border-radius:12px">' + ic(MODS[m].icon, 'ic-s') + '</span><b>' + MODS[m].t + '</b><span class="badge ' + b[0] + '">' + b[1] + '</span></button>'; }).join('') + '</div>';
   h += '<div class="sec"><h2>Prédire</h2></div><div class="predict"><div class="row"><b class="grow">Risque de panne cette semaine</b><span class="chip-lang" style="color:#fff">Moyen</span></div><div class="bar"><div></div></div><div class="t-xs">Le compresseur tourne 12 % plus souvent qu\'il y a un mois.</div>'
-    + '<button class="btn btn-light btn-sm" style="margin-top:12px" data-a="toast:Demande envoyée à votre frigoriste.">Prévenir le frigoriste</button></div>';
+    + '<button class="btn btn-light btn-sm" style="margin-top:12px" data-a="go:mod:maintenance">Voir le diagnostic</button></div>';
   if (!S.inc) h += '<p class="t-xs faint" style="margin:16px 4px 0;text-align:center">Démo : appui long sur le logo, ou Réglages → Mode démo.</p>';
   return h;
 };
@@ -556,19 +607,216 @@ V.welcome = () => '<section class="welcome">' + emblem(true) + wordmark() + '<di
   + '<h1>Votre froid, surveillé jour et nuit.</h1>'
   + '<div class="feat"><span class="fi">' + ic('thermo', 'ic-s') + '</span><span>Des sondes mesurent vos frigos, tanks et chambres froides toutes les minutes.</span></div>'
   + '<div class="feat"><span class="fi v">' + ic('bell', 'ic-s') + '</span><span>En cas de problème, Atlas appelle la bonne personne, dans sa langue.</span></div>'
-  + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Chaque relevé est signé : une preuve pour la laiterie, l\'assureur ou l\'ONSSA.</span></div>'
+  + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Chaque relevé est signé : une preuve pour l\'inspection, votre client ou l\'assureur.</span></div>'
   + '<div style="margin-top:auto;padding-top:28px" class="stack-s"><button class="btn btn-accent btn-lg" data-a="obstart">Créer un compte</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)" data-a="go:signin">J\'ai déjà un compte</button>'
   + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">Prototype · les données restent sur ce téléphone.</p></div></section>';
 
-const LOGGED = ['home', 'alert', 'close', 'report', 'settings', 'done'];
-const NAVK = ['home', 'alert', 'report', 'settings'], NAVI = ['home', 'bell', 'doc', 'sliders'];
+/* ===== v3 : un problème → une solution, selon le métier ===== */
+Object.assign(P, {
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  leaf: '<path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 13 11"/>',
+  route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10h8v4H6z"/>',
+  pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>'
+});
+CAT.commerce = { label: 'Supermarché, boucherie ou poissonnerie', eq: ['Vitrine réfrigérée', 'Congélateur', 'Chambre froide'], th: '0 à 4 °C · surgelés −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '08:00–22:00', c2: 'Responsable de nuit', icon: 'cart' };
+CAT.entrepot.label = 'Export fruits et légumes, entrepôt';
+if (!EQTYPES.includes('Vitrine réfrigérée')) EQTYPES.push('Vitrine réfrigérée');
+const SEC = () => (S.profile && CAT[S.profile.cat] ? S.profile.cat : 'lait');
+/* le 4e maillon et les mots changent selon le métier */
+const SX = {
+  lait: { top: ['Laiterie · qualité', 'La laiterie'], eq: ['Le tank n° 2', 'Tank 2'], prod: ['lait', 'milk'], who: 'la laiterie', unit: 'L', proof: 'la laiterie et l\'ONSSA' },
+  resto: { top: ['Propriétaire', 'Le propriétaire'], eq: ['La chambre froide', 'The cold room'], prod: ['produit', 'food'], who: 'le propriétaire', unit: 'DH', proof: 'le contrôle d\'hygiène (HACCP, ONSSA)' },
+  pharma: { top: ['Pharmacien titulaire', 'Le titulaire'], eq: ['Le frigo à médicaments', 'The medicine fridge'], prod: ['médicament', 'medicine'], who: 'le pharmacien titulaire', unit: 'DH', proof: 'l\'inspection de la pharmacie' },
+  commerce: { top: ['Responsable magasin', 'Le responsable'], eq: ['La vitrine réfrigérée', 'The display fridge'], prod: ['produit', 'goods'], who: 'le responsable du magasin', unit: 'DH', proof: 'l\'ONSSA et vos fournisseurs' },
+  entrepot: { top: ['Client export', 'Le client'], eq: ['La chambre froide n° 2', 'Cold room 2'], prod: ['produit', 'produce'], who: 'le responsable qualité', unit: 'DH', proof: 'votre client à l\'export' },
+  camion: { top: ['Client destinataire', 'Le client'], eq: ['La caisse du camion', 'The truck box'], prod: ['produit', 'goods'], who: 'le client destinataire', unit: 'DH', proof: 'l\'expéditeur et le client' }
+};
+const sx = () => SX[SEC()];
+const applySector = () => {
+  const k = SEC(), x = SX[k], c = CAT[k];
+  NAME.laiterie = x.top[0]; FIRST.laiterie = x.top[1];
+  NAME.gardien = 'Karim · ' + c.c2.toLowerCase();
+  T.fr.causes[3] = k === 'lait' ? 'Lait trop chaud' : k === 'camion' ? 'Chargé trop chaud' : 'Produit trop chaud';
+  const g = RG[k]; T.fr.okSub = '3,4 °C · plage ' + g[0] + ' à ' + g[1] + ' °C'; T.en.okSub = '3.4 °C · range ' + g[0] + ' to ' + g[1] + ' °C';
+  T.en.causes[3] = k === 'lait' ? 'Milk too warm' : 'Loaded too warm';
+};
+const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
+const sectorize = (txt, l) => {
+  const k = SEC(); if (k === 'lait') return txt; const x = SX[k], g = RG[k];
+  txt = txt.replace('plage 2 à 4 °C', 'plage ' + g[0] + ' à ' + g[1] + ' °C').replace('range 2 to 4 °C', 'range ' + g[0] + ' to ' + g[1] + ' °C').replace('bin 2 w 4', 'bin ' + g[0] + ' w ' + g[1]).replace('بين 2 و 4', 'بين ' + g[0] + ' و ' + g[1]);
+  if (l === 'fr') return txt.replace(/Le tank n° 2/g, x.eq[0]).replace(/le tank/g, x.eq[0].toLowerCase()).replace(/du tank n° 2/g, 'de ' + x.eq[0].toLowerCase()).replace(/dans le lait/g, 'en place').replace(/du lait/g, 'du produit').replace(/Après la collecte de 18 h/g, 'Après le chargement de 18 h').replace(/au centre/g, 'sur le site');
+  if (l === 'en') return txt.replace(/Tank 2/g, x.eq[1]).replace(/the tank 2/gi, x.eq[1].toLowerCase()).replace(/the tank/g, x.eq[1].toLowerCase()).replace(/the milk/g, 'place').replace(/6 pm collection/g, '6 pm loading').replace(/at the centre/g, 'on site');
+  if (l === 'lat') return txt.replace(/t-tank 2/g, 'l-frigo').replace(/t-tank/gi, 'l-frigo').replace(/l-7lib/g, 's-sel3a').replace(/jjem3/g, 'chargement');
+  if (l === 'ar') return txt.replace(/التانك 2/g, 'الفريكو').replace(/التانك/g, 'الفريكو').replace(/الحليب/g, 'السلعة').replace(/الجمع/g, 'الشارجمون');
+  return txt;
+};
+const U = () => (SEC() === 'lait' ? { a: 'Litres sauvés', b: 'Litres jetés', u: 'L', s1: 100, s2: 50, base: 1800 } : { a: 'Marchandise sauvée (DH)', b: 'Marchandise perdue (DH)', u: 'DH', s1: 1000, s2: 250, base: 14500 });
+const NAVL = { fr: ['Accueil', 'Alertes', 'Solutions', 'Rapport', 'Réglages'], en: ['Home', 'Alerts', 'Solutions', 'Report', 'Settings'], lat: ['L-bdya', 'Tanbihat', 'L-7oloul', 'Taqrir', 'I3dadat'], ar: ['البداية', 'التنبيهات', 'الحلول', 'التقرير', 'الإعدادات'] };
+Object.assign(S, { mod: null, en: [], visit: null, proc: [], per: 0, gen: false, dispatched: false });
+
+/* ----- les 9 solutions ----- */
+const MODS = {
+  alerte: { icon: 'bell', t: 'Alerte et escalade', p: 'Le froid lâche sans que personne le voie.', s: 'Appel + SMS à la bonne personne, dans sa langue, puis la suivante si personne ne répond.' },
+  courant: { icon: 'battery', t: 'Coupure et boîtier muet', p: 'La nuit ou pendant une coupure, personne n\'est prévenu.', s: 'Batterie de secours 48 h, envoi GSM et SMS. Si le boîtier se tait, c\'est une alerte.' },
+  energie: { icon: 'bolt', t: 'Énergie en dirhams', p: 'La facture d\'électricité est trop élevée.', s: 'Compare la consommation à la normale et chiffre l\'excès en DH, avec les gestes qui l\'annulent.' },
+  maintenance: { icon: 'wrench', t: 'Maintenance prédictive', p: 'On répare seulement quand ça casse.', s: 'Repère le compresseur qui force et propose une visite avant la panne.' },
+  conformite: { icon: 'shield', t: 'Rapport de conformité', p: 'Il faut prouver la chaîne du froid lors d\'un contrôle.', s: 'Relevés signés, rapport prêt en un clic pour ' },
+  preuve: { icon: 'lock', t: 'Preuve en cas de litige', p: 'Une perte se termine en dispute sans preuve.', s: 'Chronologie horodatée et signée : où, quand, qui a réagi. L\'assureur indemnise plus vite.' },
+  porte: { icon: 'door', t: 'Porte et procédures', p: 'Porte ouverte, procédure oubliée : l\'erreur humaine.', s: 'Alerte si la porte reste ouverte, et une procédure à cocher pour chaque incident.' },
+  qualite: { icon: 'leaf', t: 'Qualité et conservation', p: 'Les produits s\'abîment trop vite.', s: 'Humidité, éthylène et CO₂ suivis : Atlas estime les jours de conservation restants.' },
+  trajet: { icon: 'route', t: 'Suivi du transport', p: 'Le trajet est l\'angle mort de la chaîne du froid.', s: 'Température, porte et GPS tout au long de la tournée, partagés avec le client.' }
+};
+const SECMODS = {
+  lait: ['alerte', 'courant', 'maintenance', 'conformite', 'energie', 'preuve'],
+  resto: ['alerte', 'porte', 'energie', 'conformite', 'maintenance', 'courant'],
+  pharma: ['alerte', 'conformite', 'courant', 'porte', 'preuve', 'maintenance'],
+  commerce: ['alerte', 'energie', 'courant', 'maintenance', 'conformite', 'porte'],
+  entrepot: ['alerte', 'qualite', 'conformite', 'preuve', 'energie', 'maintenance'],
+  camion: ['alerte', 'trajet', 'porte', 'preuve', 'conformite', 'maintenance']
+};
+const modS = (k) => k === 'conformite' ? MODS[k].s + sx().proof + '.' : MODS[k].s;
+const modBadge = (k) => ({
+  alerte: isOpen() && !S.fixed ? ['b-alert', 'Alerte en cours'] : ['b-ok', 'Actif'],
+  courant: S.inc === 'power' && isOpen() && !S.fixed ? ['b-alert', 'Sur batterie'] : S.inc === 'mute' && isOpen() && !S.fixed ? ['b-alert', 'Boîtier muet'] : ['b-ok', 'Secteur OK'],
+  energie: [S.en.length >= 3 ? 'b-ok' : 'b-warn', S.en.length >= 3 ? 'Optimisé' : '+23 % · ' + enLeft() + ' DH/mois'],
+  maintenance: S.visit !== null ? ['b-ok', 'Visite réservée'] : ['b-warn', 'À surveiller'],
+  conformite: ['b-ok', '99,6 % dans la plage'],
+  preuve: ['b-ok', (3 + S.done.inc) + ' incidents signés'],
+  porte: ['b-warn', '2 ouvertures longues'],
+  qualite: ['b-warn', '9 jours restants'],
+  trajet: S.dispatched ? ['b-ok', 'Litige évité'] : ['b-alert', '1 écart · Settat']
+}[k]);
+const modRow = (k, compact) => { const m = MODS[k], b = modBadge(k);
+  return '<button class="modrow" data-a="go:mod:' + k + '"><span class="mtile' + (b[0] === 'b-alert' ? ' hot' : '') + '">' + ic(m.icon) + '</span><span class="grow"><b>' + esc(m.t) + '</b>'
+    + (compact ? '' : '<span class="mp">' + esc(m.p) + '</span>') + '<span class="badge ' + b[0] + '" style="margin-top:6px">' + b[1] + '</span></span>' + ic('chev', 'ic-s') + '</button>'; };
+
+V.sol = () => { const k = SEC(), mine = SECMODS[k], other = Object.keys(MODS).filter((m) => !mine.includes(m));
+  return '<div class="stack"><div class="solhero"><div class="eyebrow" style="color:var(--stone)">' + esc(CAT[k].label) + '</div><h1>Vos solutions Atlas</h1>'
+    + '<div class="steps4"><span>Surveiller</span><span>Prévenir</span><span>Agir</span><span class="hot">Prouver</span></div>'
+    + '<p>Chaque problème du froid a sa réponse. Celles-ci sont réglées pour votre métier.</p></div>'
+    + '<div class="stack-s">' + mine.map((m) => modRow(m)).join('') + '</div>'
+    + '<div class="sec"><h2>Autres modules</h2><span class="t-xs faint">pour d\'autres métiers</span></div><div class="stack-s">' + other.map((m) => modRow(m, true)).join('') + '</div></div>'; };
+
+const modHead = (k) => { const m = MODS[k];
+  return '<button class="btn btn-ghost" style="margin-left:-10px" data-a="go:sol">' + ic('back', 'ic-s') + 'Solutions</button>'
+    + '<div class="modhead"><span class="mtile big">' + ic(m.icon) + '</span><div><h1 class="t-lg" style="margin:0">' + esc(m.t) + '</h1></div></div>'
+    + '<div class="ps"><div><span class="pl">Problème</span>' + esc(m.p) + '</div><div><span class="pl sol">Solution</span>' + esc(modS(k)) + '</div></div>'; };
+const kv = (l, v, bad) => '<div class="kv"><span>' + l + '</span><b' + (bad ? ' class="bad"' : '') + '>' + v + '</b></div>';
+
+const EN_ACT = [['Changer le joint de la porte', 72], ['Dégivrer l\'évaporateur', 48], ['Réduire les ouvertures (porte fermée entre deux services)', 41], ['Décaler le dégivrage en heures creuses', 23]];
+const enLeft = () => EN_ACT.reduce((a, x, i) => a + (S.en.includes(i) ? 0 : x[1]), 0);
+const PROC = {
+  lait: ['Vérifier que le groupe froid tourne', 'Fermer le couvercle du tank', 'Ne plus accepter de lait chaud', 'Prévenir la laiterie si plus de 2 h'],
+  resto: ['Fermer la porte et vérifier le joint', 'Déplacer les produits sensibles (viande, poisson) dans le frigo de secours', 'Noter les produits au-dessus de 8 °C plus de 2 h', 'Jeter ce qui est hors délai, et le noter'],
+  pharma: ['Ne pas ouvrir le frigo inutilement', 'Transférer vaccins et insuline dans le frigo de secours', 'Mettre les produits en quarantaine', 'Noter la décision du pharmacien titulaire'],
+  commerce: ['Fermer la vitrine et vérifier le rideau de nuit', 'Transférer les produits dans la chambre froide', 'Retirer de la vente les produits exposés trop longtemps', 'Noter les pertes pour le fournisseur'],
+  entrepot: ['Fermer la porte du quai', 'Vérifier la ventilation de la chambre', 'Isoler le lot concerné', 'Prévenir le client export avec la courbe'],
+  camion: ['Fermer la porte entre deux livraisons', 'Vérifier le groupe froid du camion', 'Photographier la marchandise', 'Faire signer le bon de livraison avec la courbe']
+};
+const SLOTS2 = ['Demain · 8 h – 10 h', 'Lundi · 14 h – 16 h'];
+const PERSF = () => ['Ce mois', '7 jours', SEC() === 'camion' ? 'Ce trajet' : 'Un lot'];
+
+const MV = {
+  alerte: () => { const c = CAT[SEC()];
+    return '<div class="card stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><ul class="chain">' + CHAIN.map((p, i) => '<li><span class="avatar ' + (i ? 'off' : 'own') + '">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (i ? 'après ' + i * 10 + ' min sans réponse' : 'tout de suite') + '</div></div></li>').join('') + '</ul></div>'
+      + '<div class="grid-2">' + kpi('Réaction médiane', '7 min') + kpi('Alertes prises en charge', '100 %') + '</div>'
+      + '<div class="card">' + kv('Plage surveillée', esc(c.th)) + kv('Tolérance pendant', esc(pf().hl ? pf().hl.toLowerCase() : c.hl)) + kv('Langues', 'darija, français, anglais') + '</div>'
+      + '<button class="btn btn-accent btn-lg" data-a="tryinc:temp">' + ic('bell', 'ic-s') + 'Tester une alerte maintenant</button>'; },
+  courant: () => { const pw = S.inc === 'power' && isOpen() && !S.fixed, mu = S.inc === 'mute' && isOpen() && !S.fixed;
+    return '<div class="boxcard' + (pw || mu ? ' hot' : '') + '"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">Boîtier ATL-0141</div><b style="font-size:20px">' + (pw ? 'Sur batterie' : mu ? 'Aucun signal' : 'Tout fonctionne') + '</b></span>' + ic('battery') + '</div>'
+      + '<div class="batt"><div style="width:' + (pw ? 86 : 100) + '%"></div></div><div class="t-xs" style="opacity:.8">' + (pw ? 'Batterie 86 % · encore environ 41 h' : 'Batterie 100 % · autonomie 48 h') + '</div></div>'
+      + '<div class="card">' + kv('Courant secteur', pw ? 'Coupé depuis 21:02' : 'OK', pw) + kv('Réseau GSM', mu ? 'Perdu' : '4 barres', mu) + kv('Dernier signal', mu ? 'il y a 15 min' : 'il y a 1 min', mu) + kv('SMS de secours', 'Actif') + '</div>'
+      + '<div class="callout">Le boîtier envoie un signal chaque minute. Si Atlas ne reçoit rien pendant 15 min, il prévient comme pour une alerte.</div>'
+      + '<div class="grid-2"><button class="btn btn-secondary" data-a="tryinc:power">Simuler une coupure</button><button class="btn btn-secondary" data-a="tryinc:mute">Simuler un boîtier muet</button></div>'; },
+  energie: () => { const days = [31, 33, 32, 36, 38, 37, 39], base = 30, mx = 42; const left = enLeft();
+    return '<div class="kpi acc" style="padding:18px"><div class="t-xs" style="opacity:.8">Ce que votre froid coûte en trop</div><b style="font-size:34px">' + left + ' DH<small style="font-size:15px;font-weight:500"> / mois</small></b><div class="t-xs" style="opacity:.85">' + (left ? 'Consommation +23 % au-dessus de la normale pour ' + esc((pf().equip || '').split(',')[0]) : 'Excès supprimé : bravo') + '</div></div>'
+      + '<div class="card"><div class="row" style="margin-bottom:8px"><b class="grow t-sm">kWh par jour</b><span class="legend"><i class="lg-n"></i>normale<i class="lg-x"></i>excès</span></div><div class="bars">'
+      + days.map((d, i) => '<div class="bcol"><div class="bstack" style="height:' + (d / mx * 100).toFixed(0) + '%"><div class="bx" style="height:' + ((d - base) / d * 100).toFixed(0) + '%"></div></div><span>' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'][i] + '</span></div>').join('') + '<div class="bline" style="bottom:calc(18px + ' + (base / mx * 100 * 0.86).toFixed(0) + '%)"></div></div></div>'
+      + '<div class="card">' + kv('Ouvertures de porte par jour', '47 (normale : 30)', true) + kv('Durée des cycles du compresseur', '+18 %', true) + kv('Dernier dégivrage', 'il y a 21 jours') + '</div>'
+      + '<div class="eyebrow">Gestes proposés · cochez ce qui est fait</div><div class="card" style="padding:4px 12px">'
+      + EN_ACT.map((x, i) => '<button class="checkrow" data-a="en:' + i + '"><span class="box' + (S.en.includes(i) ? ' on' : '') + '">' + (S.en.includes(i) ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm grow" style="text-align:left">' + x[0] + '</span><b class="t-sm">−' + x[1] + ' DH</b></button>').join('') + '</div>'
+      + '<p class="t-xs faint" style="margin:0">Montants estimés pour le pilote (prix du kWh ≈ 1,2 DH).</p>'; },
+  maintenance: () => {
+    return '<div class="card stack-s"><div class="row"><b class="grow">Santé du compresseur</b><span class="badge b-warn">À surveiller</span></div><div class="health"><div style="width:62%"></div><span style="left:62%">62</span></div><div class="row t-xs faint"><span class="grow">0 · panne</span><span>100 · neuf</span></div></div>'
+      + '<div class="card stack-s"><div class="eyebrow">Ce qu\'Atlas a repéré</div>'
+      + '<div class="sig">' + ic('pulse', 'ic-s') + '<span>Le compresseur tourne <b>12 % plus souvent</b> qu\'il y a un mois.</span></div>'
+      + '<div class="sig">' + ic('clock', 'ic-s') + '<span>Les cycles sont plus courts depuis <b>9 jours</b>.</span></div>'
+      + '<div class="sig">' + ic('warn', 'ic-s') + '<span>Panne probable sous <b>3 à 6 semaines</b> si rien n\'est fait (estimation).</span></div></div>'
+      + '<div class="grid-2"><div class="kpi"><div class="t-xs faint">Visite préventive</div><b>≈ 400 DH</b></div><div class="kpi hotk"><div class="t-xs">Panne + pertes</div><b>≈ 6 000 DH</b></div></div>'
+      + (S.visit !== null ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Visite réservée</b><div class="t-sm muted">' + SLOTS2[S.visit] + ' · Hamid, frigoriste</div></div></div><button class="btn btn-ghost btn-block" data-a="visit:-1">Annuler la visite</button>'
+        : '<div class="eyebrow">Réserver une visite du frigoriste</div><div class="stack-s">' + SLOTS2.map((s, i) => '<button class="seg" style="text-align:left" data-a="visit:' + i + '">' + s + '</button>').join('') + '</div>')
+      + '<p class="t-xs faint" style="margin:0">Montants indicatifs, à confirmer pendant le pilote.</p>'; },
+  conformite: () => { const k = SEC(), PERS = PERSF();
+    const doc = { lait: 'Rapport laiterie / ONSSA', resto: 'Registre HACCP des températures', pharma: 'Relevé 2–8 °C pour l\'inspection', commerce: 'Registre ONSSA de la chaîne du froid', entrepot: 'Certificat de température export', camion: 'Bon de livraison avec courbe' }[k];
+    return '<div class="card stack-s"><div class="eyebrow">Document</div><b>' + doc + '</b>'
+      + ['Relevés toutes les 5 minutes, sans trou', 'Incidents, causes et qui a réagi', 'Signature horodatée de chaque relevé', 'QR code pour vérifier sans compte Atlas'].map((x) => '<div class="sig">' + ic('tick', 'ic-s') + '<span>' + x + '</span></div>').join('') + '</div>'
+      + '<div class="grid-3">' + PERS.map((p, i) => '<button class="seg' + (S.per === i ? ' on' : '') + '" data-a="per:' + i + '">' + p + '</button>').join('') + '</div>'
+      + (S.gen ? '<div class="repcard"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">ATL-R-2612-' + (41 + S.per) + '</div><b>' + doc + '</b><div class="t-xs" style="opacity:.8">' + esc(pf().company) + ' · ' + PERS[S.per].toLowerCase() + '</div></span><span class="qr">' + qr() + '</span></div>'
+        + '<div class="row" style="gap:16px;margin-top:12px"><div><div class="t-xs" style="opacity:.75">Dans la plage</div><b style="font-size:22px">99,6 %</b></div><div><div class="t-xs" style="opacity:.75">Incidents</div><b style="font-size:22px">' + (2 + S.done.inc) + '</b></div><div><div class="t-xs" style="opacity:.75">Empreinte</div><b class="mono">9f3a…c21e</b></div></div></div>'
+        + '<button class="btn btn-primary btn-lg" data-a="share:rapport">' + ic('share', 'ic-s') + 'Partager le rapport</button>'
+        : '<button class="btn btn-accent btn-lg" data-a="gen">' + ic('doc', 'ic-s') + 'Générer le rapport</button>')
+      + '<p class="t-xs faint" style="margin:0">Remplace le relevé à la main. Prototype : le PDF signé sera produit par le serveur.</p>'; },
+  preuve: () => { const x = sx(), e = [['21:00', 'Écart détecté · 8,6 °C', 'hot'], ['21:00', 'Appel et SMS à Ahmed (gérant)', ''], ['21:04', 'Ahmed tape 1 : « j\'y vais »', ''], ['21:31', 'Température revenue · 3,4 °C', ''], ['21:35', 'Fermé · cause : porte mal fermée', '']];
+    return '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Dernier incident · chronologie signée</div><ul class="tl">' + e.map((r) => '<li class="' + r[2] + '"><span class="tm">' + r[0] + '</span><span class="grow">' + r[1] + '</span>' + ic('lock', 'ic-s') + '</li>').join('') + '</ul></div>'
+      + '<div class="callout">Un relevé signé ne peut plus être modifié, ni par vous, ni par Atlas. C\'est ce qui en fait une preuve pour ' + x.proof + ' ou pour l\'assureur.</div>'
+      + '<div class="grid-2"><button class="btn btn-primary" data-a="share:assureur">Envoyer à l\'assureur</button><button class="btn btn-secondary" data-a="share:client">Envoyer au client</button></div>'; },
+  porte: () => { const k = SEC(), pr = PROC[k];
+    const ticks = [6, 7.5, 9, 9.3, 11, 12.2, 12.5, 13, 15, 18.5, 19, 20, 21.4, 22];
+    return '<div class="card stack-s"><div class="row"><b class="grow">Porte aujourd\'hui</b><span class="badge b-warn">2 ouvertures longues</span></div><div class="dline">' + ticks.map((t) => '<i style="left:' + (t / 24 * 100).toFixed(1) + '%"></i>').join('') + '<i class="long" style="left:' + (12.5 / 24 * 100).toFixed(1) + '%"></i><i class="long" style="left:' + (21.4 / 24 * 100).toFixed(1) + '%"></i></div><div class="row t-xs faint"><span class="grow">0 h</span><span class="grow" style="text-align:center">12 h</span><span>24 h</span></div>'
+      + kv('Ouvertures', '47') + kv('La plus longue', '6 min à 21:24', true) + kv('Alerte si ouverte plus de', '5 min') + '</div>'
+      + '<div class="eyebrow">Procédure en cas d\'alerte · ' + (S.proc.length) + '/' + pr.length + '</div><div class="card" style="padding:4px 12px">'
+      + pr.map((x, i) => '<button class="checkrow" data-a="proc:' + i + '"><span class="box' + (S.proc.includes(i) ? ' on' : '') + '">' + (S.proc.includes(i) ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm" style="text-align:left">' + x + '</span></button>').join('') + '</div>'
+      + '<p class="t-xs faint" style="margin:0">Chaque case cochée est signée avec le nom et l\'heure : on sait qui a fait quoi.</p>'; },
+  qualite: () => {
+    return '<div class="card stack-s"><div class="row"><b class="grow">Conservation restante · lot L-1207</b><span class="badge b-warn">Estimation</span></div><div class="health"><div style="width:' + (9 / 14 * 100).toFixed(0) + '%"></div><span style="left:' + (9 / 14 * 100).toFixed(0) + '%">9 j</span></div><div class="t-xs faint">Au lieu de 14 jours attendus pour ce produit.</div></div>'
+      + '<div class="mgrid" style="margin:0">' + mcard('drop', 'Humidité', '92 %', false) + mcard('leaf', 'Éthylène', '0,4 ppm ↑', true) + mcard('pulse', 'CO₂', '0,6 %', false) + mcard('thermo', 'Température', '1,8 °C', false) + '</div>'
+      + '<div class="callout"><b style="color:var(--ink)">Conseil :</b> ventiler la chambre 2 et sortir en priorité le lot L-1207. Séparer les produits qui dégagent de l\'éthylène (tomates, pommes).</div>'
+      + '<p class="t-xs faint" style="margin:0">Capteurs d\'humidité, d\'éthylène et de CO₂ en option.</p>'; },
+  trajet: () => { const stops = [['Dépôt · Casablanca', '05:10', '2,1 °C', ''], ['Client 1 · Settat', '06:40', '7,1 °C · porte 14 min', 'hot'], ['Client 2 · Khouribga', '08:05', '3,0 °C', ''], ['Client 3 · Béni Mellal', '09:50', 'en route', 'next']];
+    return '<div class="card"><div class="row" style="margin-bottom:10px"><b class="grow">Tournée du jour · camion 12-A-4567</b><span class="badge ' + (S.dispatched ? 'b-ok' : 'b-alert') + '">' + (S.dispatched ? 'Litige évité' : '1 écart') + '</span></div>'
+      + '<svg class="routemap" viewBox="0 0 320 120" aria-hidden="true"><path d="M20 95C70 90 80 40 130 45S200 95 240 70 290 30 300 25" fill="none" stroke="#C9D2E3" stroke-width="6" stroke-linecap="round"/><path d="M20 95C70 90 80 40 130 45S200 95 240 70" fill="none" stroke="#142950" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="95" r="7" fill="#142950"/><circle cx="130" cy="45" r="9" fill="#E63C0D" stroke="#fff" stroke-width="3"/><circle cx="240" cy="70" r="7" fill="#142950"/><circle cx="300" cy="25" r="7" fill="#fff" stroke="#B9BEC8" stroke-width="3"/></svg>'
+      + '<ul class="tl">' + stops.map((s) => '<li class="' + s[3] + '"><span class="tm">' + s[1] + '</span><span class="grow"><b class="t-sm">' + s[0] + '</b><br><span class="t-xs muted">' + s[2] + '</span></span></li>').join('') + '</ul></div>'
+      + '<div class="callout">L\'écart a eu lieu chez le client 1, porte ouverte pendant le déchargement. La preuve montre que la marchandise des clients 2 et 3 est restée dans la plage.</div>'
+      + (S.dispatched ? '<div class="okcard" style="margin:0"><span class="ring">' + ic('check') + '</span><div class="grow"><b>Suivi partagé</b><div class="t-sm muted">L\'expéditeur et les 3 clients ont reçu la courbe signée.</div></div></div>'
+        : '<button class="btn btn-primary btn-lg" data-a="dispatch">' + ic('share', 'ic-s') + 'Partager le suivi avec les clients</button>'); }
+};
+const qr = () => { let s = '<svg viewBox="0 0 21 21" width="56" height="56"><rect width="21" height="21" fill="#fff"/>'; const r = (x, y, w, h) => { s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#142950"/>'; };
+  [[0, 0], [14, 0], [0, 14]].forEach(([x, y]) => { r(x, y, 7, 7); s += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/>'; r(x + 2, y + 2, 3, 3); });
+  for (let i = 0; i < 90; i++) { const x = (i * 7 + 3) % 21, y = (i * 11 + 5) % 21; if ((x > 7 || y > 7) && (x < 14 || y > 7) && (x > 7 || y < 14)) r(x, y, 1, 1); }
+  return s + '<rect x="15" y="15" width="3" height="3" fill="#E63C0D"/></svg>'; };
+V.mod = () => { const k = MODS[S.mod] ? S.mod : 'alerte'; return '<div class="stack">' + modHead(k) + MV[k]() + '</div>'; };
+const solAct = (k, v, w) => {
+  if (k === 'go' && v === 'mod') { stopSpeak(); set({ g: 'mod', mod: w, gen: false }); window.scrollTo(0, 0); return true; }
+  if (k === 'tryinc') { startInc(v); set({ g: 'alert' }); window.scrollTo(0, 0); return true; }
+  if (k === 'en') { const i = +v; set({ en: S.en.includes(i) ? S.en.filter((x) => x !== i) : S.en.concat(i) }); return true; }
+  if (k === 'proc') { const i = +v; set({ proc: S.proc.includes(i) ? S.proc.filter((x) => x !== i) : S.proc.concat(i) }); return true; }
+  if (k === 'visit') { if (+v < 0) { set({ visit: null }); toast('Visite annulée.'); } else { set({ visit: +v }); toast('Visite réservée : ' + SLOTS2[+v] + '. Hamid est prévenu.'); } return true; }
+  if (k === 'per') { set({ per: +v, gen: false }); return true; }
+  if (k === 'gen') { set({ gen: true }); toast('Rapport généré et signé.'); return true; }
+  if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi signé envoyé à l\'expéditeur et aux clients.'); return true; }
+  if (k === 'share') { const who = { rapport: 'Lien du rapport prêt à partager.', assureur: 'Dossier de preuve envoyé à l\'assureur.', client: 'Preuve envoyée au client.' }[v] || 'Partagé.';
+    if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Atlas', text: 'Rapport de conformité Atlas (prototype)' }).catch(() => {}); } toast(who); return true; }
+  if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Atlas', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
+    Object.assign(S.profile, { company: DN[0], site: DN[1], cat: v, catLabel: c.label, th: c.th, hl: c.hl, hours: c.hp, equip: '1 × ' + c.eq[0], offer: v === 'lait' ? S.profile.offer : 'Prédiction' }); store.set('profile', S.profile); Object.assign(S, fresh(), { proc: [], en: [], visit: null, gen: false, dispatched: false }); set({ sheet: false, g: 'sol' }); toast('Démo : ' + c.label + '.'); return true; }
+  return false;
+};
+
+const LOGGED = ['home', 'alert', 'close', 'report', 'settings', 'done', 'sol', 'mod'];
+const NAVK = ['home', 'alert', 'sol', 'report', 'settings'], NAVI = ['home', 'bell', 'grid', 'doc', 'sliders'];
 function render() {
+  applySector();
   const logged = LOGGED.includes(S.g), t = T[S.lang];
   const gPend = pendingFor('gerant');
   let h = S.g === 'welcome' ? '' : '<header class="appbar">' + (S.g === 'ob' ? '<button class="btn btn-ghost" style="padding:0 6px;min-height:40px" data-a="obback" aria-label="Retour">' + ic('back') + '</button>' : '') + '<button class="logo" id="logo" aria-label="Atlas">' + emblem(true, '') .replace('class="emb ', 'style="width:30px;height:30px" class="emb ') + wordmark() + '</button><span class="grow"></span>'
     + (logged && isOpen() && !S.fixed ? '<span class="chip-alert">Alerte</span>' : '') + (logged ? '<button class="chip-lang" data-a="go:settings" aria-label="Langue">' + SHORT[S.lang] + '</button>' : '') + '</header>';
   h += '<main>' + V[S.g]() + '</main>';
-  if (logged) h += '<nav class="tabs" dir="' + dir() + '">' + NAVK.map((k, i) => '<button class="tab' + (S.g === k || (k === 'alert' && S.g === 'close') || (k === 'home' && S.g === 'done') ? ' on' : '') + '" data-a="go:' + k + '"><span class="pb">' + ic(NAVI[i]) + '</span>' + t.nav[i] + (k === 'alert' && gPend ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
+  if (logged) h += '<nav class="tabs" dir="' + dir() + '">' + NAVK.map((k, i) => '<button class="tab' + (S.g === k || (k === 'alert' && S.g === 'close') || (k === 'home' && S.g === 'done') || (k === 'sol' && S.g === 'mod') ? ' on' : '') + '" data-a="go:' + k + '"><span class="pb">' + ic(NAVI[i]) + '</span>' + NAVL[S.lang][i] + (k === 'alert' && gPend ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
   $app.innerHTML = h;
   let L = '';
   const lastIdx = S.ev.length - 1;
@@ -588,6 +836,7 @@ function bindLogo() {
 function act(a) {
   const [k, v, w] = a.split(':');
   if (obAct(k, v, w)) return;
+  if (solAct(k, v, w)) return;
   if (k === 'go') { stopSpeak(); if (LOGGED.includes(v) && !LOGGED.includes(S.g)) { set({ g: 'welcome' }); return; } set({ g: v }); window.scrollTo(0, 0); }
   
   else if (k === 'lang') { store.set('lang', v); stopSpeak(); set({ lang: v }); }
