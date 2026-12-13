@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cli-lait-demo",
+    "nom": "Coopérative laitière Tadla",
+    "metier": "lait",
+    "ville": "Souk Sebt",
+    "ice": "001234567000012",
+    "offre": "reseau",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "cli-resto-demo",
+    "nom": "Restaurant Dar Zitoun",
+    "metier": "resto",
+    "ville": "Casablanca",
+    "ice": "001234567000029",
+    "offre": "preuve",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "cli-pharma-demo",
+    "nom": "Pharmacie Al Amal",
+    "metier": "pharma",
+    "ville": "Rabat",
+    "ice": "001234567000036",
+    "offre": "preuve",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "cli-commerce-demo",
+    "nom": "Supérette Nour",
+    "metier": "commerce",
+    "ville": "Marrakech",
+    "ice": "001234567000043",
+    "offre": "prediction",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "cli-entrepot-demo",
+    "nom": "Primeurs Souss Export",
+    "metier": "entrepot",
+    "ville": "Agadir",
+    "ice": "001234567000050",
+    "offre": "preuve",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "cli-camion-demo",
+    "nom": "Transfrigo Atlas Sud",
+    "metier": "camion",
+    "ville": "Casablanca",
+    "ice": "001234567000067",
+    "offre": "prediction",
+    "depuis": "2026-11-13T00:00:00.000Z"
+  }
+]

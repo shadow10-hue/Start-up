@@ -1,0 +1,28 @@
+{
+  "graine": "atlas-pilote-2026",
+  "nbJours": 30,
+  "pasMin": 5,
+  "empreinte": "db1dccc23b41f9974cd412d7336058824cd79f653f5e7dffeb07cb616339ad64",
+  "volumes": {
+    "clients": 6,
+    "users": 19,
+    "sites": 6,
+    "equipments": 7,
+    "devices": 7,
+    "incidents": 26,
+    "policies": 6,
+    "energy": 210,
+    "trips": 1,
+    "reports": 6,
+    "readings": 60480
+  },
+  "series": [
+    "eqp-camion-1",
+    "eqp-commerce-1",
+    "eqp-commerce-2",
+    "eqp-entrepot-1",
+    "eqp-lait-1",
+    "eqp-pharma-1",
+    "eqp-resto-1"
+  ]
+}

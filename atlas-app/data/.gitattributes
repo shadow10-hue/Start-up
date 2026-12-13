@@ -1,0 +1,3 @@
+# Les fixtures sont générées et doivent rester identiques octet pour octet
+# (critère d'acceptation n° 1). Git ne doit pas convertir leurs fins de ligne.
+fixtures/** -text

@@ -4,17 +4,65 @@
   "title": "Report",
   "description": "Un rapport signé, avec l'empreinte de la chaîne de relevés.",
   "type": "object",
-  "required": ["id", "siteId", "du", "au", "conformitePct", "incidents", "empreinte"],
+  "required": [
+    "id",
+    "siteId",
+    "du",
+    "au",
+    "conformitePct",
+    "conformiteHorsEvenementsPct",
+    "incidents",
+    "empreinte"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^rap-[a-z0-9-]+$" },
-    "siteId": { "type": "string", "pattern": "^sit-[a-z0-9-]+$" },
-    "du": { "type": "string", "format": "date-time" },
-    "au": { "type": "string", "format": "date-time" },
-    "conformitePct": { "type": "number", "minimum": 0, "maximum": 100, "description": "Part du temps passé dans la plage. Calculée." },
-    "incidents": { "type": "integer", "minimum": 0 },
-    "reactionMedianeMin": { "type": ["number", "null"], "minimum": 0 },
-    "empreinte": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 de la chaîne des relevés." },
-    "document": { "type": "string", "description": "Intitulé du document attendu par le métier." }
+    "id": {
+      "type": "string",
+      "pattern": "^rap-[a-z0-9-]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^sit-[a-z0-9-]+$"
+    },
+    "du": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "au": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "conformitePct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Part du temps passé dans la plage, tous écarts comptés. Chiffre principal."
+    },
+    "conformiteHorsEvenementsPct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Même calcul, écarts expliqués par un évènement reconnu exclus (dégivrage, collecte, service, livraison). Affiché à côté du chiffre brut, jamais à sa place."
+    },
+    "incidents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reactionMedianeMin": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "empreinte": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 de la chaîne des relevés."
+    },
+    "document": {
+      "type": "string",
+      "description": "Intitulé du document attendu par le métier."
+    }
   }
 }

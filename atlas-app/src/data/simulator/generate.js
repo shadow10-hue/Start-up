@@ -125,6 +125,11 @@ export const genereReleves = (o) => {
 
       const ts = new Date(jour.getTime() + m * MIN_MS).toISOString();
       const t1 = arrondi(etat.t, 1);
+      // L'ordre des champs est volontairement fixe et identique pour tous les
+      // métiers : les capteurs optionnels viennent AVANT le chaînage, sinon
+      // une série avec capteurs supplémentaires n'aurait pas le même ordre
+      // qu'une série sans, et l'aller-retour du compactage ne serait plus
+      // exact octet pour octet.
       const reading = {
         deviceId,
         equipmentId,
@@ -136,9 +141,9 @@ export const genereReleves = (o) => {
         secteur: !ctx.coupure,
         porte: ctx.porte,
         batteriePct: ctx.coupure ? 98 : 100,
+        ...(o.extra ? o.extra({ jour: j, minute: m, etat, rng: rJour }) : {}),
         prev: prevHash,
-        sig: null,
-        ...(o.extra ? o.extra({ jour: j, minute: m, etat, rng: rJour }) : {})
+        sig: null
       };
       prevHash = empreinteCourte(reading);
       readings.push(reading);

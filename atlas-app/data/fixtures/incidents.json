@@ -1,0 +1,912 @@
+[
+  {
+    "id": "inc-lait-01",
+    "equipmentId": "eqp-lait-1",
+    "type": "door",
+    "debut": "2026-11-25T17:30:00.000Z",
+    "fin": "2026-11-25T19:00:00.000Z",
+    "valeurDeclenchante": 9.5,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-4",
+    "priseEnChargeLe": "2026-11-25T17:32:00.000Z",
+    "cause": "porte",
+    "chronologie": [
+      {
+        "ts": "2026-11-25T17:30:00.000Z",
+        "quoi": "Écart détecté · 9,5 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-25T17:31:00.000Z",
+        "quoi": "Appel et SMS à Laila"
+      },
+      {
+        "ts": "2026-11-25T17:32:00.000Z",
+        "quoi": "Laila tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-25T19:00:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-25T19:04:00.000Z",
+        "quoi": "Fermé · cause : porte mal fermée"
+      }
+    ]
+  },
+  {
+    "id": "inc-lait-02",
+    "equipmentId": "eqp-lait-1",
+    "type": "cool",
+    "debut": "2026-12-06T07:00:00.000Z",
+    "fin": "2026-12-06T08:45:00.000Z",
+    "valeurDeclenchante": 9.3,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-3",
+    "priseEnChargeLe": "2026-12-06T07:04:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-06T07:00:00.000Z",
+        "quoi": "Écart détecté · 9,3 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-06T07:01:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-06T07:04:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-06T08:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-06T08:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-lait-03",
+    "equipmentId": "eqp-lait-1",
+    "type": "cool",
+    "debut": "2026-12-09T07:05:00.000Z",
+    "fin": "2026-12-09T09:00:00.000Z",
+    "valeurDeclenchante": 9.9,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-1",
+    "priseEnChargeLe": "2026-12-09T07:09:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-09T07:05:00.000Z",
+        "quoi": "Écart détecté · 9,9 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-09T07:06:00.000Z",
+        "quoi": "Appel et SMS à Ahmed"
+      },
+      {
+        "ts": "2026-12-09T07:09:00.000Z",
+        "quoi": "Ahmed tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-09T09:00:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-09T09:04:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-lait-04",
+    "equipmentId": "eqp-lait-1",
+    "type": "cool",
+    "debut": "2026-12-09T17:35:00.000Z",
+    "fin": "2026-12-09T19:20:00.000Z",
+    "valeurDeclenchante": 9.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-3",
+    "priseEnChargeLe": "2026-12-09T17:44:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-09T17:35:00.000Z",
+        "quoi": "Écart détecté · 9,6 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-09T17:36:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-09T17:44:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-09T19:20:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-09T19:24:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-lait-05",
+    "equipmentId": "eqp-lait-1",
+    "type": "cool",
+    "debut": "2026-12-10T17:35:00.000Z",
+    "fin": "2026-12-10T19:45:00.000Z",
+    "valeurDeclenchante": 10.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-3",
+    "priseEnChargeLe": "2026-12-10T17:37:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-10T17:35:00.000Z",
+        "quoi": "Écart détecté · 10,6 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-10T17:36:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-10T17:37:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-10T19:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-10T19:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-lait-06",
+    "equipmentId": "eqp-lait-1",
+    "type": "cool",
+    "debut": "2026-12-11T07:05:00.000Z",
+    "fin": "2026-12-11T08:50:00.000Z",
+    "valeurDeclenchante": 9.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-lait-2",
+    "priseEnChargeLe": "2026-12-11T07:09:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-11T07:05:00.000Z",
+        "quoi": "Écart détecté · 9,6 °C (plage 2 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-11T07:06:00.000Z",
+        "quoi": "Appel et SMS à Karim"
+      },
+      {
+        "ts": "2026-12-11T07:09:00.000Z",
+        "quoi": "Karim tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-11T08:50:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-11T08:54:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-01",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-11-17T09:15:00.000Z",
+    "fin": "2026-11-17T10:10:00.000Z",
+    "valeurDeclenchante": 11.1,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-2",
+    "priseEnChargeLe": "2026-11-17T09:19:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-17T09:15:00.000Z",
+        "quoi": "Écart détecté · 11,1 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-17T09:16:00.000Z",
+        "quoi": "Appel et SMS à Saïd"
+      },
+      {
+        "ts": "2026-11-17T09:19:00.000Z",
+        "quoi": "Saïd tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-17T10:10:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-17T10:14:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-02",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-11-17T21:15:00.000Z",
+    "fin": "2026-11-17T22:25:00.000Z",
+    "valeurDeclenchante": 9.1,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-3",
+    "priseEnChargeLe": "2026-11-17T21:23:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-17T21:15:00.000Z",
+        "quoi": "Écart détecté · 9,1 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-17T21:16:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-11-17T21:23:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-17T22:25:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-17T22:29:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-03",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-11-24T09:20:00.000Z",
+    "fin": "2026-11-24T09:55:00.000Z",
+    "valeurDeclenchante": 10.1,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-1",
+    "priseEnChargeLe": "2026-11-24T09:28:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-24T09:20:00.000Z",
+        "quoi": "Écart détecté · 10,1 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-24T09:21:00.000Z",
+        "quoi": "Appel et SMS à Youness"
+      },
+      {
+        "ts": "2026-11-24T09:28:00.000Z",
+        "quoi": "Youness tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-24T09:55:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-24T09:59:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-04",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-11-29T11:50:00.000Z",
+    "fin": "2026-11-29T12:25:00.000Z",
+    "valeurDeclenchante": 9.8,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-2",
+    "priseEnChargeLe": "2026-11-29T11:55:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-29T11:50:00.000Z",
+        "quoi": "Écart détecté · 9,8 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-29T11:51:00.000Z",
+        "quoi": "Appel et SMS à Saïd"
+      },
+      {
+        "ts": "2026-11-29T11:55:00.000Z",
+        "quoi": "Saïd tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-29T12:25:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-29T12:29:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-05",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-12-01T09:20:00.000Z",
+    "fin": "2026-12-01T10:05:00.000Z",
+    "valeurDeclenchante": 10.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-2",
+    "priseEnChargeLe": "2026-12-01T09:27:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-01T09:20:00.000Z",
+        "quoi": "Écart détecté · 10,6 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-01T09:21:00.000Z",
+        "quoi": "Appel et SMS à Saïd"
+      },
+      {
+        "ts": "2026-12-01T09:27:00.000Z",
+        "quoi": "Saïd tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-01T10:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-01T10:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-resto-06",
+    "equipmentId": "eqp-resto-1",
+    "type": "cool",
+    "debut": "2026-12-08T09:20:00.000Z",
+    "fin": "2026-12-08T10:00:00.000Z",
+    "valeurDeclenchante": 10.4,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-resto-3",
+    "priseEnChargeLe": "2026-12-08T09:22:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-08T09:20:00.000Z",
+        "quoi": "Écart détecté · 10,4 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-08T09:21:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-08T09:22:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-08T10:00:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-08T10:04:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-01",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-11-13T06:30:00.000Z",
+    "fin": "2026-11-13T07:05:00.000Z",
+    "valeurDeclenchante": 12.8,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-2",
+    "priseEnChargeLe": "2026-11-13T06:39:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-13T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,8 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-13T06:31:00.000Z",
+        "quoi": "Appel et SMS à Fatima"
+      },
+      {
+        "ts": "2026-11-13T06:39:00.000Z",
+        "quoi": "Fatima tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-13T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-13T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-02",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-11-14T06:30:00.000Z",
+    "fin": "2026-11-14T07:05:00.000Z",
+    "valeurDeclenchante": 12.4,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-1",
+    "priseEnChargeLe": "2026-11-14T06:35:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-14T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,4 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-14T06:31:00.000Z",
+        "quoi": "Appel et SMS à Rachid"
+      },
+      {
+        "ts": "2026-11-14T06:35:00.000Z",
+        "quoi": "Rachid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-14T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-14T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-03",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-11-17T06:30:00.000Z",
+    "fin": "2026-11-17T07:05:00.000Z",
+    "valeurDeclenchante": 12.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-2",
+    "priseEnChargeLe": "2026-11-17T06:38:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-17T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,6 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-17T06:31:00.000Z",
+        "quoi": "Appel et SMS à Fatima"
+      },
+      {
+        "ts": "2026-11-17T06:38:00.000Z",
+        "quoi": "Fatima tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-17T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-17T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-04",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-11-29T06:30:00.000Z",
+    "fin": "2026-11-29T07:05:00.000Z",
+    "valeurDeclenchante": 12.5,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-1",
+    "priseEnChargeLe": "2026-11-29T06:36:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-29T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,5 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-29T06:31:00.000Z",
+        "quoi": "Appel et SMS à Rachid"
+      },
+      {
+        "ts": "2026-11-29T06:36:00.000Z",
+        "quoi": "Rachid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-29T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-29T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-05",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-12-03T06:30:00.000Z",
+    "fin": "2026-12-03T07:05:00.000Z",
+    "valeurDeclenchante": 12.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-1",
+    "priseEnChargeLe": "2026-12-03T06:39:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-03T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,6 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-03T06:31:00.000Z",
+        "quoi": "Appel et SMS à Rachid"
+      },
+      {
+        "ts": "2026-12-03T06:39:00.000Z",
+        "quoi": "Rachid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-03T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-03T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-commerce-06",
+    "equipmentId": "eqp-commerce-1",
+    "type": "cool",
+    "debut": "2026-12-10T06:30:00.000Z",
+    "fin": "2026-12-10T07:05:00.000Z",
+    "valeurDeclenchante": 12.7,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-commerce-3",
+    "priseEnChargeLe": "2026-12-10T06:33:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-10T06:30:00.000Z",
+        "quoi": "Écart détecté · 12,7 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-10T06:31:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-10T06:33:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-10T07:05:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-10T07:09:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-entrepot-01",
+    "equipmentId": "eqp-entrepot-1",
+    "type": "cool",
+    "debut": "2026-11-30T15:25:00.000Z",
+    "fin": "2026-11-30T15:55:00.000Z",
+    "valeurDeclenchante": 9.6,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-entrepot-1",
+    "priseEnChargeLe": "2026-11-30T15:31:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-30T15:25:00.000Z",
+        "quoi": "Écart détecté · 9,6 °C (plage 0 à 8 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-30T15:26:00.000Z",
+        "quoi": "Appel et SMS à Khalid"
+      },
+      {
+        "ts": "2026-11-30T15:31:00.000Z",
+        "quoi": "Khalid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-30T15:55:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-30T15:59:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-entrepot-02",
+    "equipmentId": "eqp-entrepot-1",
+    "type": "cool",
+    "debut": "2026-12-04T15:15:00.000Z",
+    "fin": "2026-12-04T15:45:00.000Z",
+    "valeurDeclenchante": 10,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-entrepot-1",
+    "priseEnChargeLe": "2026-12-04T15:24:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-04T15:15:00.000Z",
+        "quoi": "Écart détecté · 10 °C (plage 0 à 8 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-04T15:16:00.000Z",
+        "quoi": "Appel et SMS à Khalid"
+      },
+      {
+        "ts": "2026-12-04T15:24:00.000Z",
+        "quoi": "Khalid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-04T15:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-04T15:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-01",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-11-16T05:10:00.000Z",
+    "fin": "2026-11-16T05:50:00.000Z",
+    "valeurDeclenchante": 15.3,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-2",
+    "priseEnChargeLe": "2026-11-16T05:18:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-16T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,3 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-16T05:11:00.000Z",
+        "quoi": "Appel et SMS à Brahim"
+      },
+      {
+        "ts": "2026-11-16T05:18:00.000Z",
+        "quoi": "Brahim tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-16T05:50:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-16T05:54:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-02",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-11-17T05:10:00.000Z",
+    "fin": "2026-11-17T05:45:00.000Z",
+    "valeurDeclenchante": 15.1,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-3",
+    "priseEnChargeLe": "2026-11-17T05:12:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-17T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,1 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-17T05:11:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-11-17T05:12:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-17T05:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-17T05:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-03",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-11-25T05:10:00.000Z",
+    "fin": "2026-11-25T05:45:00.000Z",
+    "valeurDeclenchante": 15.1,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-2",
+    "priseEnChargeLe": "2026-11-25T05:12:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-11-25T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,1 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-11-25T05:11:00.000Z",
+        "quoi": "Appel et SMS à Brahim"
+      },
+      {
+        "ts": "2026-11-25T05:12:00.000Z",
+        "quoi": "Brahim tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-11-25T05:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-11-25T05:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-04",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-12-06T05:10:00.000Z",
+    "fin": "2026-12-06T05:45:00.000Z",
+    "valeurDeclenchante": 15.5,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-2",
+    "priseEnChargeLe": "2026-12-06T05:14:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-06T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,5 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-06T05:11:00.000Z",
+        "quoi": "Appel et SMS à Brahim"
+      },
+      {
+        "ts": "2026-12-06T05:14:00.000Z",
+        "quoi": "Brahim tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-06T05:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-06T05:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-05",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-12-07T05:10:00.000Z",
+    "fin": "2026-12-07T05:45:00.000Z",
+    "valeurDeclenchante": 15.2,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-1",
+    "priseEnChargeLe": "2026-12-07T05:16:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-07T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,2 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-07T05:11:00.000Z",
+        "quoi": "Appel et SMS à Abdellah"
+      },
+      {
+        "ts": "2026-12-07T05:16:00.000Z",
+        "quoi": "Abdellah tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-07T05:45:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-07T05:49:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  },
+  {
+    "id": "inc-camion-06",
+    "equipmentId": "eqp-camion-1",
+    "type": "cool",
+    "debut": "2026-12-10T05:10:00.000Z",
+    "fin": "2026-12-10T05:50:00.000Z",
+    "valeurDeclenchante": 15.7,
+    "etat": "ferme",
+    "priseEnChargePar": "usr-camion-3",
+    "priseEnChargeLe": "2026-12-10T05:17:00.000Z",
+    "cause": "compresseur",
+    "chronologie": [
+      {
+        "ts": "2026-12-10T05:10:00.000Z",
+        "quoi": "Écart détecté · 15,7 °C (plage 0 à 4 °C)",
+        "chaud": true
+      },
+      {
+        "ts": "2026-12-10T05:11:00.000Z",
+        "quoi": "Appel et SMS à Hamid"
+      },
+      {
+        "ts": "2026-12-10T05:17:00.000Z",
+        "quoi": "Hamid tape 1 : « j'y vais »"
+      },
+      {
+        "ts": "2026-12-10T05:50:00.000Z",
+        "quoi": "Température revenue dans la plage"
+      },
+      {
+        "ts": "2026-12-10T05:54:00.000Z",
+        "quoi": "Fermé · cause : compresseur"
+      }
+    ]
+  }
+]

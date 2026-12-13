@@ -1,0 +1,100 @@
+[
+  {
+    "id": "eqp-lait-1",
+    "siteId": "sit-lait-1",
+    "type": "tank",
+    "nom": "Tank à lait n° 2",
+    "volumeL": 2000,
+    "plage": {
+      "min": 2,
+      "max": 4
+    },
+    "puissanceW": 1100,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "tanks-2000L"
+  },
+  {
+    "id": "eqp-resto-1",
+    "siteId": "sit-resto-1",
+    "type": "chambre",
+    "nom": "Chambre froide",
+    "volumeL": 6000,
+    "plage": {
+      "min": 0,
+      "max": 4
+    },
+    "puissanceW": 750,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "chambres-froides"
+  },
+  {
+    "id": "eqp-pharma-1",
+    "siteId": "sit-pharma-1",
+    "type": "frigo",
+    "nom": "Réfrigérateur à médicaments",
+    "volumeL": 300,
+    "plage": {
+      "min": 2,
+      "max": 8
+    },
+    "puissanceW": 180,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "frigos-medicaments"
+  },
+  {
+    "id": "eqp-commerce-1",
+    "siteId": "sit-commerce-1",
+    "type": "vitrine",
+    "nom": "Vitrine réfrigérée n° 2",
+    "volumeL": 900,
+    "plage": {
+      "min": 0,
+      "max": 4
+    },
+    "puissanceW": 620,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "vitrines-refrigerees"
+  },
+  {
+    "id": "eqp-commerce-2",
+    "siteId": "sit-commerce-1",
+    "type": "vitrine",
+    "nom": "Vitrine réfrigérée n° 1",
+    "volumeL": 900,
+    "plage": {
+      "min": 0,
+      "max": 4
+    },
+    "puissanceW": 620,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "vitrines-refrigerees"
+  },
+  {
+    "id": "eqp-entrepot-1",
+    "siteId": "sit-entrepot-1",
+    "type": "chambre",
+    "nom": "Chambre froide n° 2",
+    "volumeL": 24000,
+    "plage": {
+      "min": 0,
+      "max": 8
+    },
+    "puissanceW": 2200,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "chambres-froides"
+  },
+  {
+    "id": "eqp-camion-1",
+    "siteId": "sit-camion-1",
+    "type": "caisse",
+    "nom": "Caisse frigorifique",
+    "volumeL": 12000,
+    "plage": {
+      "min": 0,
+      "max": 4
+    },
+    "puissanceW": 900,
+    "installeLe": "2026-11-13T00:00:00.000Z",
+    "cohorte": "caisses-frigorifiques"
+  }
+]
