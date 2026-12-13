@@ -1,0 +1,19 @@
+{
+  "name": "Raqibe · surveillance de la chaîne du froid",
+  "short_name": "Raqibe",
+  "description": "Raqibe surveille vos tanks, frigos et chambres froides, et prévient la bonne personne dans sa langue avant que la marchandise soit perdue.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#142950",
+  "theme_color": "#142950",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
