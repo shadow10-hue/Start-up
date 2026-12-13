@@ -1,5 +1,5 @@
 /**
- * Raqib · service worker.
+ * Raqibe · service worker.
  *
  * Raison d'etre : le produit promet de tenir quand le courant ou le reseau
  * saute. L'application doit donc se lancer hors ligne, pas seulement
@@ -14,7 +14,7 @@
  *
  * Changer VERSION a chaque livraison : les anciens caches sont effaces.
  */
-const VERSION = 'raqib-v4.0.1';
+const VERSION = 'raqibe-v4.0.2';
 
 const SHELL = [
   './',

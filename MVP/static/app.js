@@ -1,4 +1,4 @@
-// Raqib · tableau de bord. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs.
+// Raqibe · tableau de bord. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs.
 "use strict";
 
 const $ = (id) => document.getElementById(id);

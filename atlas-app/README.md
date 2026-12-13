@@ -1,4 +1,4 @@
-# Raqib · application du gérant (prototype)
+# Raqibe · application du gérant (prototype)
 
 Prototype mobile (PWA) de la surveillance de la chaîne du froid.
 Sans dépendance : aucun `npm install` n'est nécessaire pour lancer l'application.
@@ -84,6 +84,6 @@ sur le téléphone. Prix en hypothèse. La darija est à faire relire.
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
 
-Le logo Raqib est disponible dans `logo/`. Les icônes de l'application
+Le logo Raqibe est disponible dans `logo/`. Les icônes de l'application
 utilisent l'emblème vectoriel d'`index.html`. Les images de `captures/`
 documentent les versions précédentes du prototype.

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#142950">
-<title>Raqib · application du gérant</title>
-<meta name="claude:search" content="Prototype mobile de l'application Raqib pour un client professionnel du froid (centre de collecte de lait, restaurant, pharmacie, entrepôt, transport) : inscription par téléphone ou email en 7 étapes, état des équipements, alertes de chaîne du froid avec réponse « j'y vais » ou « je ne peux pas », fermeture d'incident avec cause et litres, rapport du mois et réglages de langue. Interface plein écran en indigo, gris pierre et vermillon, en darija, français ou anglais. Comprend un mode démo caché pour simuler des incidents.">
+<title>Raqibe · application du gérant</title>
+<meta name="claude:search" content="Prototype mobile de l'application Raqibe pour un client professionnel du froid (centre de collecte de lait, restaurant, pharmacie, entrepôt, transport) : inscription par téléphone ou email en 7 étapes, état des équipements, alertes de chaîne du froid avec réponse « j'y vais » ou « je ne peux pas », fermeture d'incident avec cause et litres, rapport du mois et réglages de langue. Interface plein écran en indigo, gris pierre et vermillon, en darija, français ou anglais. Comprend un mode démo caché pour simuler des incidents.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Raqib">
+<meta name="apple-mobile-web-app-title" content="Raqibe">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -326,9 +326,9 @@ const PRE = {
 const RELANCE = { fr: (v) => 'Le problème continue (' + v + '). Êtes-vous toujours dessus ? 1 oui, 2 non.', en: (v) => 'The problem is still there (' + v + '). Are you still on it? 1 yes, 2 no.', lat: (v) => 'Mazal l-mochkil (' + v + '). Wach mazal nta 3lih? 1 ah, 2 la.', ar: (v) => 'مازال المشكل (' + v + '). واش مازال نتا عليه؟ 1 اه، 2 لا.' };
 const FIXED = { fr: 'Température revenue dans la plage (3,4 °C). Fermez l\'incident avec sa cause.', en: 'Temperature back in range (3.4 °C). Please close the incident with its cause.', lat: 'L-7arara rj3at mzyana (3,4). Sedd l-incident w goul s-sabab.', ar: 'الحرارة رجعات مزيانة (3,4). سد الحادث وقول السبب.' };
 const T = {
-  fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer et signer', recheck: 'Raqib revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
-  en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save and sign', recheck: 'Raqib checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
-  lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel w sena', recheck: 'Raqib ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
+  fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer et signer', recheck: 'Raqibe revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
+  en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save and sign', recheck: 'Raqibe checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
+  lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel w sena', recheck: 'Raqibe ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
   ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل وسني', recheck: 'رقيب غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
 };
 const CK = ['bolt', 'door', 'wrench', 'drop', 'thermo', 'x'];
@@ -405,7 +405,7 @@ V.alert = () => {
   else if (canAct) h += '<div dir="' + dir() + '" class="stack-s"><button class="btn btn-primary btn-lg" data-a="p1">' + t.go + '</button><button class="btn btn-secondary btn-lg" data-a="p2">' + t.cant + '</button></div>';
   else if (S.owner === 'gerant') h += '<div class="callout"><b style="color:var(--ink)">Vous vous en occupez.</b> ' + t.recheck + hh(inc.start + S.ackT + 30) + (S.fixed ? ' · température déjà revenue.' : '.') + '</div><button class="btn btn-primary btn-lg" data-a="go:close">' + t.fixed + '</button>';
   else if (S.owner) h += '<div class="callout">' + esc(FIRST[S.owner]) + ' s\'en occupe. Vous pouvez fermer l\'incident quand c\'est réglé.</div><button class="btn btn-secondary btn-lg" data-a="go:close">Fermer l\'incident</button>';
-  else h += '<div class="callout">Vous avez passé la main. Raqib prévient la personne suivante.</div>';
+  else h += '<div class="callout">Vous avez passé la main. Raqibe prévient la personne suivante.</div>';
   h += '<div class="card"><div class="eyebrow" style="margin-bottom:6px">Qui est prévenu</div><ul class="chain">' + chainRows() + '</ul></div></div>';
   return h;
 };
@@ -432,7 +432,7 @@ V.close = () => {
 };
 const stepper = (l, v, k, s) => '<div class="stepper"><span class="t-sm muted grow">' + l + '</span><button class="btn btn-secondary" data-a="step:' + k + ':-' + s + '" aria-label="moins">−</button><span class="val">' + v + '</span><button class="btn btn-secondary" data-a="step:' + k + ':' + s + '" aria-label="plus">+</button></div>';
 V.done = () => '<div class="stack" style="padding-top:16px"><div class="status st-ok" style="text-align:center;padding:30px 20px"><div style="display:flex;justify-content:center">' + ic('check', 'ic-xl') + '</div><div class="title">Incident fermé</div><div>Cause : ' + T.fr.causes[S.cause] + ' · ' + S.saved + ' ' + U().u + ' sauvés · ' + S.lost + ' ' + U().u + ' perdus · signé à ' + hh(now()) + '</div></div>'
-  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, ' + sx().who + ' voit l\'incident fermé, Raqib reste en surveillance.</div>'
+  + '<div class="callout"><b style="color:var(--ink)">Et ensuite ?</b> Le rapport du mois est à jour, ' + sx().who + ' voit l\'incident fermé, Raqibe reste en surveillance.</div>'
   + '<button class="btn btn-primary btn-lg" data-a="go:report">Voir le rapport</button><button class="btn btn-ghost btn-block" data-a="go:home">Retour à l\'accueil</button></div>';
 V.report = () => '<div class="stack"><h1 class="t-lg" style="margin-top:4px">Décembre</h1><div class="grid-2">'
   + '<div class="kpi acc"><div class="t-xs faint">Incidents</div><b>' + (2 + S.done.inc) + '</b></div>' + kpi('Réaction médiane', '7 min') + kpi(U().a, (U().base + S.done.saved) + ' ' + U().u) + kpi(U().b, S.done.lost + ' ' + U().u) + '</div>'
@@ -448,7 +448,7 @@ V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="e
   + '<div class="stack-s"><div class="eyebrow">Autres espaces (démo)</div><div class="card" style="padding:4px 14px">' + [['net', 'users', SEC() === 'lait' ? 'Laiterie · réseau de centres' : 'Siège · tous les sites'], ['pose', 'wrench', 'Installateur · pose du boîtier'], ['parc', 'box', 'Admin · parc de boîtiers']].map((r) => '<button class="lnk" data-a="go:' + r[0] + '">' + ic(r[1], 'ic-s') + '<span class="grow">' + r[2] + '</span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div></div>'
   + '<button class="btn btn-secondary btn-block" data-a="sheet">' + ic('flask', 'ic-s') + 'Mode démo</button>'
   + '<button class="btn btn-ghost btn-block" data-a="logout">Se déconnecter</button><button class="btn btn-ghost btn-block" style="color:var(--verm-700)" data-a="wipe">Effacer le compte de ce téléphone</button>'
-  + '<p class="t-xs faint" style="margin:0;text-align:center">Prototype Raqib · données simulées · darija à faire relire</p></div>';
+  + '<p class="t-xs faint" style="margin:0;text-align:center">Prototype Raqibe · données simulées · darija à faire relire</p></div>';
 const sheet = () => '<div class="scrim" data-a="unsheet"><div class="sheet" data-stop="1"><div class="grab"></div><div class="row" style="margin-bottom:12px"><h2 class="t-lg grow">Mode démo</h2><span class="t-sm faint">' + hh(now()) + '</span></div>'
   + '<div class="eyebrow" style="margin-bottom:8px">Déclencher un incident</div><div class="row wrap">' + Object.keys(INC).map((k) => '<button class="chipd' + (S.inc === k ? ' on' : '') + '" data-a="inc:' + k + '">' + esc(INC[k].b) + '</button>').join('') + '</div>'
   + '<div class="eyebrow" style="margin:16px 0 8px">Faire avancer</div><div class="grid-2">'
@@ -509,25 +509,25 @@ OBV[3] = () => obHead('Votre activité', 'La catégorie règle les seuils, les c
 OBV[4] = () => { const c = CAT[ob().cat] || CAT.lait;
   return obHead('Votre site et vos équipements', 'Pour préparer l\'installation et poser le bon nombre de sondes.') + '<div class="stack">'
   + field('site', 'Nom du site', 'Centre de collecte n° 2') + field('addr', 'Adresse ou repère', 'Route de Béni Mellal, à côté de la mosquée', false, '', 'Pour que le technicien vous trouve.')
-  + field('hours', c.hl, c.hp, false, '', 'Pendant ces heures, Raqib tolère les ouvertures de porte et le produit chaud : moins de fausses alertes.')
+  + field('hours', c.hl, c.hp, false, '', 'Pendant ces heures, Raqibe tolère les ouvertures de porte et le produit chaud : moins de fausses alertes.')
   + '<div><label>Équipements froids à surveiller</label><div class="stack-s">' + ob().equip.map((e, i) => '<div class="card stack-s" style="padding:12px"><div class="row wrap" style="gap:6px">' + (c.eq.concat(EQTYPES.filter((t) => !c.eq.includes(t))).slice(0, 4)).map((t) => '<button class="chipd' + (e.type === t ? ' sel' : '') + '" data-a="eqt:' + i + ':' + t + '">' + t + '</button>').join('') + '</div>'
     + '<div class="grid-2">' + field('equip.' + i + '.n', 'Nombre', '1', false, 'numeric') + field('equip.' + i + '.vol', 'Volume (L)', '2000', true, 'numeric') + '</div>'
     + (ob().equip.length > 1 ? '<button class="btn btn-ghost btn-sm" data-a="eqdel:' + i + '">Retirer</button>' : '') + '</div>').join('')
   + '<button class="btn btn-secondary btn-block" data-a="eqadd">+ Ajouter un équipement</button></div>' + (ob().err.equip ? '<div class="errtxt">' + ob().err.equip + '</div>' : '<div class="t-xs faint" style="margin-top:4px">Le volume sert à chiffrer la marchandise à risque.</div>') + '</div></div>' + obNav(); };
 OBV[5] = () => { const c = CAT[ob().cat] || CAT.lait;
-  return obHead('Qui prévenir, et dans quel ordre', 'En cas d\'alerte, Raqib vous appelle d\'abord. Sans réponse en 10 min, la personne suivante.') + '<div class="stack">'
+  return obHead('Qui prévenir, et dans quel ordre', 'En cas d\'alerte, Raqibe vous appelle d\'abord. Sans réponse en 10 min, la personne suivante.') + '<div class="stack">'
   + '<div class="card row" style="padding:12px"><span class="avatar own">1</span><div class="grow"><b class="t-sm">' + esc(ob().first + ' ' + ob().last) + ' (vous)</b><div class="t-xs faint">' + (ob().method === 'tel' ? esc(ob().id) : 'téléphone à saisir ci-dessous') + ' · ' + LANGS[S.lang] + '</div></div></div>'
   + (ob().method === 'mail' ? field('mytel', 'Votre téléphone pour les appels d\'alerte', '+212 6…', false, 'tel', 'Indispensable : les alertes arrivent par appel et SMS.') : '')
   + ob().contacts.map((ct, i) => '<div class="card stack-s" style="padding:12px"><div class="row"><span class="avatar">' + (i + 2) + '</span><b class="t-sm grow">' + (i === 0 ? c.c2 : 'Frigoriste') + '</b>' + (i === 1 ? '<span class="t-xs faint">facultatif</span>' : '') + '</div>'
     + field('contacts.' + i + '.name', 'Nom', i === 0 ? 'Karim' : 'Hamid · Froid Tadla', i === 1) + field('contacts.' + i + '.tel', 'Téléphone', '+212 6…', i === 1, 'tel')
     + '<div class="row wrap" style="gap:6px">' + Object.keys(LANGS).map((l) => '<button class="chipd' + (ct.lang === l ? ' sel' : '') + '" data-a="ctl:' + i + ':' + l + '">' + LANGS[l] + '</button>').join('') + '</div></div>').join('')
-  + '<div class="callout">Pas de frigoriste ? Raqib vous proposera un partenaire de votre ville. Chaque personne reçoit un SMS pour accepter d\'être prévenue.</div></div>' + obNav(); };
+  + '<div class="callout">Pas de frigoriste ? Raqibe vous proposera un partenaire de votre ville. Chaque personne reçoit un SMS pour accepter d\'être prévenue.</div></div>' + obNav(); };
 OBV[6] = () => obHead('Votre offre et votre accord', 'Prix en hypothèse pendant le pilote.') + '<div class="stack">'
   + (ob().cat === 'lait' ? '<button class="catrow' + (ob().net ? ' on' : '') + '" data-a="ob:net:1">' + ic('drop') + '<span class="grow"><b>Mon centre est financé par ma laiterie</b><span class="t-xs" style="display:block;opacity:.8">Offre Réseau : la laiterie paie, vous n\'avez rien à régler.</span></span></button>'
       + (ob().net ? field('netcode', 'Code réseau donné par la laiterie', 'TADLA-2026') : '') : '')
   + (!ob().net ? '<div class="stack-s">' + PLANS.map((p) => '<button class="catrow' + (ob().plan === p[0] ? ' on' : '') + '" data-a="ob:plan:' + p[0] + '"><span class="grow"><b>' + p[1] + '</b><span class="t-xs" style="display:block;opacity:.8">' + p[3] + '</span></span><b>' + p[2] + ' DH<span class="t-xs" style="font-weight:400">/mois</span></b></button>').join('') + '<div class="t-xs faint">+ frais de pose 300 DH · engagement 24 mois.</div></div>' : '')
   + (ob().err.plan ? '<div class="errtxt">' + ob().err.plan + '</div>' : '')
-  + '<div class="card stack-s" style="padding:12px">' + check('c1', 'J\'accepte que Raqib enregistre les températures de mes équipements et les réponses aux alertes. Je reste propriétaire de mes données (loi 09-08).')
+  + '<div class="card stack-s" style="padding:12px">' + check('c1', 'J\'accepte que Raqibe enregistre les températures de mes équipements et les réponses aux alertes. Je reste propriétaire de mes données (loi 09-08).')
   + check('c2', 'Les personnes que j\'ai ajoutées sont d\'accord pour être appelées en cas d\'alerte.') + '</div>'
   + (ob().err.consent ? '<div class="errtxt">' + ob().err.consent + '</div>' : '') + '</div>' + obNav();
 const check = (k, txt) => '<button class="checkrow" data-a="ob:' + k + ':' + (ob()[k] ? '0' : '1') + '"><span class="box' + (ob()[k] ? ' on' : '') + '">' + (ob()[k] ? ic('tick', 'ic-s') : '') + '</span><span class="t-sm" style="text-align:left">' + txt + '</span></button>';
@@ -582,7 +582,7 @@ function obAct(k, v, w) {
 document.addEventListener('input', (e) => { const f = e.target.dataset && e.target.dataset.f; if (!f) return; setPath(f, e.target.value); if (ob().err[f]) { delete ob().err[f]; e.target.classList.remove('bad'); const n = e.target.nextElementSibling; if (n && n.classList.contains('errtxt')) n.remove(); } obSave(); });
 
 
-/* ===== logo Raqib (vectoriel, aux trois couleurs) ===== */
+/* ===== logo Raqibe (vectoriel, aux trois couleurs) ===== */
 let embN = 0;
 const emblem = (dark, cls) => { const id = 'ac' + (++embN);
   return '<svg class="emb ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="M17.5 57 32 24 46.5 57Z"/></clipPath></defs>'
@@ -591,7 +591,7 @@ const emblem = (dark, cls) => { const id = 'ac' + (++embN);
   + '<path d="M11 57 29.6 16Q32 10.5 34.4 16L53 57" fill="none" stroke="' + (dark ? '#fff' : '#142950') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
   + '<path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#E63C0D" stroke-width="3.6" stroke-linecap="round"/>'
   + '<g stroke="#E63C0D" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>'; };
-const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 4 182 46" aria-label="RAQIB"><text x="91" y="40" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-weight="800" font-size="41" letter-spacing="3">RAQIB</text></svg>';
+const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 4 182 46" aria-label="RAQIBE"><text x="91" y="40" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-weight="800" font-size="38" letter-spacing="2">RAQIBE</text></svg>';
 /* ===== jauge et courbe ===== */
 const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
 const arc = (cx, cy, r, a0, a1) => { const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1); };
@@ -627,7 +627,7 @@ V.home = () => {
     + mcard('cal', esc(pf().hl), esc(pf().hours), false)
     + mcard('signal', 'Boîtier', S.inc === 'mute' && red ? 'Muet depuis 15 min' : S.inc === 'probe' && red ? 'Sonde débranchée' : 'Signal il y a 1 min', (S.inc === 'mute' || S.inc === 'probe') && red) + '</div>';
   if (pf().pending) h += '<div class="callout" style="margin-top:12px"><b style="color:var(--ink)">Installation prévue : ' + esc(pf().pending) + '.</b> Le technicien pose les sondes et fait l\'appel de test.</div>';
-  h += '<div class="sec"><h2>Raqib IA</h2><button data-a="go:ia">Tout voir</button></div><button class="aihome" data-a="go:ia"><div class="row" style="gap:8px;margin-bottom:6px"><span class="aibadge">' + ic('ai', 'ic-s') + 'IA</span><b class="grow" style="text-align:left">' + (isOpen() && !S.fixed ? 'La température continue de monter' : 'Dépassement prévu vers 21:40') + '</b></div>' + fchart()
+  h += '<div class="sec"><h2>Raqibe IA</h2><button data-a="go:ia">Tout voir</button></div><button class="aihome" data-a="go:ia"><div class="row" style="gap:8px;margin-bottom:6px"><span class="aibadge">' + ic('ai', 'ic-s') + 'IA</span><b class="grow" style="text-align:left">' + (isOpen() && !S.fixed ? 'La température continue de monter' : 'Dépassement prévu vers 21:40') + '</b></div>' + fchart()
     + '<div class="aimini"><span><b>62</b> santé du compresseur</span><span><b>' + aiS().fa.length + '</b> fausses alertes évitées</span><span><b>' + enLeft() + ' DH</b> d\'électricité en trop</span></div></button>'
     + '<button class="askbar" data-a="go:chat">' + ic('chat', 'ic-s') + '<span class="grow">Posez une question à l\'assistant…</span>' + ic('send', 'ic-s') + '</button>';
   if (!S.inc) h += '<p class="t-xs faint" style="margin:16px 4px 0;text-align:center">Démo : appui long sur le logo, ou Réglages → Mode démo.</p>';
@@ -636,7 +636,7 @@ V.home = () => {
 V.welcome = () => '<section class="welcome">' + emblem(true) + wordmark() + '<div class="tagline" style="text-align:center;margin-top:10px">PRESERVING MORE. <b>WASTING LESS.</b></div>'
   + '<h1>Votre froid, surveillé jour et nuit.</h1>'
   + '<div class="feat"><span class="fi">' + ic('thermo', 'ic-s') + '</span><span>Des sondes mesurent vos frigos, tanks et chambres froides toutes les minutes.</span></div>'
-  + '<div class="feat"><span class="fi v">' + ic('bell', 'ic-s') + '</span><span>En cas de problème, Raqib appelle la bonne personne, dans sa langue.</span></div>'
+  + '<div class="feat"><span class="fi v">' + ic('bell', 'ic-s') + '</span><span>En cas de problème, Raqibe appelle la bonne personne, dans sa langue.</span></div>'
   + '<div class="feat"><span class="fi">' + ic('lock', 'ic-s') + '</span><span>Chaque relevé est signé : une preuve pour l\'inspection, votre client ou l\'assureur.</span></div>'
   + '<div style="margin-top:auto;padding-top:28px" class="stack-s"><button class="btn btn-accent btn-lg" data-a="obstart">Créer un compte</button><button class="btn btn-lg" style="background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)" data-a="go:signin">J\'ai déjà un compte</button>'
   + '<p class="t-xs" style="color:var(--stone);text-align:center;margin:6px 0 0">Prototype · les données restent sur ce téléphone.</p></div></section>';
@@ -699,7 +699,7 @@ const MODS = {
   conformite: { icon: 'shield', t: 'Rapport de conformité', p: 'Il faut prouver la chaîne du froid lors d\'un contrôle.', s: 'Relevés signés, rapport prêt en un clic pour ' },
   preuve: { icon: 'lock', t: 'Preuve en cas de litige', p: 'Une perte se termine en dispute sans preuve.', s: 'Chronologie horodatée et signée : où, quand, qui a réagi. L\'assureur indemnise plus vite.' },
   porte: { icon: 'door', t: 'Porte et procédures', p: 'Porte ouverte, procédure oubliée : l\'erreur humaine.', s: 'Alerte si la porte reste ouverte, et une procédure à cocher pour chaque incident.' },
-  qualite: { icon: 'leaf', t: 'Qualité et conservation', p: 'Les produits s\'abîment trop vite.', s: 'Humidité, éthylène et CO₂ suivis : Raqib estime les jours de conservation restants.' },
+  qualite: { icon: 'leaf', t: 'Qualité et conservation', p: 'Les produits s\'abîment trop vite.', s: 'Humidité, éthylène et CO₂ suivis : Raqibe estime les jours de conservation restants.' },
   trajet: { icon: 'route', t: 'Suivi du transport', p: 'Le trajet est l\'angle mort de la chaîne du froid.', s: 'Température, porte et GPS tout au long de la tournée, partagés avec le client.' }
 };
 const SECMODS = {
@@ -727,7 +727,7 @@ const modRow = (k, compact) => { const m = MODS[k], b = modBadge(k);
     + (compact ? '' : '<span class="mp">' + esc(m.p) + '</span>') + '<span class="badge ' + b[0] + '" style="margin-top:6px">' + b[1] + '</span></span>' + ic('chev', 'ic-s') + '</button>'; };
 
 V.sol = () => { const k = SEC(), mine = SECMODS[k], other = Object.keys(MODS).filter((m) => !mine.includes(m));
-  return '<div class="stack"><div class="solhero"><div class="eyebrow" style="color:var(--stone)">' + esc(CAT[k].label) + '</div><h1>Vos solutions Raqib</h1>'
+  return '<div class="stack"><div class="solhero"><div class="eyebrow" style="color:var(--stone)">' + esc(CAT[k].label) + '</div><h1>Vos solutions Raqibe</h1>'
     + '<div class="steps4"><span>Surveiller</span><span>Prévenir</span><span>Agir</span><span class="hot">Prouver</span></div>'
     + '<p>Chaque problème du froid a sa réponse. Celles-ci sont réglées pour votre métier.</p></div>'
     + '<div class="stack-s">' + mine.map((m) => modRow(m)).join('') + '</div>'
@@ -762,7 +762,7 @@ const MV = {
     return '<div class="boxcard' + (pw || mu ? ' hot' : '') + '"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">Boîtier ATL-0141</div><b style="font-size:20px">' + (pw ? 'Sur batterie' : mu ? 'Aucun signal' : 'Tout fonctionne') + '</b></span>' + ic('battery') + '</div>'
       + '<div class="batt"><div style="width:' + (pw ? 86 : 100) + '%"></div></div><div class="t-xs" style="opacity:.8">' + (pw ? 'Batterie 86 % · encore environ 41 h' : 'Batterie 100 % · autonomie 48 h') + '</div></div>'
       + '<div class="card">' + kv('Courant secteur', pw ? 'Coupé depuis 21:02' : 'OK', pw) + kv('Réseau GSM', mu ? 'Perdu' : '4 barres', mu) + kv('Dernier signal', mu ? 'il y a 15 min' : 'il y a 1 min', mu) + kv('SMS de secours', 'Actif') + '</div>'
-      + '<div class="callout">Le boîtier envoie un signal chaque minute. Si Raqib ne reçoit rien pendant 15 min, il prévient comme pour une alerte.</div>'
+      + '<div class="callout">Le boîtier envoie un signal chaque minute. Si Raqibe ne reçoit rien pendant 15 min, il prévient comme pour une alerte.</div>'
       + '<div class="grid-2"><button class="btn btn-secondary" data-a="tryinc:power">Simuler une coupure</button><button class="btn btn-secondary" data-a="tryinc:mute">Simuler un boîtier muet</button></div>'; },
   energie: () => { const days = [31, 33, 32, 36, 38, 37, 39], base = 30, mx = 42; const left = enLeft();
     return '<div class="kpi acc" style="padding:18px"><div class="t-xs" style="opacity:.8">Ce que votre froid coûte en trop</div><b style="font-size:34px">' + left + ' DH<small style="font-size:15px;font-weight:500"> / mois</small></b><div class="t-xs" style="opacity:.85">' + (left ? 'Consommation +23 % au-dessus de la normale pour ' + esc((pf().equip || '').split(',')[0]) : 'Excès supprimé : bravo') + '</div></div>'
@@ -774,7 +774,7 @@ const MV = {
       + '<p class="t-xs faint" style="margin:0">Montants estimés pour le pilote (prix du kWh ≈ 1,2 DH).</p>'; },
   maintenance: () => {
     return '<div class="card stack-s"><div class="row"><b class="grow">Santé du compresseur</b><span class="badge b-warn">À surveiller</span></div><div class="health"><div style="width:62%"></div><span style="left:62%">62</span></div><div class="row t-xs faint"><span class="grow">0 · panne</span><span>100 · neuf</span></div></div>'
-      + '<div class="card stack-s"><div class="eyebrow">Ce que Raqib a repéré</div>'
+      + '<div class="card stack-s"><div class="eyebrow">Ce que Raqibe a repéré</div>'
       + '<div class="sig">' + ic('pulse', 'ic-s') + '<span>Le compresseur tourne <b>12 % plus souvent</b> qu\'il y a un mois.</span></div>'
       + '<div class="sig">' + ic('clock', 'ic-s') + '<span>Les cycles sont plus courts depuis <b>9 jours</b>.</span></div>'
       + '<div class="sig">' + ic('warn', 'ic-s') + '<span>Panne probable sous <b>3 à 6 semaines</b> si rien n\'est fait (estimation).</span></div></div>'
@@ -785,7 +785,7 @@ const MV = {
   conformite: () => { const k = SEC(), PERS = PERSF();
     const doc = { lait: 'Rapport laiterie / ONSSA', resto: 'Registre HACCP des températures', pharma: 'Relevé 2–8 °C pour l\'inspection', commerce: 'Registre ONSSA de la chaîne du froid', entrepot: 'Certificat de température export', camion: 'Bon de livraison avec courbe' }[k];
     return '<div class="card stack-s"><div class="eyebrow">Document</div><b>' + doc + '</b>'
-      + ['Relevés toutes les 5 minutes, sans trou', 'Incidents, causes et qui a réagi', 'Signature horodatée de chaque relevé', 'QR code pour vérifier sans compte Raqib'].map((x) => '<div class="sig">' + ic('tick', 'ic-s') + '<span>' + x + '</span></div>').join('') + '</div>'
+      + ['Relevés toutes les 5 minutes, sans trou', 'Incidents, causes et qui a réagi', 'Signature horodatée de chaque relevé', 'QR code pour vérifier sans compte Raqibe'].map((x) => '<div class="sig">' + ic('tick', 'ic-s') + '<span>' + x + '</span></div>').join('') + '</div>'
       + '<div class="grid-3">' + PERS.map((p, i) => '<button class="seg' + (S.per === i ? ' on' : '') + '" data-a="per:' + i + '">' + p + '</button>').join('') + '</div>'
       + (S.gen ? '<div class="repcard"><div class="row"><span class="grow"><div class="t-xs" style="opacity:.75">ATL-R-2612-' + (41 + S.per) + '</div><b>' + doc + '</b><div class="t-xs" style="opacity:.8">' + esc(pf().company) + ' · ' + PERS[S.per].toLowerCase() + '</div></span><span class="qr">' + qr() + '</span></div>'
         + '<div class="row" style="gap:16px;margin-top:12px"><div><div class="t-xs" style="opacity:.75">Dans la plage</div><b style="font-size:22px">99,6 %</b></div><div><div class="t-xs" style="opacity:.75">Incidents</div><b style="font-size:22px">' + (2 + S.done.inc) + '</b></div><div><div class="t-xs" style="opacity:.75">Empreinte</div><b class="mono">9f3a…c21e</b></div></div></div>'
@@ -794,7 +794,7 @@ const MV = {
       + '<p class="t-xs faint" style="margin:0">Remplace le relevé à la main. Prototype : le PDF signé sera produit par le serveur.</p>'; },
   preuve: () => { const x = sx(), e = [['21:00', 'Écart détecté · 8,6 °C', 'hot'], ['21:00', 'Appel et SMS à Ahmed (gérant)', ''], ['21:04', 'Ahmed tape 1 : « j\'y vais »', ''], ['21:31', 'Température revenue · 3,4 °C', ''], ['21:35', 'Fermé · cause : porte mal fermée', '']];
     return '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Dernier incident · chronologie signée</div><ul class="tl">' + e.map((r) => '<li class="' + r[2] + '"><span class="tm">' + r[0] + '</span><span class="grow">' + r[1] + '</span>' + ic('lock', 'ic-s') + '</li>').join('') + '</ul></div>'
-      + '<div class="callout">Un relevé signé ne peut plus être modifié, ni par vous, ni par Raqib. C\'est ce qui en fait une preuve pour ' + x.proof + ' ou pour l\'assureur.</div>'
+      + '<div class="callout">Un relevé signé ne peut plus être modifié, ni par vous, ni par Raqibe. C\'est ce qui en fait une preuve pour ' + x.proof + ' ou pour l\'assureur.</div>'
       + '<div class="grid-2"><button class="btn btn-primary" data-a="share:assureur">Envoyer à l\'assureur</button><button class="btn btn-secondary" data-a="share:client">Envoyer au client</button></div>'; },
   porte: () => { const k = SEC(), pr = PROC[k];
     const ticks = [6, 7.5, 9, 9.3, 11, 12.2, 12.5, 13, 15, 18.5, 19, 20, 21.4, 22];
@@ -831,7 +831,7 @@ const solAct = (k, v, w) => {
   if (k === 'gen') { set({ gen: true }); toast('Rapport généré et signé.'); return true; }
   if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi signé envoyé à l\'expéditeur et aux clients.'); return true; }
   if (k === 'share') { const who = { rapport: 'Lien du rapport prêt à partager.', assureur: 'Dossier de preuve envoyé à l\'assureur.', client: 'Preuve envoyée au client.' }[v] || 'Partagé.';
-    if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Raqib', text: 'Rapport de conformité Raqib (prototype)' }).catch(() => {}); } toast(who); return true; }
+    if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Raqibe', text: 'Rapport de conformité Raqibe (prototype)' }).catch(() => {}); } toast(who); return true; }
   if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Atlas', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
     Object.assign(S.profile, { company: DN[0], site: DN[1], cat: v, catLabel: c.label, th: c.th, hl: c.hl, hours: c.hp, equip: '1 × ' + c.eq[0], offer: v === 'lait' ? S.profile.offer : 'Prédiction' }); store.set('profile', S.profile); Object.assign(S, fresh(), { proc: [], en: [], visit: null, gen: false, dispatched: false }); set({ sheet: false, g: 'sol' }); toast('Démo : ' + c.label + '.'); return true; }
   return false;
@@ -888,10 +888,10 @@ const askBtn = (q) => '<button class="askai" data-a="ask:' + encodeURIComponent(
 const aiCard = (icn, tag, title, body) => '<div class="aicard"><div class="row" style="gap:10px;margin-bottom:10px"><span class="mtile" style="width:36px;height:36px;border-radius:11px">' + ic(icn, 'ic-s') + '</span><div class="grow"><div class="aitag">' + esc(tag) + '</div><b>' + esc(title) + '</b></div></div>' + body + '</div>';
 
 V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
-  let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Raqib IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
+  let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Raqibe IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
     + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>';
   h += aiCard('pulse', 'Prévision · 60 prochaines minutes', f.red ? 'La température continue de monter' : 'Dépassement prévu vers ' + f.cross, fchart()
-    + '<p class="t-sm" style="margin:8px 0 0">' + (f.red ? 'Sans action, l\'IA prévoit plus de 10 °C dans 45 min. L\'alerte est déjà envoyée.' : 'La courbe monte plus vite que d\'habitude à cette heure. Raqib peut prévenir <b>25 min avant</b> que la température sorte de la plage. Confiance : ' + f.conf + ' %.') + '</p>'
+    + '<p class="t-sm" style="margin:8px 0 0">' + (f.red ? 'Sans action, l\'IA prévoit plus de 10 °C dans 45 min. L\'alerte est déjà envoyée.' : 'La courbe monte plus vite que d\'habitude à cette heure. Raqibe peut prévenir <b>25 min avant</b> que la température sorte de la plage. Confiance : ' + f.conf + ' %.') + '</p>'
     + (f.red ? '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="go:alert">Voir l\'alerte</button>' : S.aiw ? '<div class="badge b-ok" style="margin-top:10px">Ahmed prévenu à 21:15, 25 min avant</div>' : '<button class="btn btn-accent btn-block" style="margin-top:10px" data-a="aiwarn">Prévenir avant le dépassement</button>') + askBtn('Comment l\'IA sait que la température va dépasser ?'));
   h += aiCard('wrench', 'Détection d\'anomalies · compresseur', 'Santé 62 / 100 : à surveiller', '<div class="health" style="margin-top:22px"><span style="left:62%">62</span></div><div class="t-xs faint" style="margin:6px 0 10px">Ce qui fait baisser le score :</div>'
     + contrib('Démarrages par heure', '+12 %', true) + contrib('Temps pour refroidir', '+18 %', true) + contrib('Courant au démarrage', '+9 %', false)
@@ -906,10 +906,10 @@ V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
   return h; };
 
 /* ----- assistant ----- */
-const QS = () => [aiS().q, 'Pourquoi mon compresseur est à 62 sur 100 ?', 'Qui est prévenu si ça chauffe la nuit ?', 'Combien coûte Raqib pour moi ?', 'Qu\'est-ce que l\'IA a évité cette semaine ?'];
+const QS = () => [aiS().q, 'Pourquoi mon compresseur est à 62 sur 100 ?', 'Qui est prévenu si ça chauffe la nuit ?', 'Combien coûte Raqibe pour moi ?', 'Qu\'est-ce que l\'IA a évité cette semaine ?'];
 const md = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 V.chat = () => { const k = SEC();
-  let h = '<div class="chatwrap"><div class="chathead"><span class="mtile" style="width:40px;height:40px;border-radius:12px">' + ic('ai', 'ic-s') + '</span><div class="grow"><b>Assistant Raqib</b><div class="t-xs muted">Connaît ' + esc(pf().company) + ' · ' + esc(CAT[k].label.toLowerCase()) + ' · 30 jours de relevés</div></div>'
+  let h = '<div class="chatwrap"><div class="chathead"><span class="mtile" style="width:40px;height:40px;border-radius:12px">' + ic('ai', 'ic-s') + '</span><div class="grow"><b>Assistant Raqibe</b><div class="t-xs muted">Connaît ' + esc(pf().company) + ' · ' + esc(CAT[k].label.toLowerCase()) + ' · 30 jours de relevés</div></div>'
     + '<span class="badge ' + (S.aiMode === 'claude' ? 'b-ok' : 'b-warn') + '">' + (S.aiMode === 'claude' ? 'IA en direct' : 'démo') + '</span></div><div class="chatlog" id="chatlog">';
   if (!S.chat.length) h += '<div class="bub a">Bonjour ' + esc((S.profile && S.profile.first) || '') + '. Je connais vos équipements, vos alertes, votre consommation et vos rapports. Posez votre question en darija, en français ou en anglais.</div>'
     + '<div class="sugg">' + QS().map((q) => '<button class="chipd" data-a="ask:' + encodeURIComponent(q) + '">' + esc(q) + '</button>').join('') + '</div>';
@@ -932,12 +932,12 @@ const faq = (q) => { const t = q.toLowerCase(), d = ctxData(), a = aiS();
   if (/compress|panne|sant|62/.test(t)) return 'Votre compresseur est à **62 / 100**. L\'IA a comparé ses 30 derniers jours à son fonctionnement normal : il démarre 12 % plus souvent, met 18 % plus de temps à refroidir, et tire 9 % de courant en plus au démarrage. Panne probable sous 3 à 6 semaines. Une visite préventive (≈ 400 DH) évite une panne avec pertes (≈ 6 000 DH).';
   if (/consomm|énergie|energie|électric|electric|facture|dh|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) return 'Votre équipement consomme **23 % de plus** que 12 équipements semblables, soit environ **' + enLeft() + ' DH par mois** en trop. Cause la plus probable : joint de porte usé (64 %), puis dégivrage en retard (22 %) et ouvertures trop fréquentes (14 %).';
   if (/fausse|évit|evit|alarme/.test(t)) return 'Cette semaine, l\'IA a évité **' + a.fa.length + ' fausses alertes** :\n' + a.fa.map((x) => '• ' + x[0] + ' : ' + x[1] + '. ' + x[2]).join('\n');
-  if (/prévi|previ|dépass|depass|sait|futur/.test(t)) return 'L\'IA compare la courbe actuelle aux 30 derniers jours à la même heure. Elle prévoit ' + d.ia.prevision + '. Raqib peut donc vous appeler avant que le produit soit en danger, pas après.';
-  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) return 'Dans l\'ordre : ' + d.contacts_dans_l_ordre.join(', puis ') + '. Chacun reçoit un appel vocal et un SMS dans sa langue. Sans réponse en 10 min, Raqib passe au suivant. Taper 1 = « j\'y vais », 2 = « je ne peux pas ».';
+  if (/prévi|previ|dépass|depass|sait|futur/.test(t)) return 'L\'IA compare la courbe actuelle aux 30 derniers jours à la même heure. Elle prévoit ' + d.ia.prevision + '. Raqibe peut donc vous appeler avant que le produit soit en danger, pas après.';
+  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) return 'Dans l\'ordre : ' + d.contacts_dans_l_ordre.join(', puis ') + '. Chacun reçoit un appel vocal et un SMS dans sa langue. Sans réponse en 10 min, Raqibe passe au suivant. Taper 1 = « j\'y vais », 2 = « je ne peux pas ».';
   if (/prix|coût|cout|combien coûte|offre|abonnement|payer/.test(t)) return 'Prix en hypothèse pour le pilote : Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, plus 300 DH de pose et un engagement de 24 mois. Votre offre actuelle : ' + d.client.offre + '.';
   if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|vaccin|2 et 8/.test(t)) return 'Ce mois-ci : ' + d.historique.conformite + ', ' + d.historique.incidents_ce_mois + ' incidents fermés avec leur cause. Le rapport signé, avec son QR code, se génère dans l\'onglet Rapport.';
-  if (/capteur|sonde|boîtier|boitier|batterie/.test(t)) return 'Le boîtier Raqib porte les sondes de température, un capteur de porte et un capteur de courant. Il a 48 h de batterie et envoie par GSM, avec des SMS de secours.';
-  if (/ia|intelligence/.test(t)) return 'L\'IA de Raqib fait 4 choses sur votre site : prévoir la température des 60 prochaines minutes, noter la santé du compresseur, éviter les fausses alertes, et trouver l\'excès d\'électricité. Aujourd\'hui : règles et détection d\'anomalies (TRL 4-5).';
+  if (/capteur|sonde|boîtier|boitier|batterie/.test(t)) return 'Le boîtier Raqibe porte les sondes de température, un capteur de porte et un capteur de courant. Il a 48 h de batterie et envoie par GSM, avec des SMS de secours.';
+  if (/ia|intelligence/.test(t)) return 'L\'IA de Raqibe fait 4 choses sur votre site : prévoir la température des 60 prochaines minutes, noter la santé du compresseur, éviter les fausses alertes, et trouver l\'excès d\'électricité. Aujourd\'hui : règles et détection d\'anomalies (TRL 4-5).';
   return 'Je peux répondre sur votre site (' + d.client.equipements + ', plage ' + d.client.plage + ') : alertes, prévision, santé du compresseur, électricité, rapports, prix. Essayez une des questions proposées.';
 };
 const LNAME = { fr: 'français', en: 'English', lat: 'darija marocaine en lettres latines', ar: 'darija marocaine en écriture arabe' };
@@ -948,8 +948,8 @@ const askAI = async (q) => {
   const done = (t) => { last.t = t; S.busy = false; render(); scrollChat(); };
   if (!SAMPLE) { setTimeout(() => done(faq(q)), 700); return; }
   const hist = S.chat.slice(0, -2).slice(-8).map((m) => (m.r === 'u' ? 'Client : ' : 'Assistant : ') + m.t).join('\n');
-  const prompt = 'Tu es l\'assistant de l\'application Raqib (surveillance de la chaîne du froid au Maroc). Tu parles au client ci-dessous, gérant de son site.\n'
-    + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce que Raqib peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
+  const prompt = 'Tu es l\'assistant de l\'application Raqibe (surveillance de la chaîne du froid au Maroc). Tu parles au client ci-dessous, gérant de son site.\n'
+    + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce que Raqibe peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
     + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctxData()) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
   try {
     const r = await SAMPLE(prompt, { cache: false, modelTier: 'quick', onText: ({ text }) => { last.t = text; const el = document.querySelectorAll('.bub.a'); const b = el[el.length - 1]; if (b) b.innerHTML = md(text); scrollChat(); } });
@@ -1012,14 +1012,14 @@ function render() {
   applySector();
   const logged = LOGGED.includes(S.g), t = T[S.lang];
   const gPend = pendingFor('gerant');
-  let h = S.g === 'welcome' ? '' : '<header class="appbar">' + (S.g === 'ob' ? '<button class="btn btn-ghost" style="padding:0 6px;min-height:40px" data-a="obback" aria-label="Retour">' + ic('back') + '</button>' : '') + '<button class="logo" id="logo" aria-label="Raqib">' + emblem(true, '') .replace('class="emb ', 'style="width:30px;height:30px" class="emb ') + wordmark() + '</button><span class="grow"></span>'
+  let h = S.g === 'welcome' ? '' : '<header class="appbar">' + (S.g === 'ob' ? '<button class="btn btn-ghost" style="padding:0 6px;min-height:40px" data-a="obback" aria-label="Retour">' + ic('back') + '</button>' : '') + '<button class="logo" id="logo" aria-label="Raqibe">' + emblem(true, '') .replace('class="emb ', 'style="width:30px;height:30px" class="emb ') + wordmark() + '</button><span class="grow"></span>'
     + (logged && isOpen() && !S.fixed ? '<span class="chip-alert">Alerte</span>' : '') + (logged ? '<button class="chip-lang" data-a="go:settings" aria-label="Réglages">' + ic('gear', 'ic-s') + SHORT[S.lang] + '</button>' : '') + '</header>';
   h += '<main>' + V[S.g]() + '</main>';
   if (logged) h += '<nav class="tabs" dir="' + dir() + '">' + NAVK.map((k, i) => '<button class="tab' + (S.g === k || (k === 'alert' && S.g === 'close') || (k === 'home' && S.g === 'done') || (k === 'report' && (S.g === 'mod' || S.g === 'sol')) ? ' on' : '') + '" data-a="go:' + k + '"><span class="pb">' + ic(NAVI[i]) + '</span>' + NAVL[S.lang][i] + (k === 'alert' && gPend ? '<span class="dot"></span>' : '') + '</button>').join('') + '</nav>';
   $app.innerHTML = h;
   let L = '';
   const lastIdx = S.ev.length - 1;
-  if (logged && gPend && S.g !== 'alert' && S.g !== 'close') L += '<button class="push" data-a="go:alert"><span class="pd"></span><span><b>Raqib · alerte</b><br><span style="opacity:.85">' + esc(cur().title) + ' · ' + esc(cur().val) + '</span></span></button>';
+  if (logged && gPend && S.g !== 'alert' && S.g !== 'close') L += '<button class="push" data-a="go:alert"><span class="pd"></span><span><b>Raqibe · alerte</b><br><span style="opacity:.85">' + esc(cur().title) + ' · ' + esc(cur().val) + '</span></span></button>';
   if (S.sheet && logged) L += sheet();
   if (S.toast) L += '<div class="toast" role="status">' + esc(S.toast) + '</div>';
   $layer.innerHTML = L;

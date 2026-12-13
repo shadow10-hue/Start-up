@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 112" role="img" aria-label="RAQIB — Preserving more. Wasting less.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 112" role="img" aria-label="RAQIBE — Preserving more. Wasting less.">
   <defs>
     <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC8FF"/><stop offset="1" stop-color="#3532C4"/></linearGradient>
     <clipPath id="ac"><path d="M30,100 L60,34 L90,100 Z"/></clipPath>
@@ -26,6 +26,6 @@
   <!-- circuits -->
   <g fill="none" stroke="#2FA8F0" stroke-width="1.6"><path d="M112,18 H122 L128,12 H138"/><path d="M112,24 H140"/><path d="M112,30 H122 L128,36 H138"/></g>
   <g fill="#2FA8F0"><circle cx="140" cy="12" r="2.4"/><circle cx="142" cy="24" r="2.4"/><circle cx="140" cy="36" r="2.4"/></g>
-  <text x="164" y="74" font-family="system-ui, sans-serif" font-weight="800" font-size="42" letter-spacing="3" fill="#1C1A3A">RAQIB</text>
+  <text x="164" y="74" font-family="system-ui, sans-serif" font-weight="800" font-size="37" letter-spacing="2" fill="#1C1A3A">RAQIBE</text>
   <text x="164" y="94" font-family="'Readex Pro', 'Segoe UI', sans-serif" font-size="7.4" letter-spacing="1.45" fill="#5E5A72">PRESERVING MORE. <tspan fill="#2FA8F0" font-weight="600">WASTING LESS.</tspan></text>
 </svg>

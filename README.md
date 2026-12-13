@@ -1,10 +1,10 @@
-# Raqib · رقيب
+# Raqibe · رقيب
 
-Le gardien du froid. Le nom s’écrit aussi **ra9ib**.
+Le gardien du froid. Le nom s’écrit aussi **ra9ibe**.
 
 Projet de startup réalisé pour l'atelier « Imaginez votre startup », cours Recherche et Innovation, Ing. IA & Cybersécurité, 5ᵉ année.
 
-Raqib surveille la chaîne du froid des petits acteurs. Le projet commence par les centres de collecte de lait du Tadla. Le système surveille, prédit, agit et prouve :
+Raqibe surveille la chaîne du froid des petits acteurs. Le projet commence par les centres de collecte de lait du Tadla. Le système surveille, prédit, agit et prouve :
 - **surveiller** : boîtier IoT avec deux sondes, batterie et GSM ;
 - **prédire** : IA en 3 étapes, qui calcule notamment le temps avant refus du lait ;
 - **agir** : alerte vocale en darija, puis escalade jusqu'au frigoriste ;
@@ -24,10 +24,10 @@ Raqib surveille la chaîne du froid des petits acteurs. Le projet commence par l
 
 | Dossier | Contenu |
 |---|---|
-| `Livrables/Raqib_Dossier_6_livrables.pdf` | Le dossier complet : problème, évaluation, MVP, modèle, protection, présentation |
-| `Livrables/Raqib_Presentation.pdf` | Les 13 diapositives |
-| [Présentation Raqib](Livrables/src/presentation.html) | Version HTML interactive en 13 diapositives |
-| `Livrables/Raqib_Fiche_appels.pdf` | La fiche d'appels terrain |
+| `Livrables/Raqibe_Dossier_6_livrables.pdf` | Le dossier complet : problème, évaluation, MVP, modèle, protection, présentation |
+| `Livrables/Raqibe_Presentation.pdf` | Les 13 diapositives |
+| [Présentation Raqibe](Livrables/src/presentation.html) | Version HTML interactive en 13 diapositives |
+| `Livrables/Raqibe_Fiche_appels.pdf` | La fiche d'appels terrain |
 | `Livrables/src/` | Sources HTML des livrables, rendues en PDF avec Microsoft Edge |
 | `atlas-app/` | L'application mobile du gérant (prototype PWA) : inscription, alertes, onglets IA et Assistant, multi-métiers. Voir [atlas-app/README.md](atlas-app/README.md) |
 | `MVP/` | Le MVP logiciel : boîtier simulé, serveur, règles, tableau de bord, vérificateur, tests. Voir [MVP/README.md](MVP/README.md) |
