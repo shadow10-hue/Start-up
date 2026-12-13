@@ -1,6 +1,6 @@
-"""Vérificateur indépendant d'un journal Bared (le futur outil open source).
+"""Vérificateur indépendant d'un journal Atlas (le futur outil open source).
 
-Une laiterie, un assureur ou l'ONSSA peut vérifier un journal exporté SANS faire confiance à Bared :
+Une laiterie, un assureur ou l'ONSSA peut vérifier un journal exporté SANS faire confiance à Atlas :
 il suffit de ce fichier, de la bibliothèque « cryptography » et de la clé publique du boîtier
 (gravée dans la puce, et remise au client à l'installation).
 
@@ -28,7 +28,7 @@ def canonical(r):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Vérifie un journal Bared exporté")
+    ap = argparse.ArgumentParser(description="Vérifie un journal Atlas exporté")
     ap.add_argument("journal")
     ap.add_argument("--pubkey", help="clé publique PEM du boîtier (sinon celle du fichier)")
     a = ap.parse_args()

@@ -1,4 +1,4 @@
-"""Serveur de démonstration Bared (bibliothèque standard + cryptography).
+"""Serveur de démonstration Atlas (bibliothèque standard + cryptography).
 
     python server.py                 # http://127.0.0.1:8765
     python server.py --port 9000
@@ -34,7 +34,7 @@ ACK_RE = re.compile(r"^/api/alerts/(\d{1,9})/ack$")
 
 def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "Bared-MVP"
+        server_version = "Atlas-MVP"
         sys_version = ""
 
         # ---------- utilitaires ----------
@@ -147,7 +147,7 @@ def make_handler(app: Bared, token: str, allowed_hosts: set[str]):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Serveur de démonstration Bared")
+    ap = argparse.ArgumentParser(description="Serveur de démonstration Atlas")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--data", default=str(ROOT / "data"))
@@ -163,7 +163,7 @@ def main():
         print("ATTENTION : serveur exposé sur le réseau local, sans TLS (démo uniquement).")
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(app, token, hosts))
     srv.daemon_threads = True
-    print(f"Bared MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))")
+    print(f"Atlas MVP : http://127.0.0.1:{args.port}  ({len(app.devices)} boîtier(s) enrôlé(s))")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

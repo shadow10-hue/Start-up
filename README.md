@@ -22,10 +22,10 @@ Atlas surveille la chaîne du froid des petits acteurs. Le projet commence par l
 
 | Dossier | Contenu |
 |---|---|
-| `Livrables/Bared_Dossier_6_livrables.pdf` | Le dossier complet : problème, évaluation, MVP, modèle, protection, présentation |
-| `Livrables/Bared_Presentation.pdf` | Les 12 diapositives |
+| `Livrables/Atlas_Dossier_6_livrables.pdf` | Le dossier complet : problème, évaluation, MVP, modèle, protection, présentation |
+| `Livrables/Atlas_Presentation.pdf` | Les 13 diapositives |
 | [Présentation Atlas](Livrables/src/presentation.html) | Version HTML interactive en 13 diapositives |
-| `Livrables/Bared_Fiche_appels.pdf` | La fiche d'appels terrain |
+| `Livrables/Atlas_Fiche_appels.pdf` | La fiche d'appels terrain |
 | `Livrables/src/` | Sources HTML des livrables, rendues en PDF avec Microsoft Edge |
 | `atlas-app/` | L'application mobile du gérant (prototype PWA) : inscription, alertes, onglets IA et Assistant, multi-métiers. Voir [atlas-app/README.md](atlas-app/README.md) |
 | `MVP/` | Le MVP logiciel : boîtier simulé, serveur, règles, tableau de bord, vérificateur, tests. Voir [MVP/README.md](MVP/README.md) |

@@ -1,4 +1,4 @@
-// Bared · tableau de bord. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs.
+// Atlas · tableau de bord. Aucune donnée n'est injectée en HTML : uniquement textContent / attributs.
 "use strict";
 
 const $ = (id) => document.getElementById(id);
