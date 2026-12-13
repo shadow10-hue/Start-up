@@ -1,11 +1,11 @@
 /**
- * Atlas · machine d'escalade des alertes.
+ * Raqib · machine d'escalade des alertes.
  *
  * Coeur metier du produit : qui est prevenu, dans quel ordre, et quand on
  * passe a la personne suivante. Fonctions pures, sans DOM ni etat global,
  * pour pouvoir etre testees seules (voir tests/escalade.test.js).
  *
- * Regle generale : sans reponse en RELANCE_MIN minutes, Atlas appelle la
+ * Regle generale : sans reponse en RELANCE_MIN minutes, Raqib appelle la
  * personne suivante de la chaine. Quelqu'un qui a pris l'alerte ("tape 1")
  * est relance au bout de RELANCE_MIN minutes si le probleme dure toujours.
  *
@@ -49,7 +49,7 @@ export const add = (ev, to, kind, at, extra) =>
 /**
  * Cette personne doit-elle repondre maintenant ?
  *
- * Vrai si Atlas l'a appelee (alerte ou relance) et qu'elle n'a pas encore
+ * Vrai si Raqib l'a appelee (alerte ou relance) et qu'elle n'a pas encore
  * repondu a ce dernier appel. Une relance ne concerne que la personne qui
  * s'en occupe ; une alerte ne vaut que si personne n'a pris l'incident, ou
  * si elle a ete envoyee parce que ca n'avance pas ("stillbad").

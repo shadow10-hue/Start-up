@@ -1,4 +1,4 @@
-"""Cœur du serveur Atlas : ingestion des relevés, journal, alertes, escalade. Sans HTTP (testable)."""
+"""Cœur du serveur Raqib : ingestion des relevés, journal, alertes, escalade. Sans HTTP (testable)."""
 from __future__ import annotations
 
 import json
@@ -220,7 +220,7 @@ class Bared:
                  "mains": bool(r["mains"]), "lid": bool(r["lid"])} for r in reversed(rows)]
 
     def journal(self, dev: str) -> dict:
-        """Journal complet exportable, vérifiable sans faire confiance à Atlas (verify.py)."""
+        """Journal complet exportable, vérifiable sans faire confiance à Raqib (verify.py)."""
         if dev not in self.devices:
             raise KeyError(dev)
         with self.lock:

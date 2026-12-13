@@ -1,5 +1,5 @@
 /**
- * Tests de la machine d'escalade Atlas.
+ * Tests de la machine d'escalade Raqib.
  * Lancer : node --test   (Node 18+, aucune dependance)
  */
 import test from 'node:test';
@@ -48,7 +48,7 @@ test('taper 2 passe la main a la personne suivante', () => {
   assert.equal(S.ev.at(-1).pre, 'declined');
 });
 
-test('sans reponse, Atlas descend la chaine echelon par echelon', () => {
+test('sans reponse, Raqib descend la chaine echelon par echelon', () => {
   let S = startInc(fresh(), 'temp');
   assert.deepEqual(alertes(S), ['gerant']);
   S = plus10(S);
@@ -60,7 +60,7 @@ test('sans reponse, Atlas descend la chaine echelon par echelon', () => {
   assert.equal(S.lvl, CHAIN.length - 1);
 });
 
-test('au bout de la chaine, Atlas rappelle le gerant sans deborder', () => {
+test('au bout de la chaine, Raqib rappelle le gerant sans deborder', () => {
   const S = avance(startInc(fresh(), 'temp'), 5);
   assert.equal(S.lvl, CHAIN.length - 1, 'lvl ne depasse pas le dernier echelon');
   assert.equal(S.ev.at(-1).to, 'gerant');

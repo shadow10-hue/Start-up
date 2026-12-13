@@ -1,4 +1,4 @@
-"""Simulateur de boîtier Atlas : physique simple du tank + signature des relevés.
+"""Simulateur de boîtier Raqib : physique simple du tank + signature des relevés.
 
 La clé privée de chaque boîtier (data/keys/<id>.pem) joue le rôle de la puce sécurisée ATECC608
 du vrai boîtier : le serveur ne la connaît pas, il n'a que la clé publique (data/devices.json).
@@ -38,7 +38,7 @@ SITES = {
     "CF-2": {"name": "Centre de collecte n° 2", "site": "Souk Sebt", "gerant": "Ahmed",
              "gardien": "Brahim", "frigoriste": "Froid Tadla"},
     "CF-3": {"name": "Centre de collecte n° 3", "site": "Kasba Tadla", "gerant": "Fatima",
-             "gardien": "Mustapha", "frigoriste": "Atlas Froid"},
+             "gardien": "Mustapha", "frigoriste": "Raqib Froid"},
 }
 print_lock = threading.Lock()
 
@@ -231,7 +231,7 @@ def reset():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Simulateur de boîtiers Atlas")
+    ap = argparse.ArgumentParser(description="Simulateur de boîtiers Raqib")
     ap.add_argument("cmd", choices=["enroll", "reset", "soir", "fraude", "compresseur", "demo"])
     ap.add_argument("--url", default="http://127.0.0.1:8765")
     ap.add_argument("--pause", type=float, default=None, help="secondes réelles entre deux relevés")

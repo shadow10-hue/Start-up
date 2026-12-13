@@ -1,6 +1,6 @@
-# Atlas · MVP logiciel
+# Raqib · MVP logiciel
 
-Prototype fonctionnel de la chaîne Atlas : **boîtier → serveur → règles → alerte en darija → escalade → preuve vérifiable**.
+Prototype fonctionnel de la chaîne Raqib : **boîtier → serveur → règles → alerte en darija → escalade → preuve vérifiable**.
 Le boîtier ESP32 est **simulé** (même protocole que le futur firmware). Le simulateur reproduit la physique d'un tank de lait.
 
 | Brique du dossier | Ce que fait le MVP | Fichier |

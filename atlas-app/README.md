@@ -1,4 +1,4 @@
-# Atlas · application du gérant (prototype)
+# Raqib · application du gérant (prototype)
 
 Prototype mobile (PWA) de la surveillance de la chaîne du froid.
 Sans dépendance : aucun `npm install` n'est nécessaire pour lancer l'application.
@@ -38,7 +38,7 @@ npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
 | `icons/` | Icônes générées depuis l'emblème vectoriel (indigo et vermillon) |
-| `logo/`, `captures/` | Logos source et captures d'écran |
+| `logo/`, `captures/` | Logo source et anciennes captures d'écran |
 
 ## Contenu
 
@@ -84,6 +84,6 @@ sur le téléphone. Prix en hypothèse. La darija est à faire relire.
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
 
-Les PNG de `logo/` sont encore la variante bleu glacier et ne sont utilisés
-nulle part : les icônes sont rendues à partir de l'emblème vectoriel
-d'`index.html`. À nettoyer ou à remplacer par une version indigo.
+Le logo Raqib est disponible dans `logo/`. Les icônes de l'application
+utilisent l'emblème vectoriel d'`index.html`. Les images de `captures/`
+documentent les versions précédentes du prototype.
