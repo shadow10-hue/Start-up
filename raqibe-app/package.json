@@ -5,6 +5,10 @@
   "description": "Raqibe · prototype mobile de surveillance de la chaîne du froid (IA visible, assistant, multi-métiers)",
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/*.spec.mjs\"",
+    "serve": "python -m http.server 8099",
+    "api": "python mock-server/server.py --port 8787",
+    "generate": "node scripts/generate.mjs"
   }
 }

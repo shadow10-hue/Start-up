@@ -120,7 +120,11 @@ let tt; const toast = (m) => { S.toast = m; render(); clearTimeout(tt); tt = set
 const V = {};
 const langGrid = () => '<div class="grid-2">' + Object.keys(LANGS).map((l) => '<button class="seg' + (S.lang === l ? ' on' : '') + '" data-a="lang:' + l + '">' + LANGS[l] + '</button>').join('') + '</div>';
 const statusCls = () => isOpen() && !S.fixed ? 'st-alert' : isOpen() ? 'st-warn' : 'st-ok';
-const pf = () => S.profile || { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+/* Profil de repli, utilise champ par champ : un profil incomplet — ecrit
+   par une version precedente, ou laisse par une inscription interrompue —
+   ne doit pas faire planter l'ecran d'accueil. */
+const PF_DEFAUT = { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+const pf = () => Object.assign({}, PF_DEFAUT, S.profile || {});
 const dir = () => S.lang === 'ar' ? 'rtl' : 'ltr';
 V.alert = () => {
   const t = T[S.lang], inc = cur();
@@ -173,7 +177,7 @@ const kpi = (l, v) => '<div class="kpi"><div class="t-xs faint">' + l + '</div><
 V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="eyebrow">Mon entreprise</div><b>' + esc(pf().company) + '</b><div class="t-sm muted">' + esc(pf().catLabel) + ' · ' + esc(pf().site) + (pf().city ? ', ' + esc(pf().city) : '') + '</div><div class="t-sm muted">Offre : ' + esc(pf().offer) + '</div><div class="t-sm muted">' + esc(pf().equip) + '</div></div>'
   + '<div class="stack-s"><div class="eyebrow">Ma langue</div>' + langGrid() + '</div>'
   + '<div class="stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><div class="card" style="padding:4px 14px">'
-  + (S.profile ? S.profile.contacts.map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
+  + (S.profile ? (pf().contacts || []).map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
   + (S.profile ? '' : CHAIN.map((p, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + (p === 'gerant' ? SHORT[S.lang] : p === 'gardien' ? 'دارجة' : 'FR') + '</span></div>').join('')) + '</div></div>'
   + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à ' + sx().who + '.">Demander un changement</button></div>'
   + '<div class="stack-s"><div class="eyebrow">Autres espaces (démo)</div><div class="card" style="padding:4px 14px">' + [['net', 'users', SEC() === 'lait' ? 'Laiterie · réseau de centres' : 'Siège · tous les sites'], ['pose', 'wrench', 'Installateur · pose du boîtier'], ['parc', 'box', 'Admin · parc de boîtiers']].map((r) => '<button class="lnk" data-a="go:' + r[0] + '">' + ic(r[1], 'ic-s') + '<span class="grow">' + r[2] + '</span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div></div>'
@@ -196,15 +200,24 @@ const demoStatus = () => {
   return 'En attente de ' + esc(FIRST[CHAIN[S.lvl]]) + '. Sans réponse dans 10 min : ' + (S.lvl < 3 ? esc(FIRST[CHAIN[S.lvl + 1]]) : 'nouvel appel au gérant') + '.';
 };
 /* ---------- inscription du client ---------- */
+/* Plages surveillees par metier. Source unique : CAT et les vues la lisent. */
+const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
+/**
+ * Libelle d'une plage, construit a partir de RG plutot qu'ecrit a la main :
+ * la plage affichee ne peut pas se desynchroniser de celle qui est
+ * surveillee.
+ */
+const plageTexte = (k) => RG[k][0] + ' à ' + RG[k][1] + ' °C';
 const CAT = {
   lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '2 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
   resto: { label: 'Restaurant ou traiteur', eq: ['Chambre froide', 'Réfrigérateur', 'Congélateur'], th: '0 à 4 °C · congélateur −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '11:00–23:00', c2: 'Chef ou employé de nuit', icon: 'home' },
   pharma: { label: 'Pharmacie', eq: ['Réfrigérateur à médicaments'], th: '2 à 8 °C', hl: 'Heures d\'ouverture', hp: '09:00–20:00, garde le vendredi', c2: 'Pharmacien adjoint', icon: 'thermo' },
+  commerce: { label: 'Commerce ou supérette', eq: ['Vitrine réfrigérée', 'Réfrigérateur', 'Congélateur'], th: plageTexte('commerce'), hl: 'Heures d\'ouverture', hp: '07:00–22:00', c2: 'Responsable de rayon', icon: 'box' },
   entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: 'selon les produits (0 à 8 °C)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
   camion: { label: 'Transport frigorifique', eq: ['Caisse frigorifique'], th: '0 à 4 °C · porte ouverte hors livraison', hl: 'Horaires des tournées', hp: '05:00–14:00', c2: 'Chauffeur', icon: 'truck' }
 };
 const ROLES = ['Propriétaire ou gérant', 'Responsable qualité', 'Employé'];
-const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Congélateur', 'Caisse frigorifique'];
+const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Vitrine réfrigérée', 'Congélateur', 'Caisse frigorifique'];
 const PLANS = [['alerte', 'Alerte', '99', 'Alertes par appel et SMS, escalade, journal'], ['prediction', 'Prédiction', '149', 'Alerte + risque de panne du compresseur'], ['preuve', 'Preuve', '199', 'Prédiction + rapports signés pour la laiterie, l\'assureur ou l\'ONSSA']];
 const SLOTS = ['Demain · 9 h – 12 h', 'Demain · 14 h – 17 h', 'Après-demain · 9 h – 12 h'];
 const blankOb = () => ({ step: 1, method: 'tel', id: '', first: '', last: '', role: '', cat: '', company: '', ice: '', city: '', site: '', addr: '', hours: '', equip: [{ type: '', n: 1, vol: '' }], contacts: [{ name: '', tel: '', lang: 'ar', who: '' }, { name: '', tel: '', lang: 'ar', who: '' }], plan: '', net: false, netcode: '', c1: false, c2: false, box: '', slot: '', boxId: 'ATL-0141', paired: false, tested: false, err: {} });
@@ -393,7 +406,6 @@ const applySector = () => {
   const g = RG[k]; T.fr.okSub = '3,4 °C · plage ' + g[0] + ' à ' + g[1] + ' °C'; T.en.okSub = '3.4 °C · range ' + g[0] + ' to ' + g[1] + ' °C';
   T.en.causes[3] = k === 'lait' ? 'Milk too warm' : 'Loaded too warm';
 };
-const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
 const sectorize = (txt, l) => {
   const k = SEC(); if (k === 'lait') return txt; const x = SX[k], g = RG[k];
   txt = txt.replace('plage 2 à 4 °C', 'plage ' + g[0] + ' à ' + g[1] + ' °C').replace('range 2 to 4 °C', 'range ' + g[0] + ' to ' + g[1] + ' °C').replace('bin 2 w 4', 'bin ' + g[0] + ' w ' + g[1]).replace('بين 2 و 4', 'بين ' + g[0] + ' و ' + g[1]);
@@ -791,7 +803,16 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
-window.__raqibeTest = { snap: () => JSON.stringify(S), load: (j) => { S = JSON.parse(j); render(); }, skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); } };
+/* Points d'observation pour les tests de bout en bout. Ils n'exposent que
+   de la lecture et la navigation : rien ici ne contourne une regle metier. */
+window.__raqibeTest = {
+  snap: () => JSON.stringify(S),
+  load: (j) => { S = JSON.parse(j); render(); },
+  skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); },
+  act: (a) => act(a),
+  CAT: Object.keys(CAT),
+  vue: () => S.g
+};
 render();
 </script>
 </body>
