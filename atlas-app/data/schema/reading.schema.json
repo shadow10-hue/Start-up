@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas/reading",
+  "title": "Reading",
+  "description": "Un relevé émis par un boîtier. Mêmes champs que MVP/bared/protocol.py, en unités lisibles : °C et ampères plutôt que dixièmes et milliampères.",
+  "type": "object",
+  "required": ["deviceId", "equipmentId", "seq", "ts", "t1", "amps", "secteur", "porte"],
+  "additionalProperties": false,
+  "properties": {
+    "deviceId": { "type": "string", "pattern": "^ATL-[0-9]{4}$" },
+    "equipmentId": { "type": "string", "pattern": "^eqp-[a-z0-9-]+$" },
+    "seq": { "type": "integer", "minimum": 0, "description": "Numéro de séquence, détecte les trous." },
+    "ts": { "type": "string", "format": "date-time" },
+    "t1": { "type": ["number", "null"], "minimum": -45, "maximum": 60, "description": "Sonde principale, °C. null = sonde muette." },
+    "t2": { "type": ["number", "null"], "minimum": -45, "maximum": 60, "description": "Sonde de contrôle, °C." },
+    "amps": { "type": ["number", "null"], "minimum": 0, "description": "Courant du compresseur, ampères. > 0 = compresseur en marche." },
+    "secteur": { "type": "boolean" },
+    "porte": { "type": "boolean", "description": "Porte ou couvercle ouvert." },
+    "batteriePct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "humiditePct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "ethylenePpm": { "type": ["number", "null"], "minimum": 0 },
+    "co2Pct": { "type": ["number", "null"], "minimum": 0 },
+    "prev": { "type": ["string", "null"], "description": "Empreinte SHA-256 du relevé précédent : chaînage du MVP." },
+    "sig": { "type": ["string", "null"], "description": "Signature ECDSA P-256 (DER, base64), comme MVP/bared/protocol.py." }
+  }
+}

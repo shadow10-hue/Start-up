@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas/trip",
+  "title": "Trip",
+  "description": "Une tournée de transport frigorifique.",
+  "type": "object",
+  "required": ["id", "equipmentId", "depart", "arrets"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^trp-[a-z0-9-]+$" },
+    "equipmentId": { "type": "string", "pattern": "^eqp-[a-z0-9-]+$" },
+    "depart": { "type": "string", "format": "date-time" },
+    "arrivee": { "type": ["string", "null"], "format": "date-time" },
+    "arrets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["nom", "ville", "arriveeLe", "etat"],
+        "additionalProperties": false,
+        "properties": {
+          "nom": { "type": "string", "minLength": 1 },
+          "ville": { "type": "string", "minLength": 1 },
+          "arriveeLe": { "type": ["string", "null"], "format": "date-time" },
+          "porteOuverteMin": { "type": ["number", "null"], "minimum": 0 },
+          "etat": { "enum": ["fait", "en_route", "a_venir"] }
+        }
+      }
+    }
+  }
+}

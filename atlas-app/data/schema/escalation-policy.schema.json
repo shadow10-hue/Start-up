@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atlas/escalation-policy",
+  "title": "EscalationPolicy",
+  "description": "La chaîne d'escalade et ses délais. Reprend exactement les règles de src/escalade.js.",
+  "type": "object",
+  "required": ["id", "clientId", "chaine", "relanceMin", "suiviMin", "porteOuverteMin"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^esc-[a-z0-9-]+$" },
+    "clientId": { "type": "string", "pattern": "^cli-[a-z0-9-]+$" },
+    "chaine": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["gerant", "gardien", "frigoriste", "laiterie"] },
+      "description": "Ordre d'appel. Par défaut : gerant, gardien, frigoriste, laiterie."
+    },
+    "relanceMin": { "type": "integer", "minimum": 1, "description": "Sans réponse, on passe au suivant. 10 min." },
+    "suiviMin": { "type": "integer", "minimum": 1, "description": "Relance de suivi. 30 min." },
+    "porteOuverteMin": { "type": "integer", "minimum": 1, "description": "Alerte si la porte reste ouverte au-delà. 5 min." }
+  }
+}
