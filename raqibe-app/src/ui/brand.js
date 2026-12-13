@@ -9,14 +9,7 @@
 
 import { ic } from './dom.js';
 
-let embN = 0;
-export const emblem = (dark, cls) => { const id = 'ac' + (++embN);
-  return '<svg class="emb ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="M17.5 57 32 24 46.5 57Z"/></clipPath></defs>'
-  + '<path d="M59 29C50 23 18 31 5 46" fill="none" stroke="#E63C0D" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>'
-  + '<g clip-path="url(#' + id + ')"><rect x="10" y="20" width="44" height="40" fill="' + (dark ? 'rgba(255,255,255,.14)' : '#E3E8F2') + '"/><path d="M15 58 28 38 32 32 36 37 39.5 34 51 58Z" fill="' + (dark ? '#B9BEC8' : '#142950') + '"/><path d="M28 38 32 32 36 37 33.6 35.8 31 39 29.6 37Z" fill="#fff"/></g>'
-  + '<path d="M11 57 29.6 16Q32 10.5 34.4 16L53 57" fill="none" stroke="' + (dark ? '#fff' : '#142950') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-  + '<path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#E63C0D" stroke-width="3.6" stroke-linecap="round"/>'
-  + '<g stroke="#E63C0D" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>'; };
+export const emblem = (dark, cls) => '<svg class="emb ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true"><path d="M59 29C50 23 18 31 5 46" fill="none" stroke="#E63C0D" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/><text x="32" y="47" text-anchor="middle" font-family="\'Reem Kufi\', \'Segoe UI\', sans-serif" font-size="46" font-weight="700" fill="' + (dark ? '#fff' : '#142950') + '">R</text><path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#E63C0D" stroke-width="3.6" stroke-linecap="round"/><g stroke="#E63C0D" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>';
 export const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 0 208 46" role="img" aria-label="RAQIBE"><text x="0" y="36" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="\'Reem Kufi\', \'Segoe UI\', sans-serif" font-size="40" font-weight="600" letter-spacing="1" fill="currentColor">RAQIBE</text><path d="M198 10l2.2 5.3 5.3 2.2-5.3 2.2-2.2 5.3-2.2-5.3-5.3-2.2 5.3-2.2z" fill="#E63C0D"/></svg>';
 
 export const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];

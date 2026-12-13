@@ -154,14 +154,23 @@ describe('spark', () => {
 });
 
 describe('emblem et wordmark', () => {
-  test('chaque embleme a un identifiant de masque unique', () => {
-    // Arrange & Act : deux emblemes sur la meme page.
-    const a = emblem(false);
-    const b = emblem(false);
+  test('deux emblemes sur une page ne se marchent pas dessus', () => {
+    // L'ancien embleme numerotait un clipPath : deux emblemes et le second
+    // masque ecrasait le premier. Il n'y a plus de masque du tout, donc
+    // deux rendus identiques sont le comportement correct.
+    assert.equal(emblem(false), emblem(false));
+    assert.ok(!emblem(false).includes('clipPath'));
+  });
 
-    // Assert : sinon le second masque ecrase le premier.
-    const idDe = (s) => s.match(/clipPath id="(ac\d+)"/)[1];
-    assert.notEqual(idDe(a), idDe(b));
+  test('l\'embleme porte la lettre de la marque, pas l\'ancienne', () => {
+    // Il dessinait un « A » en montagne : c'etait le A d'Atlas.
+    const e = emblem(true);
+    assert.ok(e.includes('>R<'), 'la lettre doit etre un R');
+    assert.match(e, /Reem Kufi/);
+  });
+
+  test('l\'embleme garde les orbites vermillon de la marque', () => {
+    assert.ok((emblem(true).match(/#E63C0D/g) || []).length >= 2);
   });
 
   test('la version sombre et la version claire different', () => {
