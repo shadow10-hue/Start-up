@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "raqib/incident",
+  "title": "Incident",
+  "description": "Un écart constaté. Tout incident doit correspondre à une vraie excursion des relevés.",
+  "type": "object",
+  "required": ["id", "equipmentId", "type", "debut", "valeurDeclenchante", "etat"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^inc-[a-z0-9-]+$" },
+    "equipmentId": { "type": "string", "pattern": "^eqp-[a-z0-9-]+$" },
+    "type": { "enum": ["temp", "cool", "power", "mute", "probe", "door"] },
+    "debut": { "type": "string", "format": "date-time" },
+    "fin": { "type": ["string", "null"], "format": "date-time" },
+    "valeurDeclenchante": { "type": ["number", "null"], "description": "La mesure qui a déclenché, en °C." },
+    "etat": { "enum": ["ouvert", "pris_en_charge", "resolu", "ferme"] },
+    "priseEnChargePar": { "type": ["string", "null"], "pattern": "^usr-[a-z0-9-]+$" },
+    "priseEnChargeLe": { "type": ["string", "null"], "format": "date-time" },
+    "cause": { "type": ["string", "null"], "enum": ["coupure", "porte", "compresseur", "produit_chaud", "sonde", "fausse_alerte", null] },
+    "chronologie": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "quoi"],
+        "additionalProperties": false,
+        "properties": {
+          "ts": { "type": "string", "format": "date-time" },
+          "quoi": { "type": "string", "minLength": 1 },
+          "chaud": { "type": "boolean" }
+        }
+      }
+    },
+    "perte": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "litres": { "type": "number", "minimum": 0 },
+        "dh": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

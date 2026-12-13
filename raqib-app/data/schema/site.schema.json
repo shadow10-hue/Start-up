@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "raqib/site",
+  "title": "Site",
+  "type": "object",
+  "required": [
+    "id",
+    "clientId",
+    "nom",
+    "ville",
+    "horaires"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^sit-[a-z0-9-]+$"
+    },
+    "clientId": {
+      "type": "string",
+      "pattern": "^cli-[a-z0-9-]+$"
+    },
+    "nom": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "ville": {
+      "type": "string",
+      "minLength": 2
+    },
+    "adresse": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "horaires": {
+      "type": "object",
+      "required": [
+        "libelle",
+        "creneaux"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "libelle": {
+          "type": "string"
+        },
+        "creneaux": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "debut",
+              "fin"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "debut": {
+                "type": "string",
+                "pattern": "^[0-9]{2}:[0-9]{2}$"
+              },
+              "fin": {
+                "type": "string",
+                "pattern": "^[0-9]{2}:[0-9]{2}$"
+              },
+              "jours": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 6
+                }
+              },
+              "apport": {
+                "type": "boolean",
+                "description": "Vrai si ce créneau fait entrer du produit tiède (collecte de lait, lot du champ). Un tel créneau tolère un écart plus long et plus marqué : c'est le procédé normal."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
