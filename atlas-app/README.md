@@ -19,12 +19,13 @@ Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil ».
 ## Tester
 
 ```bash
-npm test     # node --test, 19 tests, aucune dépendance (Node 18+)
+npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 ```
 
-Les tests couvrent la machine d'escalade : ordre des appels, absence de
-réponse, relances, prise en charge, fermeture signée, et non-mutation de
-l'état.
+- `tests/escalade.test.js` : ordre des appels, absence de réponse,
+  relances, prise en charge, fermeture signée, non-mutation de l'état.
+- `tests/echappement.test.js` : une charge utile HTML injectée dans
+  l'interface doit ressortir inerte.
 
 ## Structure
 
@@ -33,6 +34,7 @@ l'état.
 | `index.html` | Interface complète (HTML, CSS, vues) |
 | `src/escalade.js` | Machine d'escalade : fonctions pures, testables |
 | `tests/escalade.test.js` | Tests de la machine d'escalade |
+| `tests/echappement.test.js` | Tests d'échappement HTML (anti-XSS) |
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
 | `icons/` | Icônes générées (192, 512, maskable, Apple) |
@@ -49,6 +51,13 @@ l'état.
 ## Couleurs
 
 Deep Indigo `#142950` · Stone Grey `#B9BEC8` · Vermilion `#E63C0D`
+
+## Sécurité
+
+L'interface est construite par concaténation de chaînes puis `innerHTML`.
+Toute valeur venant de l'extérieur (saisie du client, demain réponse du
+serveur) **doit** passer par `esc()` avant d'être insérée. C'est vérifié
+par `tests/echappement.test.js`.
 
 ## Limites
 
