@@ -22,13 +22,16 @@ const CHARGE = '<img src=x onerror=alert(1)>';
 async function demarrer() {
   const html = fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8');
   let js = html.split('<script type="module">')[1].split('</script>')[0];
+  // Le module est charge depuis une data: URL, ou les chemins relatifs ne
+  // se resolvent pas. On reecrit chaque import './...' en URL absolue, ce
+  // qui marche quel que soit le nombre de modules importes par la page.
   js = js.replace(
-    "import * as E from './src/escalade.js';",
-    'import * as E from ' + JSON.stringify(pathToFileURL(path.join(RACINE, 'src', 'escalade.js')).href) + ';'
+    /from\s+'(\.\/[^']+)'/g,
+    (_, rel) => 'from ' + JSON.stringify(pathToFileURL(path.join(RACINE, rel)).href)
   );
   // Points d'observation, ajoutes seulement pour le test.
-  js = js.replace('window.__atlasTest = {',
-    'window.__act = act; window.__app = () => $app.innerHTML; window.__layer = () => $layer.innerHTML; window.__atlasTest = {');
+  js = js.replace('window.__raqibeTest = {',
+    'window.__act = act; window.__app = () => $app.innerHTML; window.__layer = () => $layer.innerHTML; window.__raqibeTest = {');
 
   const el = () => ({
     innerHTML: '', className: '', style: {}, dataset: {},

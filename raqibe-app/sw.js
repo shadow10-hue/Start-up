@@ -14,7 +14,7 @@
  *
  * Changer VERSION a chaque livraison : les anciens caches sont effaces.
  */
-const VERSION = 'raqibe-v4.0.2';
+const VERSION = 'raqibe-v4.1.0';
 
 const SHELL = [
   './',

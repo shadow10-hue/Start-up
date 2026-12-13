@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rap-lait-1",
+    "siteId": "sit-lait-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 84.4,
+    "conformiteHorsEvenementsPct": 94.2,
+    "incidents": 6,
+    "reactionMedianeMin": 4,
+    "empreinte": "2c9c093eeb57a9dcbf28fdafd9b3884d0b6298f287407f2c2794897b36f301e5",
+    "document": "Rapport laiterie / ONSSA"
+  },
+  {
+    "id": "rap-resto-1",
+    "siteId": "sit-resto-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 89.2,
+    "conformiteHorsEvenementsPct": 91.9,
+    "incidents": 6,
+    "reactionMedianeMin": 6,
+    "empreinte": "352531dd44cfff2e5448f1d2999a9ea119a5a87549087b3a1d4349c22a492695",
+    "document": "Registre HACCP des températures"
+  },
+  {
+    "id": "rap-pharma-1",
+    "siteId": "sit-pharma-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 99.6,
+    "conformiteHorsEvenementsPct": 99.7,
+    "incidents": 0,
+    "reactionMedianeMin": null,
+    "empreinte": "96f0e1e3e6694f4a072b12283b946fcdf3415ee7eee11b02a1085a4ce190317d",
+    "document": "Relevé 2–8 °C pour l'inspection"
+  },
+  {
+    "id": "rap-commerce-1",
+    "siteId": "sit-commerce-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 92.6,
+    "conformiteHorsEvenementsPct": 93.9,
+    "incidents": 6,
+    "reactionMedianeMin": 7,
+    "empreinte": "a947575736e2222a0156e71ce2ae244598f06fa3903d71c281c32850961425cd",
+    "document": "Registre ONSSA de la chaîne du froid"
+  },
+  {
+    "id": "rap-entrepot-1",
+    "siteId": "sit-entrepot-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 99.4,
+    "conformiteHorsEvenementsPct": 99.7,
+    "incidents": 2,
+    "reactionMedianeMin": 7.5,
+    "empreinte": "a1e0f50664b95f5c9ef6e88f5c0e5175c5b63baa80d03ee4e5a81353718d3c55",
+    "document": "Certificat de température export"
+  },
+  {
+    "id": "rap-camion-1",
+    "siteId": "sit-camion-1",
+    "du": "2026-11-13T00:00:00.000Z",
+    "au": "2026-12-13T00:00:00.000Z",
+    "conformitePct": 92.2,
+    "conformiteHorsEvenementsPct": 97.3,
+    "incidents": 6,
+    "reactionMedianeMin": 5,
+    "empreinte": "00d39f7d298cbf4e762eee5aca14e081807a5e6dc52a139a2d74c392769dccb5",
+    "document": "Bon de livraison avec courbe"
+  }
+]

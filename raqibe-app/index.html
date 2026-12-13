@@ -15,260 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;
-  --indigo-950:#0B1830;--indigo:#142950;--indigo-800:#1C3563;--indigo-600:#3A5281;--indigo-200:#C9D2E3;--indigo-100:#E3E8F2;--indigo-50:#F1F4F9;
-  --stone:#B9BEC8;--stone-200:#DDE0E5;--stone-100:#ECEEF1;--stone-50:#F6F7F9;--white:#FFFFFF;
-  --verm:#E63C0D;--verm-700:#B92E07;--verm-100:#FCE4DC;--verm-50:#FEF3EF;
-  --ink:#142950;--ink-2:#4B5770;--ink-3:#6B7385;--line:rgba(20,41,80,.10);--line-2:rgba(20,41,80,.18);
-  --r-md:12px;--r-lg:16px;--r-xl:24px;--verm-soft:rgba(230,60,13,.14);
-  --shadow-1:0 1px 2px rgba(11,24,48,.06),0 2px 8px -2px rgba(11,24,48,.08);--shadow-2:0 2px 4px rgba(11,24,48,.06),0 18px 40px -18px rgba(11,24,48,.35)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--stone-50);color:var(--ink);font:16px/1.5 'Readex Pro','Segoe UI',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2{font-family:'Reem Kufi',sans-serif;font-weight:600;margin:0;line-height:1.15;letter-spacing:-.01em}
-[dir=rtl] h1,[dir=rtl] .title,h1[dir=rtl]{font-family:'Readex Pro',sans-serif;letter-spacing:0}
-#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--stone-50)}
-.appbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--indigo);color:var(--white);box-shadow:none}
-.logo{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;color:inherit;padding:4px;margin:-4px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.star{clip-path:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%);display:block}
-.brand{font-family:'Reem Kufi',sans-serif;font-size:20px;font-weight:600}
-main{flex:1;padding:16px 16px 24px}
-.grow{flex:1}.row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}
-.stack>*+*{margin-top:12px}.stack-s>*+*{margin-top:6px}.stack-l>*+*{margin-top:16px}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.t-xs{font-size:12px;line-height:1.4}.t-sm{font-size:14px}.t-lg{font-size:20px;line-height:1.3}.t-xl{font-size:28px;line-height:1.1}
-.muted{color:var(--ink-2)}.faint{color:var(--ink-3)}.strong{font-weight:600}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.btn{font:inherit;font-size:16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-md);padding:0 18px;min-height:48px;cursor:pointer;transition:background .15s,transform .1s;white-space:nowrap}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--indigo);color:var(--white)}
-.btn-secondary{background:var(--white);color:var(--indigo);box-shadow:inset 0 0 0 1px var(--line-2)}
-.btn-tonal{background:var(--indigo-100);color:var(--indigo)}
-.btn-ghost{background:transparent;color:var(--indigo);padding:0 10px}
-.btn-on-dark{background:var(--white);color:var(--indigo)}
-.btn-lg{min-height:58px;font-size:20px;border-radius:var(--r-lg);width:100%}
-.btn-block{width:100%}.btn-sm{min-height:40px;font-size:14px;padding:0 14px}
-.btn[aria-disabled=true]{background:var(--stone-200);color:var(--ink-3);box-shadow:none;cursor:not-allowed;transform:none}
-.seg{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:var(--r-md);padding:10px 12px;min-height:48px;cursor:pointer;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
-.seg.on{background:var(--indigo);color:var(--white);box-shadow:none;font-weight:600}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.b-ok{background:var(--indigo-100);color:var(--indigo)}
-.b-warn{background:var(--stone-100);color:var(--ink-2)}.b-warn::before{background:transparent;box-shadow:inset 0 0 0 2px var(--verm)}
-.b-alert{background:var(--verm-100);color:var(--verm-700)}.b-alert::before{background:var(--verm)}
-.b-plain::before{display:none}.b-plain{padding-left:10px}
-.card{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);padding:16px}
-.tint{background:var(--indigo-50);border-radius:var(--r-lg);padding:16px}
-.callout{background:var(--indigo-50);border-radius:var(--r-md);padding:12px 14px;font-size:15px;color:var(--ink-2);box-shadow:inset 3px 0 0 var(--indigo)}
-.metric{background:var(--white);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);padding:12px}
-.metric b{display:block;font-size:16px;font-weight:600;margin-top:2px}
-.kpi{background:var(--white);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:14px}
-.kpi b{display:block;font-family:'Reem Kufi',sans-serif;font-size:28px;line-height:1.1;margin-top:6px;font-weight:600;color:var(--indigo)}
-.status{border-radius:var(--r-xl);padding:20px;color:var(--white)}
-.st-ok{background:linear-gradient(135deg,var(--indigo),var(--indigo-800))}.st-alert{background:var(--verm)}
-.st-warn{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--verm)}
-.status .label{font-size:14px;opacity:.9;white-space:nowrap}
-.st-alert .label{display:inline-block;background:var(--white);color:var(--verm-700);padding:2px 10px;border-radius:999px;font-weight:600;opacity:1}
-.status .title{font-family:'Reem Kufi',sans-serif;font-size:30px;line-height:1.1;margin:8px 0 4px}
-.status .sub{font-size:20px;font-weight:600;line-height:1.3}
-.msg{background:var(--white);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;font-size:17px;line-height:1.6}
-.msg.ar{font-size:21px;line-height:1.8}
-.tile{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:var(--r-lg);padding:14px 8px;min-height:100px;cursor:pointer;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
-.tile.on{background:var(--indigo-100);box-shadow:inset 0 0 0 2px var(--indigo);color:var(--indigo);font-weight:600}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper .btn{width:48px;padding:0;font-size:22px}.stepper .val{font-size:20px;font-weight:600;min-width:54px;text-align:center}
-.lrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.lrow:last-child{border-bottom:0}
-.avatar{width:32px;height:32px;border-radius:50%;background:var(--indigo-100);color:var(--indigo);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
-.inp{font:inherit;font-size:16px;border:0;border-radius:var(--r-md);padding:10px 12px;min-height:52px;background:var(--white);color:var(--ink);width:100%;box-shadow:inset 0 0 0 1px var(--line-2)}
-.inp:focus{outline:2px solid var(--indigo);outline-offset:0}
-label{font-size:14px;font-weight:500;color:var(--ink-2);display:block;margin-bottom:6px}
-.digits{display:flex;gap:8px;justify-content:space-between}
-.digit{flex:1;max-width:52px;height:56px;border-radius:var(--r-md);background:var(--white);box-shadow:inset 0 0 0 2px var(--indigo);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
-.chain{list-style:none;margin:0;padding:0}
-.chain li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;position:relative}
-.chain li+li::before{content:"";position:absolute;left:15px;top:-8px;height:16px;width:2px;background:var(--line-2)}
-[dir=rtl] .chain li+li::before{left:auto;right:15px}
-.chain .avatar.cur{background:var(--verm);color:var(--white)}.chain .avatar.own{background:var(--indigo);color:var(--white)}.chain .avatar.off{background:var(--stone-100);color:var(--ink-3)}
-nav.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--white);box-shadow:0 -1px 0 var(--line),0 -8px 24px -16px rgba(11,24,48,.25);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
-.tab{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--ink-2);padding:4px 2px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
-.tab .pb{display:flex;align-items:center;justify-content:center;width:60px;height:32px;border-radius:999px;transition:background .15s}
-.tab.on{color:var(--indigo);font-weight:600}.tab.on .pb{background:transparent}
-.tab .dot{position:absolute;top:6px;right:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:var(--verm);box-shadow:0 0 0 2px var(--white)}
-.push{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));width:min(500px,calc(100% - 20px));z-index:20;font:inherit;font-size:15px;text-align:left;border:0;border-radius:var(--r-lg);padding:14px 16px;background:var(--indigo);color:var(--white);cursor:pointer;box-shadow:var(--shadow-2);display:flex;gap:12px;align-items:flex-start;animation:drop .35s cubic-bezier(.2,.9,.3,1.2)}
-.push .pd{width:10px;height:10px;border-radius:50%;background:var(--verm);margin-top:6px;flex:none;box-shadow:0 0 0 3px rgba(230,60,13,.3)}
-@keyframes drop{from{transform:translate(-50%,-120%)}to{transform:translate(-50%,0)}}
-.scrim{position:fixed;inset:0;background:rgba(11,24,48,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--white);width:min(520px,100%);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-.grab{width:40px;height:4px;border-radius:2px;background:var(--stone);margin:0 auto 12px}
-.chipd{font:inherit;font-size:14px;font-weight:500;border:0;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;background:var(--stone-100);color:var(--ink)}
-.chipd.on{background:var(--verm-100);color:var(--verm-700);font-weight:600}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
-.ic-s{width:20px;height:20px}.ic-l{width:30px;height:30px}.ic-xl{width:52px;height:52px}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--indigo-950);color:var(--white);font-size:14px;padding:10px 16px;border-radius:999px;z-index:40;box-shadow:var(--shadow-2);max-width:calc(100% - 32px)}
-/* inscription */
-.obprog{height:6px;border-radius:3px;background:rgba(20,41,80,.1);overflow:hidden}.obprog>div{height:100%;background:var(--verm);border-radius:3px;transition:width .3s}
-.obnav{position:sticky;bottom:0;padding:16px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--stone-50) 75%,rgba(246,247,249,0));margin-top:12px}
-.catrow{font:inherit;width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:var(--r-lg);padding:14px;min-height:64px;cursor:pointer;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
-.catrow.on{background:var(--indigo-100);box-shadow:inset 0 0 0 2px var(--indigo),0 0 0 4px var(--verm-soft)}
-.checkrow{font:inherit;width:100%;display:flex;gap:12px;align-items:flex-start;border:0;background:none;color:var(--ink);padding:8px 0;cursor:pointer;min-height:44px}
-.checkrow .box{width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line-2);flex:none;display:flex;align-items:center;justify-content:center;color:var(--white)}
-.checkrow .box.on{background:var(--indigo);box-shadow:none}
-.errtxt{font-size:13px;color:var(--verm-700);font-weight:500;margin-top:4px}
-.inp.bad{box-shadow:inset 0 0 0 2px var(--verm)}
-.chipd.sel{background:var(--indigo);color:var(--white);font-weight:600}
-.avatar.own{background:var(--indigo);color:var(--white)}
-.seg[style*="display:block"]{text-align:left}
-
-/* ----- composants de marque : hero, jauge, cartes d'alerte, splash ----- */
-.appbar .btn-ghost{color:var(--white)}
-.emb{display:block}
-.wm{display:block;height:15px;width:auto;color:var(--white)}
-.chip-lang{font:inherit;font-size:12px;font-weight:600;color:var(--stone);border:1px solid rgba(185,190,200,.45);border-radius:999px;padding:3px 10px;background:transparent;display:inline-flex;align-items:center;gap:5px}
-.chip-alert{font-size:12px;font-weight:700;color:var(--white);background:var(--verm);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
-.chip-alert::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--white);animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.25}}
-.hero{background:var(--indigo);color:var(--white);margin:-16px -16px 0;padding:6px 20px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(185,190,200,.16),transparent 70%);pointer-events:none}
-.hero .site{font-size:14px;color:var(--stone)}
-.hero .company{font-family:'Reem Kufi',sans-serif;font-size:22px;line-height:1.2}
-.gwrap{display:flex;justify-content:center;margin:8px 0 2px;position:relative}
-.gauge{width:220px;height:200px}
-.gcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px}
-.gval{font-family:'Reem Kufi',sans-serif;font-size:52px;line-height:1;font-weight:600}
-.gval small{font-size:20px;opacity:.8;margin-left:2px}
-.gsub{font-size:13px;color:var(--stone);margin-top:6px}
-.pill-ok{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:var(--white);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-top:8px}
-.pill-ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--stone)}
-.pill-bad{background:var(--verm);border-color:var(--verm)}.pill-bad::before{background:var(--white);animation:blink 1s infinite}
-.spark{width:100%;height:54px;display:block;margin-top:14px}
-.sparkleg{display:flex;justify-content:space-between;font-size:12px;color:var(--stone);margin-top:2px}
-.alertcard{margin:-18px 4px 0;position:relative;z-index:2;background:var(--verm);color:var(--white);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 30px -14px rgba(230,60,13,.6);border:0;width:calc(100% - 8px);font:inherit;text-align:left;cursor:pointer}
-.alertcard .ring{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none;position:relative}
-.alertcard .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
-.alertcard b{font-size:20px;line-height:1.25;display:block}
-.alertcard .go{background:var(--white);color:var(--verm-700);font-weight:700;font-size:14px;border-radius:999px;padding:8px 12px;white-space:nowrap}
-.okcard{margin:-18px 4px 0;position:relative;z-index:2;background:var(--white);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-2)}
-.okcard .ring{width:40px;height:40px;border-radius:50%;background:var(--indigo-100);color:var(--indigo);display:flex;align-items:center;justify-content:center;flex:none}
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
-.sec h2{font-size:16px;font-family:'Readex Pro',sans-serif;font-weight:600;letter-spacing:0}
-.sec a,.sec button{font:inherit;font-size:13px;color:var(--indigo-600);font-weight:600;background:none;border:0;padding:0;cursor:pointer}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mcard{background:var(--white);border-radius:16px;padding:14px;box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px}
-.mcard .mi{width:34px;height:34px;border-radius:10px;background:var(--stone-100);color:var(--indigo);display:flex;align-items:center;justify-content:center}
-.mcard.bad .mi{background:var(--verm-100);color:var(--verm-700)}
-.mcard .ml{font-size:12px;color:var(--ink-3)}.mcard .mv{font-size:15px;font-weight:600;line-height:1.3}
-.mcard.bad .mv{color:var(--verm-700)}
-.predict{background:linear-gradient(135deg,var(--indigo) 0%,var(--indigo-800) 100%);color:var(--white);border-radius:20px;padding:16px;position:relative;overflow:hidden}
-.predict .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.14);margin:12px 0 6px;overflow:hidden}
-.predict .bar div{height:100%;width:56%;border-radius:4px;background:linear-gradient(90deg,var(--stone),var(--verm))}
-.predict .t-xs{color:var(--stone)}
-.btn-accent{background:var(--verm);color:var(--white)}
-.btn-light{background:var(--white);color:var(--indigo)}
-.btn-stone{background:var(--stone-100);color:var(--indigo)}
-.tab.on::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--verm)}
-.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,var(--indigo-800),var(--indigo-950));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--white);transition:opacity .45s}
-.splash.out{opacity:0;pointer-events:none}
-.splash .emb{width:120px;height:120px;animation:rise .8s cubic-bezier(.2,.9,.3,1.1)}
-.splash .wm{height:34px}
-.tagline{font-size:12px;letter-spacing:.22em;color:var(--stone)}.tagline b{color:var(--verm);font-weight:600}
-@keyframes rise{from{transform:translateY(16px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-.welcome{margin:-16px -16px -16px;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 70% at 50% 0%,var(--indigo-800),var(--indigo-950));color:var(--white);padding:24px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.welcome .emb{width:96px;height:96px;margin:28px auto 8px}
-.welcome .wm{height:28px;margin:0 auto}
-.welcome h1{font-size:30px;margin-top:28px}
-.welcome .feat{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--indigo-200)}
-.welcome .feat .fi{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--stone);display:flex;align-items:center;justify-content:center;flex:none}
-.welcome .feat .fi.v{background:var(--verm-soft);color:#FF8A66}
-.obstep{display:flex;gap:6px;margin-bottom:12px}.obstep span{flex:1;height:4px;border-radius:2px;background:var(--stone-200)}.obstep span.d{background:var(--indigo)}.obstep span.c{background:var(--verm)}
-.kpi.acc{background:var(--indigo);color:var(--white)}.kpi.acc b{color:var(--white)}.kpi.acc .faint{color:var(--stone)}
-.lnk:last-child{border-bottom:0}.lnk .li{width:34px;height:34px;border-radius:10px;background:var(--stone-100);color:var(--indigo);display:flex;align-items:center;justify-content:center;flex:none}
-.lnk .chev{color:var(--stone);width:18px;height:18px}
-.group{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-1),inset 0 0 0 1px var(--line)}
-
-button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* v3 solutions */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.modrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--white);border:0;border-radius:var(--r-lg);padding:14px;box-shadow:0 1px 2px rgba(20,41,80,.06),inset 0 0 0 1px var(--line);cursor:pointer}
-.modrow b{display:block;font-size:16px}.modrow .mp{display:block;font-size:13px;color:var(--ink-3);line-height:1.35;margin-top:2px}
-.modrow .badge{display:inline-flex}
-.mtile{width:44px;height:44px;border-radius:14px;background:var(--indigo);color:var(--white);display:flex;align-items:center;justify-content:center;flex:none;position:relative}
-.mtile::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--stone);box-shadow:0 0 0 2px var(--white)}
-.mtile.hot{background:var(--verm)}.mtile.hot::after{background:var(--verm-700)}
-.mtile.big{width:56px;height:56px;border-radius:18px}.mtile.big::after{background:var(--verm)}
-.solhero{background:linear-gradient(160deg,var(--indigo) 0%,var(--indigo-800) 100%);color:var(--white);border-radius:0 0 28px 28px;margin:-16px -16px 4px;padding:22px 20px 22px}
-.solhero h1{font-family:'Reem Kufi','Readex Pro',sans-serif;font-size:28px;margin:2px 0 12px;line-height:1.15}
-.solhero p{margin:12px 0 0;color:var(--stone);font-size:14px}
-.steps4{display:flex;gap:6px}.steps4 span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:7px 0;border-radius:999px;background:rgba(255,255,255,.1);color:var(--white)}
-.steps4 span.hot{background:var(--verm)}
-.modhead{display:flex;align-items:center;gap:14px}
-.ps{background:var(--white);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
-.ps>div{padding:12px 14px;font-size:15px;line-height:1.45}.ps>div+div{border-top:1px solid var(--line);background:var(--indigo-50)}
-.pl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verm-700);margin-bottom:2px}.pl.sol{color:var(--indigo)}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border-bottom:0}.kv span{color:var(--ink-2)}.kv b{text-align:right}.kv b.bad{color:var(--verm-700)}
-.card>.kv:first-child{padding-top:0}.card>.kv:last-child{padding-bottom:0}
-.boxcard{background:var(--indigo);color:var(--white);border-radius:var(--r-lg);padding:16px}.boxcard.hot{background:var(--verm)}
-.batt{height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin:12px 0 6px;overflow:hidden}.batt>div{height:100%;background:var(--white);border-radius:5px}
-.kpi.acc small{opacity:.85}
-.kpi.hotk{background:var(--verm-50);box-shadow:inset 0 0 0 1px var(--verm-100)}.kpi.hotk b{color:var(--verm-700)}.kpi.hotk .t-xs{color:var(--verm-700)}
-.bars{position:relative;display:flex;align-items:flex-end;gap:10px;height:150px;padding-bottom:18px}
-.bcol{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.bcol span{font-size:11px;color:var(--ink-3);position:absolute;bottom:0}
-.bstack{width:100%;max-width:30px;background:var(--indigo);border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;overflow:hidden;margin-bottom:18px}.bx{background:var(--verm);width:100%}
-.bline{position:absolute;left:0;right:0;border-top:2px dashed var(--stone)}
-.legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.lg-n{background:var(--indigo)}.lg-x{background:var(--verm);margin-left:6px}
-.health{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--verm) 0%,var(--stone) 55%,var(--indigo) 100%);margin:18px 0 4px}
-.health>div{display:none}.health span{position:absolute;top:-24px;transform:translateX(-50%);background:var(--indigo-950);color:var(--white);font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
-.health span::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--indigo-950)}
-.sig{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.sig .ic{color:var(--indigo);flex:none;margin-top:2px}
-.repcard{background:var(--indigo);color:var(--white);border-radius:var(--r-lg);padding:16px;box-shadow:inset 4px 0 0 var(--verm)}
-.repcard .qr{background:#fff;border-radius:8px;padding:4px;display:flex}.mono{font-family:ui-monospace,Menlo,monospace;font-size:14px}
-.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;align-items:flex-start;padding:9px 0 9px 18px;position:relative;font-size:14px}
-.tl li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--indigo)}
-.tl li::after{content:"";position:absolute;left:7px;top:26px;bottom:-6px;width:1px;background:var(--line-2)}.tl li:last-child::after{display:none}
-.tl li.hot::before{background:var(--verm);box-shadow:0 0 0 3px var(--verm-100)}.tl li.next::before{background:var(--white);box-shadow:inset 0 0 0 2px var(--stone)}
-.tl .tm{font-weight:600;color:var(--ink-2);min-width:44px}.tl .ic{color:var(--stone)}
-.dline{position:relative;height:28px;border-radius:8px;background:var(--stone-100);margin-top:6px}.dline i{position:absolute;top:6px;width:3px;height:16px;border-radius:2px;background:var(--indigo);transform:translateX(-50%)}
-.dline i.long{width:8px;background:var(--verm)}
-.routemap{width:100%;height:auto;display:block;margin-bottom:4px}
-.soltiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.soltile{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--ink);background:var(--white);border:0;border-radius:var(--r-lg);padding:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
-.soltile b{font-size:14px;line-height:1.25}.soltile .badge{align-self:flex-start;font-size:11px}
-.tabs .tab{font-size:11px}
-
-/* v4 IA + assistant */
-.aibadge{display:inline-flex;align-items:center;gap:5px;background:var(--verm);color:#fff;font-size:12px;font-weight:700;padding:3px 10px 3px 8px;border-radius:999px}
-.aistats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.aistats div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px}.aistats b{display:block;font-size:24px;font-family:'Reem Kufi','Readex Pro',sans-serif}.aistats span{font-size:11.5px;color:var(--indigo-200);line-height:1.2;display:block}
-.aicard{background:var(--white);border-radius:var(--r-lg);padding:16px;box-shadow:0 1px 2px rgba(20,41,80,.06),inset 0 0 0 1px var(--line)}
-.aitag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--verm-700)}
-.fchart{width:100%;height:auto;display:block;margin-top:4px}
-.ctb{margin:6px 0}.cbar{height:6px;border-radius:3px;background:var(--stone-100);margin-top:4px;overflow:hidden}.cbar>div{height:100%;background:var(--indigo);border-radius:3px}.cbar>div.hot{background:var(--verm)}
-.askai{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:inherit;font-size:13px;font-weight:600;color:var(--indigo);background:var(--indigo-50);border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
-.trl{font-size:12.5px;color:var(--ink-2);background:var(--stone-100);border-radius:var(--r-md);padding:12px 14px}
-.aihome{display:block;width:100%;font:inherit;color:var(--ink);text-align:left;background:var(--white);border:0;border-radius:var(--r-lg);padding:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
-.aimini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.aimini span{font-size:11.5px;color:var(--ink-3);line-height:1.25}.aimini b{display:block;font-size:17px;color:var(--indigo)}
-.askbar{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;font:inherit;color:var(--ink-3);background:var(--white);border:0;border-radius:999px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px var(--indigo-200);cursor:pointer}.askbar .ic:last-child{color:var(--verm)}
-.chatwrap{display:flex;flex-direction:column;min-height:calc(100dvh - 160px)}
-.chathead{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.chatlog{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 0}
-.bub{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:normal}
-.bub.a{align-self:flex-start;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px}
-.bub.u{align-self:flex-end;background:var(--indigo);color:#fff;border-bottom-right-radius:6px}
-.sugg{display:flex;flex-wrap:wrap;gap:8px}.sugg .chipd{min-height:38px;font-size:13px;text-align:left;background:var(--indigo-50);color:var(--indigo)}
-.chatbar{position:sticky;bottom:86px;display:flex;gap:8px;background:var(--stone-50);padding:8px 0}
-.chatbar .inp{flex:1;border-radius:999px}
-.sendbtn{width:48px;height:48px;border-radius:50%;border:0;background:var(--verm);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.sendbtn[disabled]{background:var(--stone)}
-.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--stone);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dt{0%,100%{opacity:.3}50%{opacity:1}}
-.dotst{width:10px;height:10px;border-radius:50%;flex:none;background:var(--indigo)}.dotst.alert{background:var(--verm);box-shadow:0 0 0 3px var(--verm-100)}.dotst.warn{background:var(--white);box-shadow:inset 0 0 0 2.5px var(--verm)}
-.pstep{background:var(--white);border-radius:var(--r-lg);padding:14px;box-shadow:inset 0 0 0 1px var(--line)}.pstep.cur{box-shadow:inset 0 0 0 2px var(--indigo)}.pstep.ok{opacity:.8}
-.pstep .avatar.cur{background:var(--verm);color:#fff}.pstep .avatar.own{background:var(--indigo);color:#fff}.pstep .avatar.off{background:var(--stone-100);color:var(--ink-3)}
-label.btn{display:flex;align-items:center;justify-content:center}
-.lnk{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;cursor:pointer;text-align:left}.lnk:last-child{border-bottom:0}
-</style>
+<link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 <div id="app"></div>
@@ -277,23 +24,7 @@ label.btn{display:flex;align-items:center;justify-content:center}
 /* Un module a deja sa propre portee : pas de bloc englobant. */
 import * as E from './src/escalade.js';
 const $app = document.getElementById('app'), $layer = document.getElementById('layer');
-const store = { get(k, d) { try { const v = localStorage.getItem('atlas-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('atlas-' + k, JSON.stringify(v)); } catch (e) {} } };
-/* Echappe toute valeur inseree dans du HTML. Defini tot : tout ce qui
-   suit en depend, y compris les toasts. */
-const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[c]));
-const P = {
-  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', door: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="15" cy="12" r="1"/>',
-  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
-  thermo: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>', x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
-  home: '<path d="M3 11l9-7 9 7M5 10v10h14V10"/>', bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
-  doc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>', sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
-  play: '<path d="M8 5l11 7-11 7z"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>', check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
-  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>', truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', tick: '<path d="m5 12 5 5 9-10"/>', phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-  chev: '<path d="m9 6 6 6-6 6"/>', warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/>', bolt2: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', signal: '<path d="M4 20v-3M9 20v-7M14 20v-11M19 20V5"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-3-5.5"/>', out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>', back: '<path d="M15 18l-6-6 6-6"/>'
-};
-const ic = (k, c) => '<svg class="ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>';
+import { store, esc, P, ic } from './src/ui/dom.js';
 const LANGS = { ar: 'Darija · العربية', lat: 'Darija · latin', fr: 'Français', en: 'English' };
 const SHORT = { ar: 'دارجة', lat: 'Darija', fr: 'FR', en: 'EN' };
 const CHAIN = E.CHAIN;
@@ -329,7 +60,7 @@ const T = {
   fr: { ok: 'Tout va bien', okSub: '3,4 °C · plage 2 à 4 °C', act: 'Agissez maintenant', open: 'Voir l\'alerte', go: '1 · J\'y vais', cant: '2 · Je ne peux pas', listen: 'Écouter le message', fixed: 'C\'est réglé : fermer l\'incident', cause: 'Quelle était la cause ?', save: 'Enregistrer et signer', recheck: 'Raqibe revérifie la température à ', nav: ['Accueil', 'Alertes', 'Rapport', 'Réglages'], causes: ['Coupure de courant', 'Porte ou couvercle', 'Compresseur', 'Lait trop chaud', 'Sonde', 'Fausse alerte'] },
   en: { ok: 'All good', okSub: '3.4 °C · range 2 to 4 °C', act: 'Act now', open: 'See the alert', go: '1 · I\'m going', cant: '2 · I can\'t', listen: 'Listen to the message', fixed: 'It\'s fixed: close the incident', cause: 'What was the cause?', save: 'Save and sign', recheck: 'Raqibe checks the temperature again at ', nav: ['Home', 'Alerts', 'Report', 'Settings'], causes: ['Power cut', 'Door or lid', 'Compressor', 'Milk too warm', 'Probe', 'False alarm'] },
   lat: { ok: 'Kolchi mzyan', okSub: '3,4 daraja · bin 2 w 4', act: 'Dir chi 7aja daba', open: 'Chouf t-tanbih', go: '1 · Ghadi nmchi', cant: '2 · Ma n9derch', listen: 'Sme3 l-message', fixed: 'Tsgwat : sedd l-incident', cause: 'Chnou kan s-sabab?', save: 'Sjjel w sena', recheck: 'Raqibe ghadi y3awed ychouf l-7arara m3a ', nav: ['L-bdya', 'Tanbihat', 'Taqrir', 'I3dadat'], causes: ['D-dow t9te3', 'L-bab wla l-ghta', 'L-compresseur', 'L-7lib skhoun', 'S-sonde', 'Tanbih ghalet'] },
-  ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل وسني', recheck: 'رقيب غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
+  ar: { ok: 'كلشي مزيان', okSub: '3,4 درجة · بين 2 و 4', act: 'دير شي حاجة دابا', open: 'شوف التنبيه', go: '1 · غادي نمشي', cant: '2 · ما نقدرش', listen: 'سمع الميساج', fixed: 'تسڭوات: سد الحادث', cause: 'شنو كان السبب؟', save: 'سجل وسني', recheck: 'أطلس غادي يعاود يشوف الحرارة مع ', nav: ['البداية', 'التنبيهات', 'التقرير', 'الإعدادات'], causes: ['الضو تقطع', 'الباب ولا الغطا', 'الكومبريسور', 'الحليب سخون', 'السوند', 'تنبيه غالط'] }
 };
 const CK = ['bolt', 'door', 'wrench', 'drop', 'thermo', 'x'];
 const fresh = E.fresh;
@@ -389,7 +120,11 @@ let tt; const toast = (m) => { S.toast = m; render(); clearTimeout(tt); tt = set
 const V = {};
 const langGrid = () => '<div class="grid-2">' + Object.keys(LANGS).map((l) => '<button class="seg' + (S.lang === l ? ' on' : '') + '" data-a="lang:' + l + '">' + LANGS[l] + '</button>').join('') + '</div>';
 const statusCls = () => isOpen() && !S.fixed ? 'st-alert' : isOpen() ? 'st-warn' : 'st-ok';
-const pf = () => S.profile || { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+/* Profil de repli, utilise champ par champ : un profil incomplet — ecrit
+   par une version precedente, ou laisse par une inscription interrompue —
+   ne doit pas faire planter l'ecran d'accueil. */
+const PF_DEFAUT = { site: 'Centre n° 2 · Souk Sebt', hl: 'Créneaux de collecte', hours: '07:00–09:00, 17:30–19:00', th: '2 à 4 °C', equip: '1 × Tank à lait 2000 L', company: 'Coopérative', catLabel: 'Centre de collecte de lait', offer: 'Réseau', contacts: [] };
+const pf = () => Object.assign({}, PF_DEFAUT, S.profile || {});
 const dir = () => S.lang === 'ar' ? 'rtl' : 'ltr';
 V.alert = () => {
   const t = T[S.lang], inc = cur();
@@ -442,7 +177,7 @@ const kpi = (l, v) => '<div class="kpi"><div class="t-xs faint">' + l + '</div><
 V.settings = () => '<div class="stack-l"><div class="card stack-s"><div class="eyebrow">Mon entreprise</div><b>' + esc(pf().company) + '</b><div class="t-sm muted">' + esc(pf().catLabel) + ' · ' + esc(pf().site) + (pf().city ? ', ' + esc(pf().city) : '') + '</div><div class="t-sm muted">Offre : ' + esc(pf().offer) + '</div><div class="t-sm muted">' + esc(pf().equip) + '</div></div>'
   + '<div class="stack-s"><div class="eyebrow">Ma langue</div>' + langGrid() + '</div>'
   + '<div class="stack-s"><div class="eyebrow">Qui est prévenu, dans l\'ordre</div><div class="card" style="padding:4px 14px">'
-  + (S.profile ? S.profile.contacts.map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
+  + (S.profile ? (pf().contacts || []).map((c, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(c.name) + '</div><div class="t-xs faint">' + (i === 0 ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + SHORT[c.lang] + '</span></div>').join('') : '')
   + (S.profile ? '' : CHAIN.map((p, i) => '<div class="lrow"><span class="avatar">' + (i + 1) + '</span><div class="grow"><div class="strong t-sm">' + esc(NAME[p]) + '</div><div class="t-xs faint">' + (p === 'laiterie' ? 'tableau de bord + SMS' : p === 'gerant' ? 'notification + appel' : 'appel vocal + SMS') + '</div></div><span class="badge b-ok b-plain">' + (p === 'gerant' ? SHORT[S.lang] : p === 'gardien' ? 'دارجة' : 'FR') + '</span></div>').join('')) + '</div></div>'
   + '<div class="tint stack-s"><div class="row">' + ic('lock', 'ic-s') + '<b>Seuils verrouillés</b></div><div class="t-sm muted">Un changement est proposé puis validé par ' + sx().who + '. Tout est inscrit au journal.</div><button class="btn btn-tonal btn-sm" data-a="toast:Demande envoyée à ' + sx().who + '.">Demander un changement</button></div>'
   + '<div class="stack-s"><div class="eyebrow">Autres espaces (démo)</div><div class="card" style="padding:4px 14px">' + [['net', 'users', SEC() === 'lait' ? 'Laiterie · réseau de centres' : 'Siège · tous les sites'], ['pose', 'wrench', 'Installateur · pose du boîtier'], ['parc', 'box', 'Admin · parc de boîtiers']].map((r) => '<button class="lnk" data-a="go:' + r[0] + '">' + ic(r[1], 'ic-s') + '<span class="grow">' + r[2] + '</span>' + ic('chev', 'ic-s') + '</button>').join('') + '</div></div>'
@@ -465,15 +200,24 @@ const demoStatus = () => {
   return 'En attente de ' + esc(FIRST[CHAIN[S.lvl]]) + '. Sans réponse dans 10 min : ' + (S.lvl < 3 ? esc(FIRST[CHAIN[S.lvl + 1]]) : 'nouvel appel au gérant') + '.';
 };
 /* ---------- inscription du client ---------- */
+/* Plages surveillees par metier. Source unique : CAT et les vues la lisent. */
+const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
+/**
+ * Libelle d'une plage, construit a partir de RG plutot qu'ecrit a la main :
+ * la plage affichee ne peut pas se desynchroniser de celle qui est
+ * surveillee.
+ */
+const plageTexte = (k) => RG[k][0] + ' à ' + RG[k][1] + ' °C';
 const CAT = {
   lait: { label: 'Centre de collecte de lait', eq: ['Tank à lait'], th: '2 à 4 °C (courbe suivie pendant la collecte)', hl: 'Créneaux de collecte', hp: '07:00–09:00, 17:30–19:00', c2: 'Gardien de nuit', icon: 'drop' },
   resto: { label: 'Restaurant ou traiteur', eq: ['Chambre froide', 'Réfrigérateur', 'Congélateur'], th: '0 à 4 °C · congélateur −18 °C ou moins', hl: 'Heures d\'ouverture', hp: '11:00–23:00', c2: 'Chef ou employé de nuit', icon: 'home' },
   pharma: { label: 'Pharmacie', eq: ['Réfrigérateur à médicaments'], th: '2 à 8 °C', hl: 'Heures d\'ouverture', hp: '09:00–20:00, garde le vendredi', c2: 'Pharmacien adjoint', icon: 'thermo' },
+  commerce: { label: 'Commerce ou supérette', eq: ['Vitrine réfrigérée', 'Réfrigérateur', 'Congélateur'], th: plageTexte('commerce'), hl: 'Heures d\'ouverture', hp: '07:00–22:00', c2: 'Responsable de rayon', icon: 'box' },
   entrepot: { label: 'Fruits, légumes ou entrepôt', eq: ['Chambre froide'], th: 'selon les produits (0 à 8 °C)', hl: 'Heures d\'activité', hp: '06:00–18:00', c2: 'Gardien', icon: 'box' },
   camion: { label: 'Transport frigorifique', eq: ['Caisse frigorifique'], th: '0 à 4 °C · porte ouverte hors livraison', hl: 'Horaires des tournées', hp: '05:00–14:00', c2: 'Chauffeur', icon: 'truck' }
 };
 const ROLES = ['Propriétaire ou gérant', 'Responsable qualité', 'Employé'];
-const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Congélateur', 'Caisse frigorifique'];
+const EQTYPES = ['Tank à lait', 'Chambre froide', 'Réfrigérateur', 'Réfrigérateur à médicaments', 'Vitrine réfrigérée', 'Congélateur', 'Caisse frigorifique'];
 const PLANS = [['alerte', 'Alerte', '99', 'Alertes par appel et SMS, escalade, journal'], ['prediction', 'Prédiction', '149', 'Alerte + risque de panne du compresseur'], ['preuve', 'Preuve', '199', 'Prédiction + rapports signés pour la laiterie, l\'assureur ou l\'ONSSA']];
 const SLOTS = ['Demain · 9 h – 12 h', 'Demain · 14 h – 17 h', 'Après-demain · 9 h – 12 h'];
 const blankOb = () => ({ step: 1, method: 'tel', id: '', first: '', last: '', role: '', cat: '', company: '', ice: '', city: '', site: '', addr: '', hours: '', equip: [{ type: '', n: 1, vol: '' }], contacts: [{ name: '', tel: '', lang: 'ar', who: '' }, { name: '', tel: '', lang: 'ar', who: '' }], plan: '', net: false, netcode: '', c1: false, c2: false, box: '', slot: '', boxId: 'ATL-0141', paired: false, tested: false, err: {} });
@@ -563,6 +307,37 @@ const obNext = () => {
     pending: o.box === 'install' ? o.slot : '' };
   store.set('profile', S.profile); store.set('logged', true); obSave();
   set({ g: 'home' }); toast(o.box === 'install' ? 'Compte créé. Installation prévue : ' + o.slot + '.' : 'Compte créé. Votre site est surveillé.');
+  inscritDansLesDonnees(o);
+};
+
+/**
+ * Cree le client dans la couche de donnees, avec son historique « depuis la
+ * pose ». A partir de la, les ecrans et l'assistant lisent SES chiffres et
+ * non plus ceux d'un client de demonstration.
+ *
+ * L'appel est volontairement apres le passage a l'accueil : l'inscription ne
+ * doit pas attendre la fabrication de trente jours de releves. Si elle
+ * echoue, le compte reste utilisable sur les donnees de demonstration, et on
+ * le dit au lieu de faire croire a des mesures reelles.
+ */
+const inscritDansLesDonnees = async (o) => {
+  try {
+    const cree = await ds.creeClient({
+      metier: o.cat, company: o.company, site: o.site, city: o.city,
+      plan: o.net ? 'reseau' : o.plan,
+      equip: o.equip.map((q) => ({ type: q.type, n: q.n, vol: q.vol })),
+      contacts: o.contacts
+    });
+    S.profile = Object.assign({}, S.profile, {
+      clientId: cree.clientId, siteId: cree.siteId, equipmentIds: cree.equipmentIds
+    });
+    store.set('profile', S.profile);
+    render();
+  } catch (e) {
+    S.profile = Object.assign({}, S.profile, { donneesReelles: false });
+    store.set('profile', S.profile);
+    toast('Compte créé, mais les mesures de votre site ne sont pas encore disponibles.');
+  }
 };
 function obAct(k, v, w) {
   const o = ob();
@@ -583,41 +358,30 @@ document.addEventListener('input', (e) => { const f = e.target.dataset && e.targ
 
 
 /* ===== logo Raqibe (vectoriel, aux trois couleurs) ===== */
-let embN = 0;
-const emblem = (dark, cls) => { const id = 'ac' + (++embN);
-  return '<svg class="emb ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="M17.5 57 32 24 46.5 57Z"/></clipPath></defs>'
-  + '<path d="M59 29C50 23 18 31 5 46" fill="none" stroke="#E63C0D" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>'
-  + '<g clip-path="url(#' + id + ')"><rect x="10" y="20" width="44" height="40" fill="' + (dark ? 'rgba(255,255,255,.14)' : '#E3E8F2') + '"/><path d="M15 58 28 38 32 32 36 37 39.5 34 51 58Z" fill="' + (dark ? '#B9BEC8' : '#142950') + '"/><path d="M28 38 32 32 36 37 33.6 35.8 31 39 29.6 37Z" fill="#fff"/></g>'
-  + '<path d="M11 57 29.6 16Q32 10.5 34.4 16L53 57" fill="none" stroke="' + (dark ? '#fff' : '#142950') + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-  + '<path d="M4 51C18 59 44 51 60 32" fill="none" stroke="#E63C0D" stroke-width="3.6" stroke-linecap="round"/>'
-  + '<g stroke="#E63C0D" stroke-width="2.3" stroke-linecap="round" transform="translate(52 11)"><path d="M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5"/></g></svg>'; };
-const wordmark = (cls) => '<svg class="wm ' + (cls || '') + '" viewBox="0 4 182 46" aria-label="RAQIBE"><text x="91" y="40" text-anchor="middle" fill="currentColor" font-family="system-ui, sans-serif" font-weight="800" font-size="38" letter-spacing="2">RAQIBE</text></svg>';
-/* ===== jauge et courbe ===== */
-const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-const arc = (cx, cy, r, a0, a1) => { const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1); };
-const gauge = (v, bad) => { const A0 = Math.PI * .75, SW = Math.PI * 1.5, mn = -2, mx = 12, ang = (x) => A0 + SW * (Math.max(mn, Math.min(mx, x)) - mn) / (mx - mn);
-  const cx = 110, cy = 108, r = 88;
-  let g = '<svg class="gauge" viewBox="0 0 220 200" aria-hidden="true"><path d="' + arc(cx, cy, r, A0, A0 + SW) + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14" stroke-linecap="round"/>'
-    + '<path d="' + arc(cx, cy, r, ang(2), ang(4)) + '" fill="none" stroke="#B9BEC8" stroke-width="14"/>';
-  if (v !== null) { g += '<path d="' + arc(cx, cy, r, A0, ang(v)) + '" fill="none" stroke="' + (bad ? '#E63C0D' : '#fff') + '" stroke-width="5" stroke-linecap="round"/>'; const k = polar(cx, cy, r, ang(v)); g += '<circle cx="' + k[0].toFixed(1) + '" cy="' + k[1].toFixed(1) + '" r="9" fill="' + (bad ? '#E63C0D' : '#fff') + '" stroke="#142950" stroke-width="3"/>'; }
-  [2, 4].forEach((t) => { const p = polar(cx, cy, r + 15, ang(t)); g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#B9BEC8">' + t + '°</text>'; });
-  return g + '</svg>'; };
-const SPARK = [3.1,3.0,3.2,3.4,3.3,3.1,3.0,2.9,3.0,3.3,3.6,3.5,3.4,3.2,3.1,3.0,3.2,3.5,3.4,3.3,3.2,3.3,3.4,3.4];
-const spark = (bad, last) => { const pts = SPARK.slice(); if (bad) { pts[21] = 4.6; pts[22] = 6.8; pts[23] = last; }
-  const W = 320, H = 54, mn = 0, mx = 12, X = (i) => i / (pts.length - 1) * W, Y = (v) => H - (v - mn) / (mx - mn) * H;
-  const d = pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
-  return '<svg class="spark" viewBox="0 0 320 54" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="' + Y(4).toFixed(1) + '" width="320" height="' + (Y(2) - Y(4)).toFixed(1) + '" fill="rgba(185,190,200,.18)"/>'
-    + '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
-    + (bad ? '<path d="M' + X(20).toFixed(1) + ' ' + Y(pts[20]).toFixed(1) + d.split('L').slice(21).map((p) => 'L' + p).join('') + '" fill="none" stroke="#E63C0D" stroke-width="3" vector-effect="non-scaling-stroke"/>' : '')
-    + '<circle cx="' + X(23).toFixed(1) + '" cy="' + Y(pts[23]).toFixed(1) + '" r="3.5" fill="' + (bad ? '#E63C0D' : '#fff') + '"/></svg>'; };
+import { emblem, wordmark, gauge, spark, mcard } from './src/ui/brand.js';
+import { MATURITE_IA } from './src/config.js';
+import { contexteAssistant } from './src/views/assistantContext.js';
+import { ds } from './src/data/service.js';
+/**
+ * Serie affichee par la courbe. Provisoire : elle part de SPARK en attendant
+ * que la vue lise la vraie serie par DataService (etape 11 en cours).
+ */
+const serieCourbe = (red, v) => {
+  const pts = SPARK.slice();
+  if (red && v !== null) { pts[21] = 4.6; pts[22] = 6.8; pts[23] = v; }
+  return pts;
+};
+
+/* Valeurs de demonstration, en attendant que les scenarios injectes
+   de DataService remplacent les anciens boutons de demo. */
 const VALS = { temp: 8.6, cool: 11, power: 6.2, mute: null, probe: null };
-const mcard = (icn, l, v, bad) => '<div class="mcard' + (bad ? ' bad' : '') + '"><span class="mi">' + ic(icn, 'ic-s') + '</span><div><div class="ml">' + l + '</div><div class="mv">' + v + '</div></div></div>';
+const SPARK = [3.1,3.0,3.2,3.4,3.3,3.1,3.0,2.9,3.0,3.3,3.6,3.5,3.4,3.2,3.1,3.0,3.2,3.5,3.4,3.3,3.2,3.3,3.4,3.4];
 V.home = () => {
   const t = T[S.lang], inc = cur(), red = isOpen() && !S.fixed, v = red ? VALS[S.inc] : 3.4;
   let h = '<section class="hero"><div class="site">' + esc(pf().site) + (pf().city ? ' · ' + esc(pf().city) : '') + '</div><div class="company">' + esc(pf().company) + '</div>'
-    + '<div class="gwrap">' + gauge(v, red) + '<div class="gcenter"><div class="gval">' + (v === null ? '—' : String(v).replace('.', ',')) + '<small>°C</small></div><div class="gsub">' + esc(pf().equip.split(',')[0]) + '</div>'
+    + '<div class="gwrap">' + gauge(v, red, { min: RG[SEC()][0], max: RG[SEC()][1] }) + '<div class="gcenter"><div class="gval">' + (v === null ? '—' : String(v).replace('.', ',')) + '<small>°C</small></div><div class="gsub">' + esc(pf().equip.split(',')[0]) + '</div>'
     + '<span class="pill-ok' + (red ? ' pill-bad' : '') + '">' + (red ? esc(inc.title) : isOpen() ? 'Revenu dans la plage' : t.ok) + '</span></div></div>'
-    + spark(red && v !== null, v || 3.4) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C</span><span>maintenant</span></div></section>';
+    + spark(serieCourbe(red, v), { min: RG[SEC()][0], max: RG[SEC()][1] }) + '<div class="sparkleg"><span>il y a 24 h</span><span>plage ' + RG[SEC()][0] + ' à ' + RG[SEC()][1] + ' °C</span><span>maintenant</span></div></section>';
   if (red) h += '<button class="alertcard" data-a="go:alert"><span class="ring">' + ic('warn') + '</span><span class="grow"><b>' + t.act + '</b><span style="font-size:15px;font-weight:600">' + esc(inc.val) + ' · depuis ' + hh(inc.start) + '</span></span><span class="go">' + t.open + '</span></button>';
   else if (isOpen()) h += '<button class="okcard" style="border:0;width:calc(100% - 8px);font:inherit;text-align:left;cursor:pointer" data-a="go:close"><span class="ring">' + ic('check') + '</span><span class="grow"><b>Température revenue</b><br><span class="t-sm muted">Fermez l\'incident avec sa cause.</span></span>' + ic('chev', 'ic-s') + '</button>';
   else h += '<div class="okcard"><span class="ring">' + ic('check') + '</span><div class="grow"><b>' + t.ok + '</b><div class="t-sm muted">Dernier relevé il y a 1 min · ' + t.okSub + '</div></div></div>';
@@ -676,7 +440,6 @@ const applySector = () => {
   const g = RG[k]; T.fr.okSub = '3,4 °C · plage ' + g[0] + ' à ' + g[1] + ' °C'; T.en.okSub = '3.4 °C · range ' + g[0] + ' to ' + g[1] + ' °C';
   T.en.causes[3] = k === 'lait' ? 'Milk too warm' : 'Loaded too warm';
 };
-const RG = { lait: [2, 4], resto: [0, 4], pharma: [2, 8], commerce: [0, 4], entrepot: [0, 8], camion: [0, 4] };
 const sectorize = (txt, l) => {
   const k = SEC(); if (k === 'lait') return txt; const x = SX[k], g = RG[k];
   txt = txt.replace('plage 2 à 4 °C', 'plage ' + g[0] + ' à ' + g[1] + ' °C').replace('range 2 to 4 °C', 'range ' + g[0] + ' to ' + g[1] + ' °C').replace('bin 2 w 4', 'bin ' + g[0] + ' w ' + g[1]).replace('بين 2 و 4', 'بين ' + g[0] + ' و ' + g[1]);
@@ -832,7 +595,7 @@ const solAct = (k, v, w) => {
   if (k === 'dispatch') { set({ dispatched: true }); toast('Suivi signé envoyé à l\'expéditeur et aux clients.'); return true; }
   if (k === 'share') { const who = { rapport: 'Lien du rapport prêt à partager.', assureur: 'Dossier de preuve envoyé à l\'assureur.', client: 'Preuve envoyée au client.' }[v] || 'Partagé.';
     if (v === 'rapport' && navigator.share) { navigator.share({ title: 'Rapport Raqibe', text: 'Rapport de conformité Raqibe (prototype)' }).catch(() => {}); } toast(who); return true; }
-  if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Atlas', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
+  if (k === 'sector') { if (!S.profile) return true; const c = CAT[v]; const DN = { lait: ['Coopérative Al Amal', 'Centre de collecte n° 2'], resto: ['Restaurant Dar Raqibe', 'Cuisine centrale'], pharma: ['Pharmacie Al Amal', 'Officine'], commerce: ['Marché Al Baraka', 'Magasin centre-ville'], entrepot: ['Souss Export Primeurs', 'Station d\'Agadir'], camion: ['Tadla Froid Transport', 'Camion 12-A-4567'] }[v];
     Object.assign(S.profile, { company: DN[0], site: DN[1], cat: v, catLabel: c.label, th: c.th, hl: c.hl, hours: c.hp, equip: '1 × ' + c.eq[0], offer: v === 'lait' ? S.profile.offer : 'Prédiction' }); store.set('profile', S.profile); Object.assign(S, fresh(), { proc: [], en: [], visit: null, gen: false, dispatched: false }); set({ sheet: false, g: 'sol' }); toast('Démo : ' + c.label + '.'); return true; }
   return false;
 };
@@ -887,6 +650,18 @@ const contrib = (l, v, hot) => '<div class="ctb"><div class="row t-sm"><span cla
 const askBtn = (q) => '<button class="askai" data-a="ask:' + encodeURIComponent(q) + '">' + ic('chat', 'ic-s') + 'Demander à l\'assistant</button>';
 const aiCard = (icn, tag, title, body) => '<div class="aicard"><div class="row" style="gap:10px;margin-bottom:10px"><span class="mtile" style="width:36px;height:36px;border-radius:11px">' + ic(icn, 'ic-s') + '</span><div class="grow"><div class="aitag">' + esc(tag) + '</div><b>' + esc(title) + '</b></div></div>' + body + '</div>';
 
+/**
+ * Bandeau de maturite. Son texte vient de MATURITE_IA (src/config.js), pas
+ * d'une phrase recopiee : le brief interdit de laisser croire a un modele
+ * entraine, et un texte en dur finirait par mentir le jour ou le modele
+ * existera vraiment.
+ */
+const bandeauMaturite = () => '<div class="trl"><b>Honnêteté pour le pilote :</b> aujourd\'hui, '
+  + esc(MATURITE_IA.aujourdhui) + ' (TRL ' + esc(MATURITE_IA.trl) + '). '
+  + (MATURITE_IA.modeleEntraine
+    ? 'Un modèle appris est en service.'
+    : 'Aucun modèle n\'est encore entraîné : ' + esc(MATURITE_IA.plusTard) + '.')
+  + ' Données de démonstration.</div>';
 V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
   let h = '<div class="stack"><div class="solhero"><div class="row" style="gap:8px"><span class="aibadge">' + ic('ai', 'ic-s') + 'Raqibe IA</span><span class="t-xs" style="color:var(--stone)">appris sur 30 jours de votre site</span></div><h1>Ce que l\'IA a vu</h1>'
     + '<div class="aistats"><div><b>' + (f.red ? '!' : '1') + '</b><span>' + (f.red ? 'incident en cours' : 'risque prévu') + '</span></div><div><b>' + fa + '</b><span>fausses alertes évitées</span></div><div><b>62</b><span>santé du compresseur</span></div></div></div>';
@@ -902,7 +677,7 @@ V.ia = () => { const f = FC(), a = aiS(), fa = a.fa.length;
   h += aiCard('bolt', 'Comparaison avec 12 équipements semblables', 'Consommation +23 % : ' + enLeft() + ' DH / mois', '<div class="t-xs faint" style="margin-bottom:6px">Cause probable selon l\'IA :</div>'
     + contrib('Joint de porte usé', '64 %', true) + contrib('Dégivrage en retard', '22 %', false) + contrib('Trop d\'ouvertures', '14 %', false) + askBtn('Combien je perds en électricité, et pourquoi ?'));
   h += aiCard('ai', 'Analyse de votre métier', a.extra[0], '<p class="t-sm" style="margin:0">' + a.extra[1] + '</p>' + askBtn(a.q));
-  h += '<div class="trl"><b>Honnêteté pour le pilote :</b> aujourd\'hui, règles et détection d\'anomalies (TRL 4-5). La prévision fine s\'améliore avec 6 à 12 mois de données. Données de démonstration.</div></div>';
+  h += bandeauMaturite() + '</div>';
   return h; };
 
 /* ----- assistant ----- */
@@ -926,37 +701,121 @@ const ctxData = () => { const k = SEC(), f = FC(), a = aiS();
       fausses_alertes_evitees: a.fa.map((x) => x[0] + ' ' + x[1] + ' (' + x[2] + ')'), energie: '+23 % par rapport à 12 équipements semblables, ' + enLeft() + ' DH/mois en trop ; causes probables : joint usé 64 %, dégivrage en retard 22 %, ouvertures 14 %',
       analyse_metier: a.extra[0] + ' : ' + a.extra[1], maturite: 'règles + détection d\'anomalies aujourd\'hui (TRL 4-5), prédiction fine après 6 à 12 mois de données' },
     historique: { incidents_ce_mois: 2 + S.done.inc, reaction_mediane: '7 min', conformite: '99,6 % du temps dans la plage', rapport: 'rapport signé avec QR code dans l\'onglet Rapport' },
-    service_atlas: { promesse: 'surveiller, prévenir, agir, prouver', boitier: 'sondes + capteur de porte + courant, batterie 48 h, GSM et SMS de secours', prix_hypotheses_pilote: 'Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, pose 300 DH, engagement 24 mois ; pour le lait la laiterie peut payer (offre Réseau)', langues: 'darija, français, anglais' } }; };
-const faq = (q) => { const t = q.toLowerCase(), d = ctxData(), a = aiS();
+    service_raqibe: { promesse: 'surveiller, prévenir, agir, prouver', boitier: 'sondes + capteur de porte + courant, batterie 48 h, GSM et SMS de secours', prix_hypotheses_pilote: 'Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, pose 300 DH, engagement 24 mois ; pour le lait la laiterie peut payer (offre Réseau)', langues: 'darija, français, anglais' } }; };
+/**
+ * Reponses hors ligne, quand aucun modele n'est joignable.
+ *
+ * Elles se construisent a partir du contexte reel (DataService + src/ai/),
+ * jamais de chiffres recopies : avant, ce repli repondait « 23 %, 184 DH »
+ * alors que le calcul donnait tout autre chose, et le client n'avait aucun
+ * moyen de savoir lequel croire.
+ *
+ * @param {string} q
+ * @param {object} d - contexte, tel que contexteAssistant() le rend
+ */
+const faq = (q, d) => {
+  const t = (q || '').toLowerCase();
+  const a = aiS();
   if (a.q.toLowerCase() === t) return a.extra[1];
-  if (/compress|panne|sant|62/.test(t)) return 'Votre compresseur est à **62 / 100**. L\'IA a comparé ses 30 derniers jours à son fonctionnement normal : il démarre 12 % plus souvent, met 18 % plus de temps à refroidir, et tire 9 % de courant en plus au démarrage. Panne probable sous 3 à 6 semaines. Une visite préventive (≈ 400 DH) évite une panne avec pertes (≈ 6 000 DH).';
-  if (/consomm|énergie|energie|électric|electric|facture|dh|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) return 'Votre équipement consomme **23 % de plus** que 12 équipements semblables, soit environ **' + enLeft() + ' DH par mois** en trop. Cause la plus probable : joint de porte usé (64 %), puis dégivrage en retard (22 %) et ouvertures trop fréquentes (14 %).';
-  if (/fausse|évit|evit|alarme/.test(t)) return 'Cette semaine, l\'IA a évité **' + a.fa.length + ' fausses alertes** :\n' + a.fa.map((x) => '• ' + x[0] + ' : ' + x[1] + '. ' + x[2]).join('\n');
-  if (/prévi|previ|dépass|depass|sait|futur/.test(t)) return 'L\'IA compare la courbe actuelle aux 30 derniers jours à la même heure. Elle prévoit ' + d.ia.prevision + '. Raqibe peut donc vous appeler avant que le produit soit en danger, pas après.';
-  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) return 'Dans l\'ordre : ' + d.contacts_dans_l_ordre.join(', puis ') + '. Chacun reçoit un appel vocal et un SMS dans sa langue. Sans réponse en 10 min, Raqibe passe au suivant. Taper 1 = « j\'y vais », 2 = « je ne peux pas ».';
-  if (/prix|coût|cout|combien coûte|offre|abonnement|payer/.test(t)) return 'Prix en hypothèse pour le pilote : Alerte 99 DH/mois, Prédiction 149 DH/mois, Preuve 199 DH/mois, plus 300 DH de pose et un engagement de 24 mois. Votre offre actuelle : ' + d.client.offre + '.';
-  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|vaccin|2 et 8/.test(t)) return 'Ce mois-ci : ' + d.historique.conformite + ', ' + d.historique.incidents_ce_mois + ' incidents fermés avec leur cause. Le rapport signé, avec son QR code, se génère dans l\'onglet Rapport.';
-  if (/capteur|sonde|boîtier|boitier|batterie/.test(t)) return 'Le boîtier Raqibe porte les sondes de température, un capteur de porte et un capteur de courant. Il a 48 h de batterie et envoie par GSM, avec des SMS de secours.';
-  if (/ia|intelligence/.test(t)) return 'L\'IA de Raqibe fait 4 choses sur votre site : prévoir la température des 60 prochaines minutes, noter la santé du compresseur, éviter les fausses alertes, et trouver l\'excès d\'électricité. Aujourd\'hui : règles et détection d\'anomalies (TRL 4-5).';
-  return 'Je peux répondre sur votre site (' + d.client.equipements + ', plage ' + d.client.plage + ') : alertes, prévision, santé du compresseur, électricité, rapports, prix. Essayez une des questions proposées.';
+  const ia = d.ia || {}, hist = d.historique || {}, cli = d.client || {};
+
+  if (/compress|panne|sant/.test(t)) {
+    const f = (ia.facteursSante || []).join(', ');
+    return 'Santé du compresseur : **' + (ia.santeCompresseur || INCONNU_UI) + '**.'
+      + (f ? ' Ce qui a bougé par rapport à ses premières semaines : ' + f + '.' : '')
+      + ' Une visite préventive coûte moins cher qu\'une panne avec pertes.';
+  }
+  if (/consomm|énergie|energie|électric|electric|facture|perd/.test(t) && !/coût|prix|combien coûte/.test(t)) {
+    const c = (ia.causesEnergie || []).join(', ');
+    return 'Électricité : **' + (ia.energie || INCONNU_UI) + '**.'
+      + (c ? ' Causes probables : ' + c + '.' : '');
+  }
+  if (/fausse|évit|evit|alarme/.test(t)) {
+    const m = (ia.motifsEvitees || []).join(', ');
+    return 'Fausses alertes évitées : **' + (ia.faussesAlertesEvitees ?? INCONNU_UI) + '**.'
+      + (m ? ' Motifs reconnus : ' + m + '.' : '');
+  }
+  if (/prévi|previ|dépass|depass|futur/.test(t)) {
+    return 'Prévision : **' + (ia.prevision || INCONNU_UI) + '**. '
+      + 'La confiance vient de l\'erreur mesurée sur les sept derniers jours.';
+  }
+  if (/qui|prévenu|prevenu|nuit|contact|escalade/.test(t)) {
+    const o = (d.equipe && d.equipe.ordreDAppel) || [];
+    return o.length
+      ? 'Dans l\'ordre : ' + o.join(', puis ') + '. Relance après '
+        + d.equipe.relanceMin + ' min sans réponse.'
+      : INCONNU_UI + ' pour la chaîne d\'appel.';
+  }
+  if (/prix|coût|cout|offre|abonnement|payer/.test(t)) {
+    const o = d.offre || {};
+    return 'Prix **en hypothèse** pour le pilote : ' + (o.plans || []).join(', ')
+      + ', pose ' + (o.poseUnique || INCONNU_UI) + ', engagement ' + (o.engagement || INCONNU_UI) + '.';
+  }
+  if (/rapport|onssa|haccp|inspection|contrôle|controle|preuve|conformit/.test(t)) {
+    return 'Sur la période : **' + (hist.conformiteBrutePct ?? INCONNU_UI) + ' %** du temps dans la plage, '
+      + '**' + (hist.conformiteHorsEvenementsPct ?? INCONNU_UI) + ' %** hors évènements reconnus '
+      + '(collecte, dégivrage, livraison). ' + (hist.incidentsSurLaPeriode ?? INCONNU_UI)
+      + ' incidents. Le rapport signé est dans l\'onglet Rapport.';
+  }
+  if (/durée de vie|duree de vie|fraîch|fraich|périm|perim/.test(t)) {
+    return ia.dureeDeVie || INCONNU_UI;
+  }
+  if (/ia|intelligence/.test(t)) {
+    return 'L\'IA de Raqibe fait quatre choses : prévoir la température de l\'heure qui vient, '
+      + 'noter la santé du compresseur, écarter les fausses alertes, et chiffrer l\'électricité en trop. '
+      + (ia.maturite || '');
+  }
+  return 'Je peux répondre sur votre site (' + (cli.equipements || []).join(', ')
+    + ', plage ' + (cli.plageSurveillee || INCONNU_UI) + ') : alertes, prévision, '
+    + 'santé du compresseur, électricité, rapport.';
 };
+/* Ce que l'assistant dit quand il ne sait pas, plutot qu'un chiffre plausible. */
+const INCONNU_UI = 'donnée non disponible';
 const LNAME = { fr: 'français', en: 'English', lat: 'darija marocaine en lettres latines', ar: 'darija marocaine en écriture arabe' };
+/** Identifiant du client de demonstration, par metier. */
+const CLIENT_DEMO = { lait: 'cli-lait-demo', resto: 'cli-resto-demo', pharma: 'cli-pharma-demo',
+  commerce: 'cli-commerce-demo', entrepot: 'cli-entrepot-demo', camion: 'cli-camion-demo' };
+
+/**
+ * Contexte envoye a l'assistant.
+ *
+ * Il vient de DataService, pour le client connecte uniquement. Si les
+ * donnees ne sont pas joignables, on retombe sur l'ancien contexte plutot
+ * que d'envoyer un prompt vide — mais on le signale, pour qu'une reponse
+ * fondee sur des valeurs de demonstration soit reconnaissable.
+ */
+const contexteReel = async () => {
+  const metier = SEC();
+  // Un client inscrit lit ses propres donnees ; les autres lisent le client
+  // de demonstration de leur metier.
+  const clientId = (S.profile && S.profile.clientId) || CLIENT_DEMO[metier];
+  try {
+    const c = await contexteAssistant(ds, clientId, { metier });
+    if (c) return c;
+  } catch (e) {
+    // Mode api injoignable, fixtures absentes : on ne bloque pas le chat.
+  }
+  return Object.assign({ _source: 'contexte de secours, chiffres de démonstration' }, ctxData());
+};
 const askAI = async (q) => {
   q = (q || '').trim(); if (!q || S.busy) return;
   S.chat.push({ r: 'u', t: q }, { r: 'a', t: '' }); S.draft = ''; S.busy = true; render(); scrollChat();
   const last = S.chat[S.chat.length - 1];
   const done = (t) => { last.t = t; S.busy = false; render(); scrollChat(); };
-  if (!SAMPLE) { setTimeout(() => done(faq(q)), 700); return; }
+  // Le contexte est charge une seule fois par question : les reponses hors
+  // ligne et le prompt du modele parlent ainsi des memes chiffres.
+  const ctx = await contexteReel();
+  if (!SAMPLE) { setTimeout(() => done(faq(q, ctx)), 700); return; }
   const hist = S.chat.slice(0, -2).slice(-8).map((m) => (m.r === 'u' ? 'Client : ' : 'Assistant : ') + m.t).join('\n');
   const prompt = 'Tu es l\'assistant de l\'application Raqibe (surveillance de la chaîne du froid au Maroc). Tu parles au client ci-dessous, gérant de son site.\n'
     + 'Règles : réponds en ' + LNAME[S.lang] + ' si la question est en français ou si tu hésites ; sinon dans la langue de la question. 2 à 5 phrases courtes, simples, sans jargon. Utilise **gras** pour le chiffre clé. Appuie-toi UNIQUEMENT sur les données ci-dessous ; si l\'information manque, dis-le et propose ce que Raqibe peut faire. N\'invente aucun chiffre. Ce sont des données de démonstration d\'un prototype et les prix sont des hypothèses : dis-le si on te demande si c\'est réel.\n\n'
-    + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctxData()) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
+    + 'DONNÉES DU CLIENT (JSON) :\n' + JSON.stringify(ctx) + '\n\n' + (hist ? 'CONVERSATION PRÉCÉDENTE :\n' + hist + '\n\n' : '') + 'QUESTION DU CLIENT : ' + q;
   try {
     const r = await SAMPLE(prompt, { cache: false, modelTier: 'quick', onText: ({ text }) => { last.t = text; const el = document.querySelectorAll('.bub.a'); const b = el[el.length - 1]; if (b) b.innerHTML = md(text); scrollChat(); } });
-    done(r.text || faq(q));
+    done(r.text || faq(q, ctx));
   } catch (e) {
     if (e && e.code === 'not_granted') { SAMPLE = null; S.aiMode = 'demo'; }
-    done(faq(q) + (e && e.code === 'rate_limited' ? '\n(Réponse de démonstration : trop de questions d\'un coup, réessayez dans un instant.)' : ''));
+    done(faq(q, ctx) + (e && e.code === 'rate_limited' ? '\n(Réponse de démonstration : trop de questions d\'un coup, réessayez dans un instant.)' : ''));
   }
 };
 const scrollChat = () => { const l = document.getElementById('chatlog'); if (l) l.scrollTop = l.scrollHeight; window.scrollTo(0, document.body.scrollHeight); };
@@ -1074,7 +933,16 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
-window.__atlasTest = { snap: () => JSON.stringify(S), load: (j) => { S = JSON.parse(j); render(); }, skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); } };
+/* Points d'observation pour les tests de bout en bout. Ils n'exposent que
+   de la lecture et la navigation : rien ici ne contourne une regle metier. */
+window.__raqibeTest = {
+  snap: () => JSON.stringify(S),
+  load: (j) => { S = JSON.parse(j); render(); },
+  skipSplash: () => { const sp = document.querySelector('.splash'); if (sp) sp.remove(); },
+  act: (a) => act(a),
+  CAT: Object.keys(CAT),
+  vue: () => S.g
+};
 render();
 </script>
 </body>

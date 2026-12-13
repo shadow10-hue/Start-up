@@ -38,7 +38,7 @@ npm test     # node --test, 22 tests, aucune dépendance (Node 18+)
 | `sw.js` | Service worker : l'app s'ouvre hors ligne |
 | `manifest.webmanifest` | Installation sur l'écran d'accueil |
 | `icons/` | Icônes générées depuis l'emblème vectoriel (indigo et vermillon) |
-| `logo/`, `captures/` | Logo source et anciennes captures d'écran |
+| `logo/`, `captures/` | Logos source et captures d'écran |
 
 ## Contenu
 
@@ -84,6 +84,12 @@ sur le téléphone. Prix en hypothèse. La darija est à faire relire.
 Le service worker met la coquille en cache : il faut incrémenter `VERSION`
 dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
 
-Le logo Raqibe est disponible dans `logo/`. Les icônes de l'application
-utilisent l'emblème vectoriel d'`index.html`. Les images de `captures/`
-documentent les versions précédentes du prototype.
+Les fichiers de `logo/` ne sont utilisés nulle part dans l'application :
+les icônes et le logotype affichés sont rendus à partir de
+`src/ui/brand.js`. Ils ont été remis aux lettres RAQIBE (branche de
+rebranding fusionnée dans `main`), mais restent des fichiers
+d'illustration séparés du rendu réel de l'app.
+
+Le logotype de l'application, lui, est du vrai texte en Reem Kufi
+(`wordmark()` dans `src/ui/brand.js`) : ce qu'un lecteur d'écran annonce ne
+peut plus diverger de ce qui est dessiné.
