@@ -1,0 +1,63 @@
+# Atlas · application du gérant (prototype)
+
+Prototype mobile (PWA) de la surveillance de la chaîne du froid.
+Sans dépendance : aucun `npm install` n'est nécessaire pour lancer l'application.
+
+## Lancer
+
+L'application utilise un module ES (`type="module"`), qui est bloqué par le
+protocole `file://`. Il faut donc la **servir**, pas l'ouvrir directement :
+
+```bash
+python -m http.server 8000
+# puis http://localhost:8000
+```
+
+Ou la publier sur GitHub Pages.
+Sur téléphone : menu du navigateur → « Ajouter à l'écran d'accueil ».
+
+## Tester
+
+```bash
+npm test     # node --test, 19 tests, aucune dépendance (Node 18+)
+```
+
+Les tests couvrent la machine d'escalade : ordre des appels, absence de
+réponse, relances, prise en charge, fermeture signée, et non-mutation de
+l'état.
+
+## Structure
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Interface complète (HTML, CSS, vues) |
+| `src/escalade.js` | Machine d'escalade : fonctions pures, testables |
+| `tests/escalade.test.js` | Tests de la machine d'escalade |
+| `sw.js` | Service worker : l'app s'ouvre hors ligne |
+| `manifest.webmanifest` | Installation sur l'écran d'accueil |
+| `icons/` | Icônes générées (192, 512, maskable, Apple) |
+| `logo/`, `captures/` | Logos source et captures d'écran |
+
+## Contenu
+
+- Inscription en 7 étapes (téléphone ou email + code).
+- Accueil avec jauge, alertes en darija, en français ou en anglais.
+- Escalade : gérant → gardien → frigoriste → laiterie.
+- Fermeture de l'incident avec sa cause, rapport, réglages.
+- Mode démo : appui long sur le logo, ou Réglages → Mode démo.
+
+## Couleurs
+
+Deep Indigo `#142950` · Stone Grey `#B9BEC8` · Vermilion `#E63C0D`
+
+## Limites
+
+Prototype : pas de serveur, pas de vrais appels ni SMS. Les données restent
+sur le téléphone. Prix en hypothèse. La darija est à faire relire.
+
+Le service worker met la coquille en cache : il faut incrémenter `VERSION`
+dans `sw.js` à chaque livraison, sinon les anciens fichiers restent servis.
+
+Les icônes de `icons/` sont générées depuis `logo/atlas_emblem_transparent.png`,
+dont le traitement (bleu glacier) diffère de l'emblème vectoriel dessiné dans
+`index.html` (vermillon). À harmoniser avant la mise en production.
